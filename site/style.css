@@ -263,6 +263,20 @@ a[data-hc] .badge { transition: transform .12s; } a[data-hc]:hover .badge { tran
 a.pv { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 12px/1.6 var(--sans); text-decoration: none; letter-spacing: .2px; white-space: nowrap; }
 a.pv::after { content: " \2192"; color: var(--acc); }
 a.pv:hover { border-color: var(--acc); color: var(--ink); background: color-mix(in srgb, var(--acc) 8%, var(--card)); }
+/* track record */
+.ladder { display: grid; gap: 10px; }
+.lrow, .srow { display: grid; grid-template-columns: 190px 1fr 60px; gap: 12px; align-items: center; }
+.lrow span { font-weight: 600; font-size: 15px; } .lrow.base span { color: var(--mut); } .lrow b, .srow > span { text-align: right; font: 600 14.5px var(--mono); }
+.ltrack, .strack { position: relative; height: 14px; border-radius: 7px; background: var(--soft); }
+.ltrack i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--mut); border: 2px solid var(--card); }
+.lrow.model .ltrack i { background: var(--acc); width: 20px; height: 20px; margin: -10px 0 0 -10px; } .lrow.vegas .ltrack i { background: var(--ink); }
+.srow { grid-template-columns: 46px 1fr 86px; margin: 4px 0; } .srow > b { font: 600 14px var(--mono); } .srow > span { font-size: 13px; color: var(--mut); }
+.strack { height: 10px; } .strack.bare { background: none; height: 16px; }
+.strack em { position: absolute; transform: translateX(-50%); font: 500 11.5px var(--mono); font-style: normal; color: var(--mut); }
+i.dot { display: inline-block; width: 13px; height: 13px; border-radius: 50%; vertical-align: -1px; margin-right: 4px; } i.dot.model { background: var(--acc); } i.dot.vegas { background: var(--ink); }
+.strack i.dot { position: absolute; top: 50%; margin: -7px 0 0 -7px; border: 2px solid var(--card); width: 14px; height: 14px; }
+i.tick { display: inline-block; width: 3px; height: 13px; background: var(--mut); vertical-align: -1px; margin-right: 4px; border-radius: 1px; }
+.strack i.tick { position: absolute; top: -2px; height: 14px; margin: 0 0 0 -1px; }
 /* follow */
 .followbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 7px 12px; font: 700 14.5px var(--sans); cursor: pointer; }
 .followbtn[aria-pressed="true"] { background: currentColor; } .followbtn[aria-pressed="true"] span, .followbtn[aria-pressed="true"] svg { color: var(--tc1, var(--bg)); }
@@ -313,6 +327,7 @@ a.pv:hover { border-color: var(--acc); color: var(--ink); background: color-mix(
   .hide-sm { display: none; }
   .tabs .lg { display: none; } .tabs .sm { display: inline; }
   .show-sm { display: block !important; }
+  .lrow { grid-template-columns: 112px 1fr 54px; } .lrow span { font-size: 13.5px; } .srow { grid-template-columns: 40px 1fr 74px; }
   td, th { padding-left: 5px; padding-right: 5px; }
   .rk { font-size: 19px; width: 30px; }
   .team { font-size: 15px; gap: 9px; }
