@@ -39,7 +39,7 @@
 </main>
 <script src="common.js"></script>
 <script>
-nav("records.html"); pageTabs([["index.html?view=power#rankings", "Power"], ["index.html?view=grade#rankings", "Season grade"], ["records.html", "All-time"]], "records.html");
+nav("records.html"); pageTabs([["rankings.html?view=power", "Power"], ["rankings.html?view=grade", "Season grade"], ["records.html", "All-time"]], "records.html");
 const P = (x) => Math.round(x * 100) + "%";
 const wk = (x) => x.when || "Week " + x.w;
 const now = (y, cur) => (y === cur ? ' <span class="chip">This season</span>' : "");

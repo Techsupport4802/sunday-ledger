@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: NFL rankings</title><meta name="description" content="NFL power ratings, season grades and playoff odds from a model built on how teams actually play.">
+<title>The Sunday Ledger</title><meta name="description" content="NFL power ratings, season grades and playoff odds from a model built on how teams actually play.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
@@ -11,63 +11,36 @@
 <main>
   <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
   <section class="yours hide" id="yours"></section>
-  <h2 id="rankings">NFL rankings</h2>
-  <p class="lead">The power rating is who I'd pick on a neutral field next week. The season grade is who has had the best year. <a href="how.html">How it works</a>.</p>
-  <div class="tabs" id="tabs" data-side style="margin-bottom:12px"><button data-v="power" class="on">Power</button><button data-v="grade">Season grade</button><a href="records.html">All-time</a></div>
-  <div class="row" style="margin-bottom:14px;gap:8px">
-    <select id="season" aria-label="Season"></select><select id="week" aria-label="Week"></select>
+  <section class="home2">
+    <div>
+      <div class="hrow"><h2>This week's games</h2><a class="more" id="gmore" href="picks.html">All games &rarr;</a></div>
+      <div class="hgames" id="hgames"></div>
+    </div>
+    <div>
+      <div class="hrow"><h2>Top 10</h2><a class="more" href="rankings.html">Full rankings &rarr;</a></div>
+      <div class="card" style="padding:4px 10px"><table id="top10"></table></div>
+    </div>
+  </section>
+  <h2>Around the site</h2>
+  <div class="tiles" id="tiles">
+    <a class="card tile" href="playoffs.html"><b>Playoff picture</b><span>Projected seeds, wild card matchups and every team's odds from 10,000 simulations.</span></a>
+    <a class="card tile" href="playoffs.html?tab=race"><b>The race</b><span>Every team's season as one line, by record or by game grades.</span></a>
+    <a class="card tile" href="picks.html?tab=record"><b>Track record</b><span>How the model's picks stack up against Vegas, every season since 2019.</span></a>
+    <a class="card tile" href="records.html"><b>Record book</b><span>The best and worst games and seasons since 2006.</span></a>
+    <a class="card tile" href="customize.html"><b>Play</b><span>Build your own model, or rank teams without seeing the names.</span></a>
+    <a class="card tile" href="how.html"><b>How it works</b><span>Every formula, plus what I tried that didn't work.</span></a>
   </div>
-  <p class="small" id="explain"></p>
-  <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
-  <p class="small" id="rebuilt"></p>
-  <p class="small hide" id="shareimg"><a href="share/rankings-latest.png" download="sunday-ledger-top-10.png">Download this week's top 10 as an image</a>, sized for Instagram and X.</p>
   <div id="sub1"></div>
 </main>
 <script src="common.js"></script>
 <script>
 nav("index.html");
 const q = new URLSearchParams(location.search);
+// old rankings links (index.html?view=grade, #rankings) now go to the rankings page
 if (q.get("view") === "odds") location.replace("playoffs.html");
-let view = q.get("view") === "grade" ? "grade" : "power", season, meta, W, S, wi, open = new Set(), COLS = [];
+else if (q.has("view") || q.has("week") || location.hash === "#rankings") location.replace("rankings.html" + location.search);
+let meta;
 const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Math.round(x * 100)) + "%";
-const move = (now, before) => { if (!before) return ""; const d = before - now; return d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""; };
-async function loadSeason(y) {
-  season = y; [W, S] = await Promise.all([getJSON(`weeks_${y}`), getJSON(`season_${y}`)]); open.clear();
-  const ws = W.weeks; $("#week").innerHTML = ws.map((w, i) => `<option value="${i}">${w.label}${w.partial ? " (in progress)" : ""}</option>`).join("");
-  wi = ws.length - 1; const qw = q.get("week"); if (qw && y === +q.get("season")) { const k = ws.findIndex((w) => String(w.w) === qw); if (k >= 0) wi = k; }
-  $("#week").value = wi; draw();
-}
-function draw() {
-  const snap = W.weeks[wi], prev = W.weeks[wi - 1], latest = wi === W.weeks.length - 1, cur = season === meta.current && latest;
-  const info = Object.fromEntries(S.teams.map((t) => [t.t, t]));
-  $$("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.v === view));
-  const T = Object.entries(snap.teams).map(([t, v]) => ({ t, power: v[0], prank: v[1], grade: v[2], grank: v[3], w: v[4], l: v[5], ti: v[6], pp: prev?.teams[t]?.[1], gp: prev?.teams[t]?.[3] }));
-  const recS = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`;
-  const head = (cols) => `<tr><th></th><th>Team</th>${cols}</tr>`;
-  const teamCell = (t) => `<td><div class="team">${badge(t.t, 34)}<div><a href="team.html?t=${t.t}&y=${season}" onclick="event.stopPropagation()" style="text-decoration:none">${shortName(t.t, season)}</a><small>${recS(t)}</small></div></div></td>`;
-  let html;
-  {
-    const pw = view === "power", rows = T.slice().sort((a, b) => pw ? a.prank - b.prank : a.grank - b.grank);
-    $("#explain").textContent = pw
-      ? (cur ? `Through ${snap.label.toLowerCase()}. Ratings include the quarterback each team is expected to start next.` : `Going into the game after ${snap.label.toLowerCase()}, with that game's starting quarterback.`) + " 1500 is an average team, and 100 points is worth about 4 to 5 points on the scoreboard. Arrows show the change from the week before."
-      : `Average game grade through ${snap.label.toLowerCase()}. 0 is what an average team would have done with the same schedule.`;
-    const tr = (v) => Math.max(2, Math.min(100, (v - 1250) / 5)); // bar runs from 1250 to 1750
-    html = head(pw ? `<th class="trk"></th><th class="num">Rating</th><th class="num">Grade rank</th><th class="hide-sm">QB</th>` : `<th class="num">Grade</th><th class="num">Power rank</th><th class="hide-sm">Best game</th>`) + rows.map((t, i) => {
-      const games = (info[t.t]?.games || []).filter((g) => g[0] <= snap.w), best = games.reduce((a, g) => (!a || g[4] > a[4] ? g : a), null);
-      const main = pw ? `<td class="num"><b>${t.power}</b>${move(t.prank, t.pp)}</td>` : `<td class="num">${stamp(t.grade, true)}${move(t.grank, t.gp)}</td>`;
-      const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
-      const row = `<tr class="click${open.has(t.t) ? " open" : ""}${isFollowed(t.t) ? " mine" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
-      const col = COLS.find((c) => c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
-      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="col-${col.slug}.html" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note, true, season)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${tl(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
-      return row + gl;
-    }).join("");
-  }
-  $("#tbl").innerHTML = html;
-  $$("#tbl tr.click").forEach((r) => r.addEventListener("click", () => { const t = r.dataset.t; open.has(t) ? open.delete(t) : open.add(t); draw(); }));
-  $("#shareimg").classList.toggle("hide", !cur || view !== "power");
-  $("#rebuilt").textContent = cur ? "" : "Past weeks are rebuilt from the data using only games played by then. They weren't saved at the time, except the logged picks.";
-  history.replaceState(null, "", `?view=${view}&season=${season}&week=${snap.w}`);
-}
 // ---------- the lead story: this week's column if there is one, otherwise one written from the numbers ----------
 const nick = (t) => shortName(t, meta.current);
 const L = (t) => tl(t, meta.current, nick(t));
@@ -127,15 +100,32 @@ async function story() {
   };
   yours(); addEventListener("followchange", yours);
 }
+// ---------- this week's games and the top 10 ----------
+async function glance() {
+  const y = meta.current, [W0, BD, K] = await Promise.all([getJSON(`weeks_${y}`), getJSON(`breakdowns_${y}`).catch(() => ({ games: {} })), kickoffs()]);
+  const S0 = await getJSON(`season_${y}`), live = Object.fromEntries(meta.live.map((g) => [g.id, g]));
+  const lean = {}; S0.teams.forEach((t) => (t.upcoming || []).forEach(([w, o, , p]) => { if (o.startsWith("vs")) lean[`${w}_${t.t}`] = p; }));
+  const ids = Object.keys(K).filter((k) => +k.split("_")[0] === y).sort((a, b) => K[a].localeCompare(K[b]));
+  const weeks = [...new Set(ids.map((k) => +k.split("_")[1]))].sort((a, b) => a - b);
+  const wk = weeks.find((w) => ids.some((k) => +k.split("_")[1] === w && !BD.games[k])) ?? weeks.at(-1);
+  const showW = wk;
+  const G = ids.filter((k) => +k.split("_")[1] === showW);
+  $("#gmore").href = `picks.html?w=${showW}`; $("#gmore").innerHTML = `All Week ${showW} games &rarr;`;
+  $("#hgames").innerHTML = G.map((id) => {
+    const [, , a, h] = id.split("_"), b = BD.games[id], lg = live[id], p = lg ? lg.p : b ? b.E : lean[`${showW}_${h}`];
+    const pick = p === undefined ? null : p >= 0.5 ? h : a, ch = p === undefined ? null : Math.round(Math.max(p, 1 - p) * 100);
+    const row = (t, sc, won) => `<div class="hg-t${b && !won ? " lost" : ""}">${badge(t, 20)}<span class="nm">${shortName(t, y)}</span>${b ? `<b>${sc}</b>` : ""}</div>`;
+    const foot = b ? (pick ? `<span class="${(b.hs > b.as_ ? h : a) === pick ? "up" : b.hs === b.as_ ? "" : "down"}">Pick: ${shortName(pick, y)} ${(b.hs > b.as_ ? h : a) === pick ? "\u2713" : b.hs === b.as_ ? "" : "\u2717"}</span>` : "") : `${fmtKick(K[id]).replace(/:00/, "")}${pick ? ` &middot; ${shortName(pick, y)} ${ch}%` : ""}`;
+    return `<a class="card hg" href="matchup.html?g=${id}">${row(a, b?.as_, b && b.as_ >= b.hs)}${row(h, b?.hs, b && b.hs >= b.as_)}<div class="small hg-f">${foot}</div></a>`;
+  }).join("");
+  const now = W0.weeks.at(-1), prev = W0.weeks.at(-2);
+  const T = Object.entries(now.teams).sort((a, b) => a[1][1] - b[1][1]).slice(0, 10);
+  $("#top10").innerHTML = T.map(([t, v]) => { const d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0;
+    return `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 26)}${tl(t, y)}<small style="margin-left:6px">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</small></div></td><td class="num"><b>${v[0]}</b></td><td class="num" style="width:44px">${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("");
+}
 (async () => {
-  [meta, COLS] = await Promise.all([getJSON("meta"), getColumns()]);
-  $("#season").innerHTML = meta.seasons.slice().reverse().map((y) => `<option value="${y}">${y}${y === meta.current ? " season" : ""}</option>`).join("");
-  const y0 = meta.seasons.includes(+q.get("season")) ? +q.get("season") : meta.current; $("#season").value = y0;
-  $("#season").addEventListener("change", () => { q.delete("week"); loadSeason(+$("#season").value); });
-  $("#week").addEventListener("change", () => { wi = +$("#week").value; open.clear(); draw(); });
-  $$("#tabs button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
-  await loadSeason(y0);
-  story().catch(showError); subscribeBox($("#sub1"));
+  meta = await getJSON("meta");
+  story().catch(showError); glance().catch(showError); subscribeBox($("#sub1"));
 })();
 </script>
 </body></html>

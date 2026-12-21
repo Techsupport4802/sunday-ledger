@@ -77,17 +77,17 @@ function setTheme(t) {
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0e1116" : "#ffffff";
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
-const MENU = [["index.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Columns"], ["customize.html", "Play"]];
-const MENU_OF = { "records.html": "index.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
+const MENU = [["rankings.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Columns"], ["customize.html", "Play"]];
+const MENU_OF = { "records.html": "rankings.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
 function nav(active) {
   const on = MENU_OF[active] || active;
   document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${MENU
     .map(([h, n]) => `<a href="${h}"${h === on ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
   const grid = Object.keys(TEAM_DIV).sort((a, b) => TEAM_DIV[a].localeCompare(TEAM_DIV[b]) || a.localeCompare(b));
-  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in teams" aria-label="All 32 teams">${grid.map((t) => `<a href="team.html?t=${t}" title="${fullName(t)}" aria-label="${fullName(t)}">${badge(t, 30)}</a>`).join("")}</div><div class="in"><span class="small" id="updated" style="flex-basis:100%"></span></div><div class="in"><img src="favicon.svg" alt="">${[...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in teams" aria-label="All 32 teams">${grid.map((t) => `<a href="team.html?t=${t}" title="${fullName(t)}" aria-label="${fullName(t)}">${badge(t, 30)}</a>`).join("")}</div><div class="in"><span class="small" id="updated" style="flex-basis:100%"></span></div><div class="in"><img src="favicon.svg" alt="">${[["index.html", "Home"], ...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
   // desktop sidebar: the menu down the left, with the current section's tabs opened under it
   document.body.insertAdjacentHTML("afterbegin", `<aside class="side" aria-label="Site"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a>
-    <nav class="snav">${MENU.map(([h, n]) => `<a class="si${h === on ? " on" : ""}" href="${h}"${h === on ? ' aria-current="page"' : ""}>${n}</a>${h === on ? '<div class="ssub" id="sidesub"></div>' : ""}`).join("")}</nav>
+    <nav class="snav">${[["index.html", "Home"], ...MENU].map(([h, n]) => `<a class="si${h === on ? " on" : ""}" href="${h}"${h === on ? ' aria-current="page"' : ""}>${n}</a>${h === on ? '<div class="ssub" id="sidesub"></div>' : ""}`).join("")}</nav>
     <nav class="snav low"><a class="si" href="records.html">Record book</a><a class="si" href="how.html">How it works</a></nav>
     <button class="tog" id="tog3" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></aside>`);
   document.body.classList.add("has-side");
