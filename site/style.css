@@ -587,3 +587,48 @@ footer.sitefoot { margin-top: 8px; padding-top: 0; }
 @media (max-width: 900px) { .front { grid-template-columns: 1fr; } }
 .front-rail .latest { grid-column: 1 / -1; margin-top: 18px; padding-top: 12px; }
 .front-rail .glance { grid-template-columns: 1fr; gap: 1px; } .front-rail .glance .tag { grid-row: auto; padding-top: 0; font-size: 10.5px; }
+
+/* ---------- the same newsroom layout on every page ---------- */
+/* playoff picture: both conferences side by side */
+.pic2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+.pic-c { padding: 12px 14px; }
+.sl-h { display: flex; justify-content: space-between; margin: 4px 0 2px; font-size: 11.5px; }
+.sl { display: grid; grid-template-columns: 20px 26px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.sl b { font: 800 15px var(--mono); color: var(--mut); } .sl small { color: var(--mut); font-weight: 400; font-family: var(--mono); font-size: 12px; }
+.sl.mine { background: var(--soft); }
+.wcl { display: grid; grid-template-columns: 52px minmax(0, 1fr) 18px minmax(0, 1fr); gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.wcl:last-child { border-bottom: 0; } .wcl > span { display: flex; align-items: center; gap: 6px; white-space: nowrap; overflow: hidden; } .wcl .at { color: var(--mut); font-size: 12px; } .wcl b { font: 600 13px var(--mono); margin-left: auto; }
+@media (max-width: 900px) { .pic2 { grid-template-columns: 1fr; } }
+/* any page: lists and blocks that belong together sit side by side */
+.pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
+.pairs.hide { display: none; }
+.pair-i > h2:first-child { margin-top: 14px; }
+.kpis.k2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .pairs { grid-template-columns: 1fr; } }
+/* games: two columns of compact cards */
+.glist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gm { grid-template-columns: 1fr; gap: 4px; padding: 10px 12px; }
+.gm-row { grid-template-columns: 22px 1fr auto 54px; gap: 8px; }
+.gm-foot { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: left; gap: 2px 12px; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; font-size: 14px; }
+.gm-foot .gm-r { margin: 0 0 0 auto; }
+@media (max-width: 760px) { .glist { grid-template-columns: 1fr; } }
+.bdp .pair-i > h2 { margin-top: 22px; } .bdp table.mu td { padding: 6px 6px; }
+.bdp > .pair-i:first-child { grid-column: 1 / -1; }
+.bdp > .pair-i:first-child .verdict { grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.bdp > .pair-i:first-child > p { margin-top: 6px; }
+@media (max-width: 900px) { .bdp > .pair-i:first-child .verdict { grid-template-columns: 1fr; } }
+/* column page: the article with a rail beside it */
+.colgrid { display: grid; grid-template-columns: minmax(0, 720px) minmax(260px, 1fr); gap: 36px; align-items: start; }
+.col h1 { font: 800 36px/1.15 var(--sans); letter-spacing: -.4px; font-stretch: 100%; }
+.col-rail { position: sticky; top: 20px; display: grid; gap: 16px; border-left: 1px solid var(--line); padding-left: 24px; }
+.col-rail #np .note, .col-rail .tnote { margin-top: 8px; }
+.col-links { display: grid; gap: 6px; font-weight: 600; font-size: 14.5px; } .col-links a { text-decoration: none; color: var(--acc); }
+.col-rail .subscribe, .col-rail #sub2 > * { margin: 0; }
+
+@media (max-width: 1000px) { .colgrid { grid-template-columns: 1fr; } .col-rail { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; } }
+.col-rail .sub { grid-template-columns: 1fr; padding: 14px; gap: 10px; }
+.howgrid { display: grid; grid-template-columns: minmax(0, 760px) 220px; gap: 40px; align-items: start; }
+.toc { position: sticky; top: 20px; display: grid; gap: 6px; border-left: 1px solid var(--line); padding-left: 20px; font-size: 14px; }
+.toc a { color: var(--mut); text-decoration: none; } .toc a:hover { color: var(--ink); }
+@media (max-width: 1000px) { .howgrid { grid-template-columns: 1fr; } .toc { display: none; } }
+.howgrid .prose { max-width: none; }

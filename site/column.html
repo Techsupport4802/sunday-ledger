@@ -8,9 +8,14 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
+  <div class="colgrid">
   <article class="col" id="art"><div class="kick">&nbsp;</div><h1>&nbsp;</h1></article>
-  <div id="sub2"></div>
-  <p style="margin-top:30px"><a class="btn ghost" href="columns.html">All columns</a> <a class="btn ghost" href="rankings.html">This week's rankings</a> <a class="btn ghost" id="wkgames" href="picks.html">This week's games</a></p>
+  <aside class="col-rail">
+    <div id="np"></div>
+    <div class="col-links"><a href="columns.html">All columns &rarr;</a><a href="rankings.html">This week's rankings &rarr;</a><a id="wkgames" href="picks.html">This week's games &rarr;</a></div>
+    <div id="sub2"></div>
+  </aside>
+  </div>
 </main>
 <script src="common.js"></script>
 <script>
@@ -24,10 +29,10 @@ nav("columns.html"); subscribeBox($("#sub2"), "Get the next column by email. Fre
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
   const i = cols.indexOf(c), newer = cols[i - 1], older = cols[i + 1];
   document.title = `${c.title.replace(/[*_]/g, "")} | The Sunday Ledger`;
-  $("#art").innerHTML = `<div class="kick">The column &middot; ${c.season} week ${c.week}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${linkTeams(strip(c.dek), c.season)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })].filter(Boolean).join(" &middot; ")}</div><div id="photo"></div><div class="prose">${md(body, true, c.season)}</div><div id="np"></div>` +
+  $("#art").innerHTML = `<div class="kick">The column &middot; ${c.season} week ${c.week}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${linkTeams(strip(c.dek), c.season)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })].filter(Boolean).join(" &middot; ")}</div><div id="photo"></div><div class="prose">${md(body, true, c.season)}</div>` +
     `<div class="row small" style="justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:14px">${older ? `<a href="col-${older.slug}.html">&larr; Week ${older.week}: ${strip(older.title)}</a>` : "<span></span>"}${newer ? `<a href="col-${newer.slug}.html">Week ${newer.week}: ${strip(newer.title)} &rarr;</a>` : ""}</div>`;
   photoEmbed($("#photo"), c.photo);
-  $("#wkgames").href = `picks.html?w=${c.week}`; $("#wkgames").textContent = `Every Week ${c.week} game`;
+  $("#wkgames").href = `picks.html?w=${c.week}`; $("#wkgames").innerHTML = `Every Week ${c.week} game &rarr;`;
   if (c.notes && Object.keys(c.notes).length) { let snap = null; try { snap = (await getJSON(`weeks_${c.season}`)).weeks.find((w) => w.w === c.week); } catch (e) { /* ranks are optional */ } notePicker($("#np"), c, snap); }
 })();
 </script>

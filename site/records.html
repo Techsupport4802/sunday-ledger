@@ -12,29 +12,45 @@
 <body>
 <main>
   <h1>Record book</h1>
-  <p class="lead">The best, the worst and the strangest since 2006, by the model's numbers. Every list updates with each week's games, and anything from this season is marked.</p>
+  <p class="lead">The best, the worst and the strangest since 2006, by the model's numbers. A game grade measures how much better a team played than an average team would have in the same game. Anything from this season is marked.</p>
   <div class="tabs" id="rtabs" style="margin-bottom:6px"><button data-v="games" class="on">Games</button><button data-v="seasons">Seasons</button><button data-v="upsets">Upsets</button></div>
-  <section data-v="games">
-    <h2>Best games</h2><p class="small">The highest single-game grades. A grade measures how much better a team played than an average team would have against the same opponent.</p>
+  <section class="pairs" data-v="games">
+    <div class="pair-i">
+    <h2>Best games</h2><p class="small">The highest single-game grades.</p>
     <div class="card" style="padding:4px 10px"><table id="best_games"></table></div>
+    </div>
+    <div class="pair-i">
     <h2>Worst games</h2><p class="small">The lowest single-game grades.</p>
     <div class="card" style="padding:4px 10px"><table id="worst_games"></table></div>
+    </div>
   </section>
-  <section data-v="seasons" class="hide">
+  <section data-v="seasons" class="pairs hide">
+    <div class="pair-i">
     <h2>Best seasons</h2><p class="small">Average game grade across a season (8 games or more). Seasons still being played are marked.</p>
     <div class="card" style="padding:4px 10px"><table id="best_seasons"></table></div>
+    </div>
+    <div class="pair-i">
     <h2>Worst seasons</h2>
     <div class="card" style="padding:4px 10px"><table id="worst_seasons"></table></div>
+    </div>
+    <div class="pair-i">
     <h2>Highest power ratings</h2><p class="small">Each team-season's peak rating. 1500 is average.</p>
     <div class="card" style="padding:4px 10px"><table id="peaks"></table></div>
+    </div>
+    <div class="pair-i">
     <h2>Longest runs at No. 1</h2><p class="small">Straight weeks on top of the power ratings within one season, playoffs included.</p>
     <div class="card" style="padding:4px 10px"><table id="streaks"></table></div>
+    </div>
   </section>
-  <section data-v="upsets" class="hide">
+  <section data-v="upsets" class="pairs hide">
+    <div class="pair-i">
     <h2>Upsets the model saw coming</h2><p class="small">Games where Vegas favored one team, the model favored the other, and the model was right, sorted by how far apart they were. Final weeks of the regular season are left out, because Vegas knows who's resting starters and the model doesn't.</p>
     <div class="card" style="padding:4px 10px"><table id="called"></table></div>
+    </div>
+    <div class="pair-i">
     <h2>Upsets the model missed</h2><p class="small">Winners the model gave the smallest chance before kickoff.</p>
     <div class="card" style="padding:4px 10px"><table id="missed"></table></div>
+    </div>
   </section>
 </main>
 <script src="common.js"></script>

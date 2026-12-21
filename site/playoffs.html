@@ -17,13 +17,11 @@
   <div class="tabs" id="pt" data-side style="margin-bottom:8px"><button data-v="pic">Picture</button><button data-v="br">Bracket</button><button data-v="stakes">Stakes</button><button data-v="odds">Odds</button><button data-v="race"><span class="lg">The race</span><span class="sm">Race</span></button></div>
 
   <section id="proj" class="hide">
-    <div class="tabs" id="conf" data-pt="pic odds" style="margin-top:10px"><button data-c="AFC" class="on">AFC</button><button data-c="NFC">NFC</button></div>
+    <div class="tabs" id="conf" data-pt="odds" style="margin-top:10px"><button data-c="AFC" class="on">AFC</button><button data-c="NFC">NFC</button></div>
     <div data-pt="pic">
     <h2 style="border:0;margin-top:22px">If the season ended the way the model expects</h2>
     <p class="small">The most likely seeding across 10,000 simulations of the rest of the season. The percent is that team's chance at that exact seed.</p>
-    <div class="seeds" id="seeds"></div>
-    <h3 style="margin-top:22px">Wild card weekend</h3>
-    <div class="wc" id="wc"></div>
+    <div class="pic2" id="seeds"></div>
     </div>
     <div data-pt="br">
       <h2 style="border:0;margin-top:22px">The bracket, if every game goes the model's way</h2>
@@ -80,14 +78,18 @@ function drawProj() {
   drawProjBracket(W.weeks[wi]);
   const snap = W.weeks[wi], teams = DIVS[conf].flatMap((d) => Object.keys(TEAMS).filter((t) => TEAM_DIV[t] === d)), ns = snap.seeds[teams[0]].length;
   $$("#conf button").forEach((b) => b.classList.toggle("on", b.dataset.c === conf)); $("#ns").textContent = ns;
-  const sd = seeding(snap, teams), R = (t) => snap.teams[t][0];
-  const tile = (x, i) => `<div class="seed${isFollowed(x.t) ? " mine" : ""}"><b>${i + 1}</b>${badge(x.t, 34)}<span class="nm">${tl(x.t, season)}<small>${rec(snap.teams[x.t])} &middot; ${P(x.p)} at this seed</small></span></div>`;
-  $("#seeds").innerHTML = sd.map(tile).join("");
-  const hfa = meta.params.hfa, games = ns === 7 ? [[1, 6], [2, 5], [3, 4]] : [[2, 5], [3, 4]];
-  $("#wc").innerHTML = (ns === 7 ? `<div class="card wcg"><span class="small">Bye</span><div class="team">${badge(sd[0].t, 28)}${tl(sd[0].t, season)}</div></div>` : "") + games.map(([a, b]) => {
-    const h = sd[a].t, v = sd[b].t, p = winp(R(h), R(v), hfa);
-    return `<div class="card wcg"><span class="small">${a + 1} vs. ${b + 1}</span><div class="team">${badge(h, 28)}${tl(h, season)}<span class="pct">${P(p)}</span></div><div class="team">${badge(v, 28)}${tl(v, season)}<span class="pct">${P(1 - p)}</span></div></div>`;
-  }).join("");
+  const R = (t) => snap.teams[t][0], hfa = meta.params.hfa;
+  // both conferences side by side: the most likely seeds, then wild card weekend
+  const pic = (c) => {
+    const tm = DIVS[c].flatMap((d) => Object.keys(TEAMS).filter((t) => TEAM_DIV[t] === d)), sd = seeding(snap, tm), n = snap.seeds[tm[0]].length;
+    const games = n === 7 ? [[1, 6], [2, 5], [3, 4]] : [[2, 5], [3, 4]];
+    const row = (x, i) => `<div class="sl${isFollowed(x.t) ? " mine" : ""}"><b>${i + 1}</b>${badge(x.t, 26)}<span>${tl(x.t, season)} <small>${rec(snap.teams[x.t])}</small></span><span class="small">${P(x.p)}</span></div>`;
+    const wcg = ([a, b]) => { const h = sd[a].t, v = sd[b].t, p = winp(R(h), R(v), hfa);
+      return `<div class="wcl"><span class="small">${a + 1} vs ${b + 1}</span><span>${badge(v, 20)}${tl(v, season)} <b>${P(1 - p)}</b></span><span class="at">at</span><span>${badge(h, 20)}${tl(h, season)} <b>${P(p)}</b></span></div>`; };
+    return `<div class="card pic-c"><div class="kick">${c}</div><div class="sl-h small"><span>Seed</span><span>Chance at that seed</span></div>${sd.map(row).join("")}
+      <div class="kick" style="margin-top:12px">Wild card weekend</div>${n === 7 ? `<div class="wcl"><span class="small">Bye</span><span>${badge(sd[0].t, 20)}${tl(sd[0].t, season)}</span></div>` : ""}${games.map(wcg).join("")}</div>`;
+  };
+  $("#seeds").innerHTML = pic("AFC") + pic("NFC");
   const rows = teams.slice().sort((a, b) => snap.rounds[b][0] - snap.rounds[a][0] || snap.rounds[b][4] - snap.rounds[a][4]);
   const iw = snap.ifwin || {};
   const st = teams.filter((t) => iw[t] && iw[t][0] - iw[t][1] >= 0.05).sort((a, b) => (iw[b][0] - iw[b][1]) - (iw[a][0] - iw[a][1]));
