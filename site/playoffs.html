@@ -38,8 +38,8 @@
   </section>
   <section id="raceSec">
     <h2>The race</h2>
-    <p class="small">Every team's record game by game, counted as games over .500: up one for a win, down one for a loss. Hover or tap a team to pick it out.</p>
-    <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0"><div class="tabs" id="rconf"><button data-c="AFC" class="on">AFC</button><button data-c="NFC">NFC</button></div><div class="tabs" id="rdiv"><button data-d="" class="on">All</button><button data-d="East">East</button><button data-d="North">North</button><button data-d="South">South</button><button data-d="West">West</button></div></div>
+    <p class="small" id="rexp"></p>
+    <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0"><div class="tabs" id="rmode"><button data-m="rec" class="on">Record</button><button data-m="grade">Game grades</button></div><div class="tabs" id="rconf"><button data-c="AFC" class="on">AFC</button><button data-c="NFC">NFC</button></div><div class="tabs" id="rdiv"><button data-d="" class="on">All</button><button data-d="East">East</button><button data-d="North">North</button><button data-d="South">South</button><button data-d="West">West</button></div></div>
     <div class="card race"><svg id="race" role="img" aria-label="Games over .500 by games played"></svg></div>
     <p class="small" id="rcap">&nbsp;</p>
   </section>
@@ -53,7 +53,7 @@ const DIVS = { AFC: ["AFC East", "AFC North", "AFC South", "AFC West"], NFC: ["N
 const winp = (rh, ra, hfa) => 1 / (1 + 10 ** (-(rh - ra + hfa) / 400));
 const rec = (v) => `${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}`;
 const P = (x) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : Math.round(x * 100) + "%");
-const url = () => { const u = new URL(location.href); u.searchParams.set("season", season); if (W && wi < W.weeks.length - 1) u.searchParams.set("week", W.weeks[wi].w); else u.searchParams.delete("week"); u.searchParams.set("conf", conf); history.replaceState(null, "", u); };
+const url = () => { const u = new URL(location.href); u.searchParams.set("season", season); if (W && wi < W.weeks.length - 1) u.searchParams.set("week", W.weeks[wi].w); else u.searchParams.delete("week"); u.searchParams.set("conf", conf); if (typeof rmode !== "undefined" && rmode === "grade") u.searchParams.set("race", "grade"); history.replaceState(null, "", u); };
 
 // most likely seeding: repeatedly take the single most likely (team, seed) pair that's still open
 function seeding(snap, teams) {
@@ -122,25 +122,29 @@ function raceColors(ts) {
   return out;
 }
 // the race: games over .500 after each regular-season game
-let S = null, rconf = conf, rdiv = "", rfocus = null;
+let S = null, rconf = conf, rdiv = "", rfocus = null, rmode = q.get("race") === "grade" ? "grade" : "rec";
 function drawRace() {
   if (!S) return;
   const svg = $("#race"), tms = S.teams.filter((x) => x.div.startsWith(rconf));
-  const path = (x) => { let v = 0; return [0, ...x.games.filter((g) => !g[1]).map((g) => (v += g[3][0] === "W" ? 1 : g[3][0] === "L" ? -1 : 0))]; };
-  const L = tms.map((x) => ({ t: x.t, div: x.div, rec: `${x.w}-${x.l}${x.ti ? "-" + x.ti : ""}`, v: path(x) }));
+  const G = rmode === "grade", step1 = (g) => (G ? g[4] : g[3][0] === "W" ? 1 : g[3][0] === "L" ? -1 : 0);
+  const path = (x) => { let v = 0; return [0, ...x.games.filter((g) => !g[1]).map((g) => (v += step1(g)))]; };
+  const res = (x) => ["", ...x.games.filter((g) => !g[1]).map((g) => g[3][0])];
+  const L = tms.map((x) => ({ t: x.t, div: x.div, rec: `${x.w}-${x.l}${x.ti ? "-" + x.ti : ""}`, v: path(x), r: res(x) }));
+  $("#rexp").textContent = G ? "Every team's game grades added up, game by game. A great win (+0.6) pushes the line up a lot, a lucky win (+0.05) barely moves it, and a close loss to a good team can still nudge it up. Hollow dots are losses. Hover or tap a team to pick it out."
+    : "Every team's record game by game, counted as games over .500: up one for a win, down one for a loss. Hover or tap a team to pick it out.";
   const cw = svg.parentNode.clientWidth - 12, Wd = Math.max(330, Math.min(900, cw)), H = Wd < 560 ? 440 : 470, ml = 32, mr = 70, mt = 12, mb = 44;
-  const gx = Math.max(...L.map((d) => d.v.length - 1), 1), lo = Math.min(-2, ...L.flatMap((d) => d.v)) - 1, hi = Math.max(2, ...L.flatMap((d) => d.v)) + 1;
+  const pad = G ? 0.4 : 1, gx = Math.max(...L.map((d) => d.v.length - 1), 1), lo = Math.min(G ? -1 : -2, ...L.flatMap((d) => d.v)) - pad, hi = Math.max(G ? 1 : 2, ...L.flatMap((d) => d.v)) + pad;
   const X = (i) => ml + (i / gx) * (Wd - ml - mr), Y = (v) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
-  const step = hi - lo > 20 ? 4 : 2, lit = (d) => (rfocus ? d.t === rfocus : rdiv ? d.div.endsWith(rdiv) : true);
+  const step = G ? (hi - lo > 8 ? 2 : hi - lo > 4 ? 1 : 0.5) : hi - lo > 20 ? 4 : 2, lit = (d) => (rfocus ? d.t === rfocus : rdiv ? d.div.endsWith(rdiv) : true);
   let g = "";
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${ml}" x2="${Wd - mr + 6}" y1="${Y(v)}" y2="${Y(v)}" class="${v ? "gl" : "zl"}"/><text x="${ml - 8}" y="${Y(v) + 4}" class="ax" text-anchor="end">${v > 0 ? "+" + v : String(v).replace("-", "\u2212")}</text>`;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${ml}" x2="${Wd - mr + 6}" y1="${Y(v)}" y2="${Y(v)}" class="${v ? "gl" : "zl"}"/><text x="${ml - 8}" y="${Y(v) + 4}" class="ax" text-anchor="end">${fmt(v, G && step < 1 ? 1 : 0, true)}</text>`;
   for (let i = 0; i <= gx; i += gx > 10 ? 2 : 1) g += `<text x="${X(i)}" y="${H - mb + 20}" class="ax" text-anchor="middle">${i}</text>`;
   g += `<text x="${(ml + Wd - mr) / 2}" y="${H - 4}" class="ax" text-anchor="middle">Games played</text>`;
   const C = raceColors(L.filter(lit).sort((a, b) => b.v.at(-1) - a.v.at(-1)).map((d) => d.t));
   const order = [...L].sort((a, b) => lit(a) - lit(b));
   for (const d of order) {
     const c = C[d.t] || teamLine(d.t), on = lit(d), pts = d.v.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
-    g += `<g class="rl${on ? "" : " dim"}" data-t="${d.t}" style="--c:${c}"><polyline points="${pts}"/>${d.v.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${on && (rfocus || rdiv) ? 2.6 : 1.8}"/>`).join("")}<polyline class="hit" points="${pts}"/></g>`;
+    g += `<g class="rl${on ? "" : " dim"}" data-t="${d.t}" style="--c:${c}"><polyline points="${pts}"/>${d.v.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${on && (rfocus || rdiv) ? 2.8 : 2}"${G && d.r[i] === "L" ? ' class="lo"' : ""}/>`).join("")}<polyline class="hit" points="${pts}"/></g>`;
   }
   // labels: one per team at the right edge, nudged apart so none overlap, with a short leader back to the line
   const lab = L.map((d) => ({ d, y0: Y(d.v.at(-1)), x0: X(d.v.length - 1) })).sort((a, b) => a.y0 - b.y0 || a.d.t.localeCompare(b.d.t)), gap = 21;
@@ -153,7 +157,7 @@ function drawRace() {
   }
   svg.setAttribute("viewBox", `0 0 ${Wd} ${H}`); svg.innerHTML = g;
   const f = L.find((d) => d.t === rfocus);
-  $("#rcap").innerHTML = f ? `${tl(f.t, season, fullName(f.t, season))}: ${f.rec}, ${f.v.at(-1) > 0 ? "+" + f.v.at(-1) : f.v.at(-1) < 0 ? "\u2212" + -f.v.at(-1) : "even"}. Tap the name for the team page, or tap the team again to clear.` : "&nbsp;";
+  $("#rcap").innerHTML = f ? `${tl(f.t, season, fullName(f.t, season))}: ${f.rec}, ${G ? `game grades add up to ${fmt(f.v.at(-1), 2, true)}` : f.v.at(-1) ? fmt(f.v.at(-1), 0, true) + " over .500" : "even"}. Tap the name for the team page, or tap the team again to clear.` : "&nbsp;";
 }
 function raceEvents() {
   const svg = $("#race"), pick = (e) => e.target.closest("[data-t]")?.dataset.t;
@@ -163,6 +167,7 @@ function raceEvents() {
   const tap = (t) => { sticky = rfocus = sticky === t ? null : t; drawRace(); };
   svg.addEventListener("click", (e) => { const t = pick(e); if (t) tap(t); else if (sticky) tap(sticky); });
   svg.addEventListener("keydown", (e) => { const t = pick(e); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); tap(t); } });
+  $$("#rmode button").forEach((b) => { b.classList.toggle("on", b.dataset.m === rmode); b.addEventListener("click", () => { rmode = b.dataset.m; $$("#rmode button").forEach((x) => x.classList.toggle("on", x === b)); const u = new URL(location.href); if (rmode === "grade") u.searchParams.set("race", "grade"); else u.searchParams.delete("race"); history.replaceState(null, "", u); drawRace(); }); });
   $$("#rconf button").forEach((b) => b.addEventListener("click", () => { rconf = b.dataset.c; sticky = rfocus = null; $$("#rconf button").forEach((x) => x.classList.toggle("on", x === b)); drawRace(); }));
   $$("#rdiv button").forEach((b) => b.addEventListener("click", () => { rdiv = b.dataset.d; sticky = rfocus = null; $$("#rdiv button").forEach((x) => x.classList.toggle("on", x === b)); drawRace(); }));
   addEventListener("themechange", drawRace); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawRace, 150); });

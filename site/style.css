@@ -366,6 +366,7 @@ i.tick { display: inline-block; width: 3px; height: 13px; background: var(--mut)
 #race .ax { fill: var(--mut); font-size: 12px; font-variant-numeric: tabular-nums; }
 #race .rl polyline { fill: none; stroke: var(--c); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 #race .rl circle { fill: var(--c); }
+#race .rl circle.lo { fill: var(--card); stroke: var(--c); stroke-width: 1.5; }
 #race .rl .hit { stroke: transparent; stroke-width: 14; cursor: pointer; }
 #race .rl.dim { opacity: .13; }
 #race .rb { cursor: pointer; }
