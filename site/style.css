@@ -585,3 +585,5 @@ footer.sitefoot { margin-top: 8px; padding-top: 0; }
 .front-rail { display: grid; gap: 16px; align-content: start; }
 @media (min-width: 1320px) { .front-rail { grid-template-columns: 1fr 1fr; gap: 0 22px; } }
 @media (max-width: 900px) { .front { grid-template-columns: 1fr; } }
+.front-rail .latest { grid-column: 1 / -1; margin-top: 18px; padding-top: 12px; }
+.front-rail .glance { grid-template-columns: 1fr; gap: 1px; } .front-rail .glance .tag { grid-row: auto; padding-top: 0; font-size: 10.5px; }
