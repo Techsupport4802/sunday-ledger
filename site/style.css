@@ -434,3 +434,4 @@ aside.side { display: none; }
 .tile b { font: 800 18px var(--display); font-stretch: 88%; } .tile span { font-size: 14px; color: var(--mut); }
 @media (max-width: 860px) { .home2 { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .hgames { grid-template-columns: 1fr 1fr; gap: 6px; } .hg { padding: 8px 10px; } .hg-t { font-size: 14px; } .tiles { grid-template-columns: 1fr; } }
+.champ { display: flex; align-items: center; gap: 12px; padding: 12px; border: 2px solid var(--acc); } .champ b { display: block; font: 900 22px var(--display); font-stretch: 85%; } .champ .kick { display: block; }

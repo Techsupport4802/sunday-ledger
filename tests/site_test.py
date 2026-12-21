@@ -111,6 +111,7 @@ async def click_through(b, nm, kw):
     if await pg.is_visible("#proj"):
         await check("playoff projection", "#seeds .seed", 6)
         await pg.eval_on_selector("#pt button[data-v=odds]", "e => e.click()"); await pg.click("#conf button[data-c=NFC]"); await pg.wait_for_timeout(300); await check("playoff NFC", "#odds tr", 17)
+        await pg.eval_on_selector("#pt button[data-v=br]", "e => e.click()"); await pg.wait_for_timeout(200); await check("projected bracket", "#projRounds .game", 13)
         await pg.eval_on_selector("#pt button[data-v=race]", "e => e.click()"); await pg.wait_for_timeout(300); await check("playoff race", "#race g.rl", 16)
         await pg.eval_on_selector("#pt button[data-v=pic]", "e => e.click()")
         opts = await pg.eval_on_selector_all("#week option", "o => o.map(x => x.value)")
