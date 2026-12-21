@@ -525,7 +525,8 @@ aside.side .about { font-size: 12.5px; line-height: 1.45; color: var(--mut); mar
 .lead-art .photo { margin: 0 0 16px; }
 /* lead photo with the headline on it */
 .photo { border-radius: 12px; overflow: hidden; }
-.hero { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+.hero { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; background: #15181d; }
+.hero .photo { aspect-ratio: var(--ar); } .hero .photo > a.gie-single { display: none !important; }
 .hero .photo { margin: 0; border-radius: 0; max-width: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 32%, rgba(0,0,0,0) 60%); pointer-events: none; z-index: 1; }
 .hero-h { position: absolute; left: 24px; right: 24px; bottom: 34px; z-index: 2; color: #fff; text-decoration: none; transform-origin: left bottom; transition: transform .2s ease; }
