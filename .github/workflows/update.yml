@@ -1,0 +1,39 @@
+# Reruns the model and republishes the site. Netlify redeploys on its own when this pushes.
+name: Weekly update
+on:
+  schedule:
+    - cron: "0 14 * * 2"   # Tuesday 7:00 a.m. Arizona time, after Monday night's game
+    - cron: "0 15 * * 4"   # Thursday 8:00 a.m. Arizona time, before Thursday night's game
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Reuse downloaded data from the last run
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: nfl-data-${{ github.run_id }}
+          restore-keys: nfl-data-
+      - name: Download new games
+        run: |
+          python build_features.py --refresh
+          python build_extras.py --refresh
+      - name: Rerun the model and write the site's data
+        run: python export_site.py
+      - name: Save and publish
+        run: |
+          git config user.name "sunday-ledger-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data pick_log.csv
+          if git diff --cached --quiet; then echo "Nothing new"; else git commit -m "Update through $(date -u +%Y-%m-%d)" && git push; fi

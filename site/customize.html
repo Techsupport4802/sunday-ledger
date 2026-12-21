@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: build your own model</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h1>Build your own model</h1>
+  <p class="lead">Move the sliders and the whole thing reruns on every game since 2006. Then see if your version would have picked more games right than mine.</p>
+  <div class="mbar" id="mbar"><div><b id="m_you">-</b><span>Yours</span></div><div><b id="m_mine">-</b><span>Mine</span></div><div><b id="m_vegas">-</b><span>Vegas</span></div><div class="mnote" id="m_note"></div></div>
+  <div class="row presets" style="margin-bottom:18px;gap:8px" id="presets"></div>
+  <div class="grid2 custom">
+    <div class="card" id="ctls"></div>
+    <div>
+      <div class="card">
+        <h3>Since 2019</h3>
+        <p class="small" style="margin:0 0 12px">Every game from 2019 on, picked the week before it was played. My settings were chosen using 2006 to 2018 only.</p>
+        <div class="row" style="justify-content:space-between;text-align:center">
+          <div><div class="stat" id="you">-</div><div class="small">Your settings</div></div>
+          <div><div class="stat" id="mine" style="color:var(--mut)">-</div><div class="small">My model</div></div>
+          <div><div class="stat" id="vegas" style="color:var(--mut)">-</div><div class="small">Vegas</div></div>
+        </div>
+        <p class="small" id="verdict" style="margin:12px 0 0"></p>
+      </div>
+      <div class="card" style="margin-top:16px;padding:12px 10px 4px">
+        <div class="row" style="justify-content:space-between;padding:0 6px 6px"><h3 style="margin:0">Your rankings</h3><select id="season" aria-label="Season"></select></div>
+        <table id="tbl"></table>
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="btn ghost" id="share">Copy a link to these settings</button></div>
+  <footer>Ratings shown are after each team's last game of the season (or the latest game this season). Changing the settings can't use anything a team did after a game to predict that game.</footer>
+</main>
+<script src="common.js"></script>
+<script>
+nav("customize.html");
+const CTL = [
+  ["K", "How fast ratings react", 10, 120, 1, "How much one game moves a rating. Higher reacts faster but chases noise.", (v) => v.toFixed(0)],
+  ["carry", "Carry over from last season", 0, 1, 0.01, "0 starts everyone at average each year. 1 keeps last year's rating as is.", (v) => Math.round(v * 100) + "%"],
+  ["w", "Wins vs. margin", 0, 1, 0.01, "0 grades every game by margin. 1 only cares whether you won.", (v) => Math.round(v * 100) + "% wins"],
+  ["sd", "How much blowouts count", 4, 25, 0.1, "Low treats a 30-point win like a 10-point win. High keeps counting every point.", (v) => v.toFixed(1)],
+  ["share", "Scoreboard vs. stats", 0, 1, 0.01, "0 uses only the score. 1 uses only success rate and EPA, which ignore luck like fumbles.", (v) => Math.round(v * 100) + "% stats"],
+  ["hfa", "Home field", 0, 2, 0.05, "1 uses what home field has been worth lately. 0 turns it off.", (v) => v.toFixed(2) + "x"],
+  ["qb", "Quarterback changes", 0, 2000, 10, "How much a team's rating moves when its starter is better or worse than usual. 0 ignores it.", (v) => v.toFixed(0)],
+];
+let G, D, P = {}, season, meta, base;
+const PRESETS = () => ({
+  "My model": { ...D },
+  "Wins only": { ...D, w: 1 },
+  "Stats nerd": { ...D, share: 1 },
+  "Short memory": { ...D, K: 90, carry: 0.5 },
+  "Ignore QBs": { ...D, qb: 0 },
+  "Old-school Elo": { K: 20, carry: 0.67, w: 1, share: 0, sd: D.sd, qb: 0, hfa: 1 },
+});
+function run(p) {
+  const R = {}, seen = {}, end = {}, E = new Float64Array(G.length); const c = Object.fromEntries(meta2.map((k, i) => [k, i]));
+  for (let i = 0; i < G.length; i++) {
+    const g = G[i], y = g[0], h = g[3], a = g[4];
+    for (const t of [h, a]) if (seen[t] !== y) { R[t] = 1500 + p.carry * ((R[t] ?? 1500) - 1500); seen[t] = y; }
+    const diff = R[h] - R[a] + (g[7] ? 0 : g[8] * p.hfa) + p.qb * g[10];
+    const e = 1 / (1 + Math.pow(10, -diff / 400)); E[i] = e;
+    if (g[5] !== null && g[9] !== null) {
+      const res = g[5] - g[6], S = res > 0 ? 1 : res < 0 ? 0 : 0.5;
+      const s = p.w * S + (1 - p.w) * ncdf(((1 - p.share) * res + p.share * g[9]) / p.sd);
+      const dl = p.K * (s - e); R[h] += dl; R[a] -= dl;
+      (end[y] ||= {})[h] = R[h]; end[y][a] = R[a];
+    }
+  }
+  return { E, end };
+}
+const meta2 = ["season", "week", "game_type", "home_team", "away_team", "home_score", "away_score", "neutral", "hh", "pm", "dq", "spread_line"];
+function score(E) {
+  let n = 0, right = 0, ll = 0, vn = 0, vr = 0;
+  for (let i = 0; i < G.length; i++) {
+    const g = G[i]; if (g[0] < GJ.test_from || g[5] === null || g[5] === g[6]) continue;
+    const S = g[5] > g[6] ? 1 : 0, p = Math.min(1 - 1e-6, Math.max(1e-6, E[i]));
+    n++; right += (p > 0.5) === (S === 1); ll -= S * Math.log(p) + (1 - S) * Math.log(1 - p);
+    if (g[11]) { vn++; vr += (g[11] > 0) === (S === 1); }
+  }
+  return { acc: right / n, ll: ll / n, vegas: vr / vn, n };
+}
+let GJ, timer;
+function refresh() {
+  for (const [k, , , , , , f] of CTL) $(`#o_${k}`).textContent = f(P[k]);
+  $$("#presets button").forEach((b) => b.classList.toggle("acc", JSON.stringify(PRESETS()[b.textContent]) === JSON.stringify(P)));
+  clearTimeout(timer); timer = setTimeout(() => {
+    const r = run(P), s = score(r.E); last = r;
+    $("#you").textContent = (s.acc * 100).toFixed(1) + "%"; $("#mine").textContent = (base.s.acc * 100).toFixed(1) + "%"; $("#vegas").textContent = (s.vegas * 100).toFixed(1) + "%";
+    const d = Math.round((s.acc - base.s.acc) * s.n), dl = s.ll - base.s.ll;
+    $("#verdict").innerHTML = JSON.stringify(P) === JSON.stringify(D) ? `These are my settings. Out of ${s.n} games, that's ${Math.round(base.s.acc * s.n)} right.` :
+      `${d === 0 ? "Same number of games right as mine" : `${Math.abs(d)} ${d > 0 ? "more" : "fewer"} games right than mine`} out of ${s.n}. ` +
+      (dl < -0.0005 ? "Your win chances were also better calibrated, which is the stricter test. Nice." : dl > 0.0005 ? "Your win chances were also less well calibrated, which matters more than the pick count." : "Your win chances were about as well calibrated as mine.");
+    $("#you").style.color = $("#m_you").style.color = s.acc >= base.s.acc ? "var(--good)" : "var(--bad)";
+    $("#m_you").textContent = $("#you").textContent; $("#m_mine").textContent = $("#mine").textContent; $("#m_vegas").textContent = $("#vegas").textContent;
+    $("#m_note").textContent = JSON.stringify(P) === JSON.stringify(D) ? "Games picked right since 2019. Move a slider." : d === 0 ? "Same as mine" : `${Math.abs(d)} ${d > 0 ? "more" : "fewer"} right than mine`;
+    table(r);
+  }, 30);
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(P).map(([k, v]) => [k, +v.toFixed(3)])));
+}
+let last;
+function table(r) {
+  const yr = r.end[season], br = base.r.end[season]; if (!yr) return;
+  const rank = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]).map(([t], i) => [t, i + 1]));
+  const bk = rank(br), list = Object.entries(yr).sort((a, b) => b[1] - a[1]);
+  $("#tbl").innerHTML = `<tr><th></th><th>Team</th><th class="num">Rating</th><th class="num">Mine</th></tr>` + list.map(([t, v], i) => {
+    const d = bk[t] - (i + 1);
+    return `<tr><td class="rk" style="font-size:18px">${i + 1}</td><td><div class="team">${badge(t, 28)}${shortName(t, season)}</div></td><td class="num"><b>${Math.round(v)}</b></td><td class="num">${bk[t]}${d ? ` <span class="small ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`;
+  }).join("");
+}
+(async () => {
+  GJ = await getJSON("games"); G = GJ.games; D = { ...GJ.defaults, hfa: 1 };
+  meta = await seasonPicker($("#season"), (y) => { season = y; table(last); }); season = meta.current;
+  const h = new URLSearchParams(location.hash.slice(1)); P = { ...D }; for (const k in D) if (h.has(k) && !isNaN(+h.get(k))) P[k] = +h.get(k);
+  const br = run(D); base = { r: br, s: score(br.E) };
+  console.log("default model vs python, max diff", Math.max(...br.E.map((x, i) => Math.abs(x - GJ.E[i]))));
+  $("#ctls").innerHTML = CTL.map(([k, n, lo, hi, st, help]) => `<div class="ctl"><label for="c_${k}">${n} <output id="o_${k}"></output></label><input type="range" id="c_${k}" min="${lo}" max="${hi}" step="${st}"><p>${help}</p></div>`).join("");
+  for (const [k] of CTL) { const el = $(`#c_${k}`); el.value = P[k]; el.addEventListener("input", () => { P[k] = +el.value; refresh(); }); }
+  $("#presets").innerHTML = Object.keys(PRESETS()).map((n) => `<button class="btn ghost">${n}</button>`).join("");
+  $$("#presets button").forEach((b) => b.addEventListener("click", () => { P = { ...PRESETS()[b.textContent] }; for (const [k] of CTL) $(`#c_${k}`).value = P[k]; refresh(); }));
+  document.documentElement.style.setProperty("--hh", $("nav.menu").offsetHeight + "px");
+  $("#share").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied"); } catch { toast("Copy the address bar to share"); } });
+  refresh();
+})();
+function toast(t) { const e = document.createElement("div"); e.className = "toast"; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 1800); }
+</script>
+</body></html>

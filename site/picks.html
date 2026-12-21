@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: pick log</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <h1>Pick log</h1>
+  <p class="lead">Every pick the model has made since the site started, saved before kickoff and never edited. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
+  <div class="kpis" id="kpis"></div>
+  <p class="small" id="note"></p>
+  <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
+  <p class="small">Want the longer track record? The <a href="index.html#acc">rankings page</a> has every season since 2019, picked as if each week were live.</p>
+</main>
+<script src="common.js"></script>
+<script>
+nav("");
+(async () => {
+  const meta = await getJSON("meta"), L = meta.live.slice().reverse();
+  const done = L.filter((g) => g.S !== null && g.S !== 0.5), right = done.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
+  const vg = done.filter((g) => g.line), vr = vg.filter((g) => (g.line > 0) === (g.S === 1)).length;
+  const ll = done.reduce((s, g) => s - (g.S ? Math.log(g.p) : Math.log(1 - g.p)), 0) / Math.max(1, done.length);
+  $("#kpis").innerHTML = [[`${right}-${done.length - right}`, "Model's record"], [done.length ? Math.round((100 * right) / done.length) + "%" : "-", "Picked right"], [vg.length ? `${vr}-${vg.length - vr}` : "-", "Vegas favorites, same games"], [L.filter((g) => g.S === null).length, "Waiting to be played"]]
+    .map(([v, l]) => `<div class="card"><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");
+  $("#note").textContent = done.length < 50 ? `${done.length} games is a small sample. Even a model that's right 65% of the time will have stretches where it looks like a coin flip.` : "";
+  $("#tbl").innerHTML = `<tr><th>Week</th><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + L.map((g) => {
+    const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
+    const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
+    return `<tr><td class="small" style="white-space:nowrap">Wk ${g.week}${g.season !== meta.current ? `<br>${g.season}` : ""}</td><td>${shortName(g.away, g.season)} at ${shortName(g.home, g.season)}<br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${shortName(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
+  }).join("");
+})();
+</script>
+</body></html>

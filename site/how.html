@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: how it works</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main class="prose" style="max-width:760px">
+  <h1>How it works</h1>
+  <p class="lead">Two numbers drive everything on this site. One predicts the next game, and the other grades the games that already happened. Here's the math for both, with a real game worked through.</p>
+
+  <h2 id="power">The power rating</h2>
+  <p>Every team has a rating, and 1500 is average. Before each game, the gap between the two ratings turns into a win chance. After the game, each team moves up or down depending on how much better or worse it did than that chance said it would.</p>
+  <div class="formula">expected = 1 / (1 + 10^(&minus;gap / 400))</div>
+  <p>The gap is the difference in ratings, plus home field, plus a quarterback adjustment (more on those below). A 100-point edge works out to about a 64% chance to win.</p>
+  <div class="formula">game score = Normal(margin / <span class="p-sd"></span>)</div>
+  <p>The game score runs from 0 to 1. A tie is 0.5, a 7-point win is about 0.76, and a 20-point win is about 0.98, so running up the score barely helps. <span class="p-share"></span></p>
+  <div class="formula">new rating = old rating + <span class="p-K"></span> &times; (game score &minus; expected)</div>
+  <p>That's it. If you were supposed to win 80% of the time and you scored 0.95, you go up. If you won by a field goal when you were supposed to roll, you go down a little, even though you won.</p>
+  <h3>Worked example</h3>
+  <p id="ex1"></p>
+  <table class="work card" id="work1"></table>
+
+  <h2 id="qb">Quarterbacks, home field and new seasons</h2>
+  <p><b>Quarterbacks.</b> The model tracks every starter's EPA per dropback, adjusted for the defenses he faced and pulled toward average until he has a real sample. A team's rating already reflects the quarterback who has been playing. When someone else starts, the gap moves by <span class="p-qb"></span> times the difference between the two. That's why a team can drop several spots in a week it didn't play.</p>
+  <p><b>Home field.</b> Home teams used to win about 57% of the time, and lately it has been closer to 54%. So instead of a fixed number, home field is whatever it was worth over the previous four seasons. Right now that's <span class="p-hfa"></span> rating points.</p>
+  <p><b>New seasons.</b> Every team starts the year <span class="p-carry"></span> of the way between last year's rating and average. A 1700 team opens around <span class="p-carryex"></span>.</p>
+
+  <h2 id="grade">The season grade</h2>
+  <p>The power rating asks who's better now. The grade asks who has had the better season, game by game, adjusted for who they played and where.</p>
+  <div class="formula">grade = (won + margin score + play score) / 3 &minus; average team's expected score</div>
+  <p><b>Won</b> is 1 for a win and 0 for a loss. <b>Margin score</b> is the same 0 to 1 game score from above. <b>Play score</b> is how often a team that played like that wins, based on success rate, EPA per play without turnovers, and the turnover margin. Then I subtract what an average team would be expected to score against the same opponent in the same stadium, using the opponent's strength over the whole season. 0 means you did what an average team would have done. A season grade is the average of every game.</p>
+  <p>One detail: better teams beat worse teams a little more often than raw ratings say, so the gap in that last step is stretched by <span class="p-stretch"></span>. That number was fitted on older seasons and checked on newer ones.</p>
+  <h3>Worked example</h3>
+  <p id="ex2"></p>
+  <table class="work card" id="work2"></table>
+
+  <h2 id="odds">Playoff odds</h2>
+  <p>The rest of the regular season gets played 10,000 times, using the current ratings and home field. Ratings get some random noise in each run, more when there's more season left, because the ratings could be wrong. Then the playoffs are seeded and played out too. Ties in the standings are broken at random, which is simpler than the NFL's real tiebreakers, so odds for teams in a tie can be off by a few points.</p>
+
+  <h2 id="test">How I know it works, and what didn't</h2>
+  <p>Every setting was chosen using 2006 to 2018 only. Everything from 2019 on is a test it never saw, picked one week at a time with nothing from the future. Over that stretch it picked <span id="acc"></span>. The closing betting line picked <span id="vegas"></span>, and Vegas has been better in most recent seasons. Betting markets know about injuries and news that play-by-play data doesn't.</p>
+  <p>Ideas that sounded good but didn't make it better on the test seasons: rest and bye weeks, travel distance, injuries in the secondary, early-down offense, letting ratings move faster early in the season, treating good wins and bad losses differently, and a calibration stretch on the predictions. They're all in the code if you want to try them yourself. Or move the sliders on <a href="customize.html">Build your model</a>.</p>
+
+  <h2>Credits</h2>
+  <p>Elo ratings are Arpad Elo's idea, originally for chess. The quarterback adjustment and margin of victory approach build on FiveThirtyEight's NFL model. Postgame win expectancy was popularized by Bill Connelly. All data comes from <a href="https://github.com/nflverse">nflverse</a>. The four-way good win, bad win idea and the -1 to 1 grade are this project's own.</p>
+</main>
+<script src="common.js"></script>
+<script>
+nav("how.html");
+(async () => {
+  const m = await getJSON("meta"), P = m.params, x = m.example;
+  const set = (c, v) => $$("." + c).forEach((e) => (e.textContent = v));
+  set("p-sd", P.sd.toFixed(1)); set("p-K", P.K.toFixed(0)); set("p-qb", P.qb); set("p-hfa", Math.round(P.hfa)); set("p-carry", Math.round(P.carry * 100) + "%");
+  set("p-carryex", Math.round(1500 + P.carry * 200)); set("p-stretch", P.stretch.toFixed(2));
+  set("p-share", P.share > 0.005 ? `A small slice, ${Math.round(P.share * 100)}%, comes from success rate and EPA instead of the score, which takes a little luck out of it.` : "");
+  const bt = m.backtest, tot = (k) => (bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0) * 100).toFixed(1) + "%";
+  $("#acc").textContent = tot("model") + " of games right"; $("#vegas").textContent = tot("vegas");
+  // write the example from the No. 1 team's side
+  const home = x.team === x.home, opp = home ? x.away : x.home, me = x.team, y = x.season;
+  const pre = home ? x.pre_h : x.pre_a, preO = home ? x.pre_a : x.pre_h, post = home ? x.post_h : x.post_a;
+  const E = home ? x.E : 1 - x.E, s = home ? x.s : 1 - x.s, dl = home ? x.delta : -x.delta, qb = home ? x.qb : -x.qb, hf = home ? x.hfa : -x.hfa;
+  const pf = home ? x.hs : x.as_, pa = home ? x.as_ : x.hs, won = pf > pa;
+  const N = (t) => shortName(t, y), gap = pre - preO + hf + qb;
+  $("#ex1").textContent = `The ${N(me)} are No. 1 right now. In week ${x.week}, they ${won ? "beat" : "lost to"} the ${N(opp)} ${pf}-${pa}${x.neutral ? " on a neutral field" : home ? " at home" : " on the road"}.`;
+  const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
+  $("#work1").innerHTML = row(`${N(me)} rating before the game`, pre.toFixed(0)) + row(`${N(opp)} rating before the game`, preO.toFixed(0)) +
+    row(x.neutral ? "Home field (neutral site)" : home ? "Home field" : "Home field (theirs)", fmt(hf, 0, true)) + row("Quarterback adjustment", fmt(qb, 0, true)) +
+    row("Gap", fmt(gap, 0, true)) + row(`Expected score for the ${N(me)}`, E.toFixed(3)) + row(`Game score for a ${pf - pa > 0 ? pf - pa + "-point win" : pa - pf + "-point loss"}`, s.toFixed(3)) +
+    row(`Change: ${P.K.toFixed(0)} &times; (${s.toFixed(3)} &minus; ${E.toFixed(3)})`, fmt(dl, 1, true)) + row("Rating after the game", post.toFixed(0));
+  const g = (k) => x[k], gr = g("g_grade");
+  $("#ex2").textContent = `Same game, graded for the ${N(me)}. ${Math.abs(dl) < 3 ? "The power rating barely moved because a win like this was expected, but the grade still gives credit for it." : ""}`;
+  $("#work2").innerHTML = row("Won", g("g_S").toFixed(0)) + row("Margin score", g("g_m").toFixed(3)) + row("Play score", g("g_q").toFixed(3)) +
+    row("Average of the three", ((g("g_S") + g("g_m") + g("g_q")) / 3).toFixed(3)) + row(`Average team's expected score ${x.neutral ? "on a neutral field" : home ? "at home" : "on the road"} vs. the ${N(opp)}`, g("g_e").toFixed(3)) + row("Grade", fmt(gr, 2, true));
+})();
+</script>
+</body></html>

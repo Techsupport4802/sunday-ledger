@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: gut check</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <section id="intro">
+    <h1>Gut check</h1>
+    <p class="lead">Pick the better team, 20 times. No stats, just the name. Then I'll tell you what you were really going by.</p>
+    <div class="card" style="max-width:560px">
+      <p style="margin-top:0">You'll see two teams at a time. Tap the one you think is better. When you're done, I'll compare your picks to eight stats, like record, point differential and quarterback play, and work out which ones explain them.</p>
+      <div class="row"><select id="season" aria-label="Season"></select><button class="btn acc" id="go">Start</button><button class="btn ghost hide" id="resume">See my last result</button></div>
+    </div>
+  </section>
+  <section id="play" class="hide">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Who's better?</h2><span class="small" id="count"></span></div>
+    <div class="progress"><i id="bar" style="width:0"></i></div>
+    <div id="pair"></div>
+    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="skip">Too close to call</button></div>
+  </section>
+  <section id="done" class="hide">
+    <h1>What you look for</h1>
+    <p class="lead" id="pritext"></p>
+    <div class="card"><div class="pri" id="pri"></div><p class="small" style="margin:12px 0 0">Each bar is how much that stat explains your picks. Stats move together, so record and point differential can trade places with a few more picks.</p></div>
+    <div class="row" style="margin:16px 0 0"><button class="btn acc" id="more">Make 20 more picks</button><button class="btn ghost" id="share">Share my results</button><button class="btn ghost" id="again">Start over</button></div>
+    <h2>Who you agree with</h2>
+    <div class="match" id="match"></div>
+    <section id="cmp" class="hide"><h2>Logo vs. blind</h2><div id="cmpBody"></div></section>
+    <div class="card" id="cmpCta" style="margin-top:20px"><b>Now try it without the names.</b> <a href="blind.html">Take the blind test</a></div>
+    <h2>Your rankings</h2>
+    <p class="small">Every team, ranked by the stats you cared about most. You only picked between some of them, so the rest are filled in from those stats.</p>
+    <div class="card" style="padding:4px 10px"><table id="list"></table></div>
+  </section>
+  <footer>Your picks stay on this device. Nothing is sent anywhere.</footer>
+</main>
+<script src="common.js"></script><script src="rankgame.js"></script>
+<script>nav("gut.html"); rankGame("gut");</script>
+</body></html>
