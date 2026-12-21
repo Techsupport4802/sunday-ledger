@@ -40,6 +40,15 @@
   <h2 id="odds">Playoff odds</h2>
   <p>The rest of the regular season gets played 10,000 times, using the current ratings and home field. Ratings get some random noise in each run, more when there's more season left, because the ratings could be wrong. Then the playoffs are seeded and played out too. Ties in the standings are broken at random, which is simpler than the NFL's real tiebreakers, so odds for teams in a tie can be off by a few points.</p>
 
+  <h2 id="breakdown">Game breakdowns</h2>
+  <p>Every game this season has a breakdown page with the exact numbers the model used for it. You can get there from the Games page or by tapping a result on a team page. It has three parts.</p>
+  <p><b>How the game was played.</b> Each offense's plays, success rate, EPA per play and turnovers. EPA per play is how much each snap moved the expected points for that drive, and a play counts as a success when its EPA is above zero, meaning the offense was better off after the snap than before it. Turnover plays are left out of it because turnovers get their own row. Those three numbers go into the stats-based win chance, which is how often a team that played like that wins. Turnovers count a lot there, which is why a team can lose the success rate and still be the favorite on paper.</p>
+  <p><b>The game grade.</b> The formula from the section above, one line at a time.</p>
+  <p><b>The power ratings.</b> Both teams' ratings before the game, the pregame chance with home field and the quarterback matchup included, the game score, and how much each rating moved. Whatever one team gains, the other loses.</p>
+
+  <h2 id="race">The race</h2>
+  <p>The chart at the bottom of the Playoffs page. In record mode a line goes up one for every win and down one for every loss, so its height is games over .500. In game grades mode each game moves the line by that game's grade instead, so a blowout win pushes it up a lot and a lucky one barely moves it. When the two views disagree about a team, the record is probably flattering it or underselling it.</p>
+
   <h2 id="test">How I know it works, and what didn't</h2>
   <p>Every setting was chosen using 2006 to 2018 only. Everything from 2019 on is a test it never saw, picked one week at a time with nothing from the future. Over that stretch it picked <span id="acc"></span>. The closing betting line picked <span id="vegas"></span>, and Vegas has been better in most recent seasons. Betting markets know about injuries and news that play-by-play data doesn't.</p>
   <p>Ideas that sounded good but didn't make it better on the test seasons: rest and bye weeks, travel distance, injuries in the secondary, early-down offense, letting ratings move faster early in the season, retuning every setting each year on the most recent seasons, a bump in the last week of the season for teams with something left to play for, treating good wins and bad losses differently, and a calibration stretch on the predictions. They're all in the code if you want to try them yourself. Or move the sliders on <a href="customize.html">Build your model</a>.</p>

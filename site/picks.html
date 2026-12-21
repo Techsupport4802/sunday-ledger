@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: picks</title><meta name="theme-color" content="#ffffff">
+<title>The Sunday Ledger: games</title>
+<meta name="description" content="Every NFL game this season, week by week: the model's pick before kickoff, the result, each team's game grade and a full breakdown of the numbers."><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
@@ -8,27 +9,20 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>Picks</h1>
-  <p class="lead">Every pick is logged before kickoff and never changed, so the record is the record.</p>
-  <div class="tabs" id="ptabs" style="margin-bottom:8px"><button data-v="week"><span class="lg">This week</span><span class="sm">Week</span></button><button data-v="log"><span class="lg">Pick log</span><span class="sm">Log</span></button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
-  <section data-v="week">
-    <h2 style="border:0;margin-top:14px;padding:0">This week's picks</h2>
-    <p class="small">The model's chance next to what the betting line implies. Tap a game for the full matchup.</p>
-    <div class="card" style="padding:4px 10px"><table id="picks"></table></div>
-    <p class="small hide" id="nopicks">Next week's picks are logged Tuesday morning, after Monday night's game.</p>
-  </section>
-  <section data-v="log" class="hide">
-    <h2 style="border:0;margin-top:14px;padding:0">Pick log</h2>
-    <p class="small">Every pick the model has made since the site started. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
-    <div class="kpis" id="kpis"></div>
-    <p class="small" id="note"></p>
-    <details class="fold"><summary>Show the games</summary>
-    <div class="row" style="margin:12px 0"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
-    <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
-    </details>
+  <h1>Games</h1>
+  <p class="lead">Every game this season, week by week. Picks are logged before kickoff and never changed, so the record is the record.</p>
+  <div class="tabs" id="ptabs" data-side style="margin-bottom:8px"><button data-v="games">Games</button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
+  <section data-v="games">
+    <div class="row" style="margin:14px 0 6px;gap:10px;flex-wrap:wrap"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
+    <p class="small" id="wknote"></p>
+    <div class="glist" id="glist"></div>
   </section>
   <section data-v="record" class="hide">
-    <h2 style="border:0;margin-top:14px;padding:0">How accurate is it?</h2>
+    <h2 style="border:0;margin-top:14px;padding:0">The live record</h2>
+    <p class="small">Every pick logged before kickoff since the site started. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
+    <div class="kpis" id="kpis"></div>
+    <p class="small" id="note"></p>
+    <h2>How accurate is it?</h2>
     <p class="lead" id="acc"></p>
     <div class="card"><div id="bt"></div></div>
   </section>
@@ -47,6 +41,42 @@
 <script>
 nav("picks.html");
 const PICKER = "Dante"; // the name shown for the reader's picks
+// the games tab: every game of the current season, one week at a time
+async function gamesList(meta, K) {
+  const y = meta.current, q = new URLSearchParams(location.search);
+  const [BD, S] = await Promise.all([getJSON(`breakdowns_${y}`).catch(() => ({ games: {} })), getJSON(`season_${y}`)]);
+  const live = Object.fromEntries(meta.live.map((g) => [g.id, g])), firstLogged = Math.min(...meta.live.filter((g) => g.season === y).map((g) => g.week));
+  const lean = {}; S.teams.forEach((t) => (t.upcoming || []).forEach(([w, o, , p]) => { if (o.startsWith("vs")) lean[`${w}_${t.t}`] = p; }));
+  const ids = Object.keys(K).filter((k) => +k.split("_")[0] === y).sort((a, b) => K[a].localeCompare(K[b]));
+  const weeks = [...new Set(ids.map((k) => +k.split("_")[1]))].sort((a, b) => a - b);
+  const open = weeks.find((w) => ids.some((k) => +k.split("_")[1] === w && !BD.games[k])) ?? weeks.at(-1);
+  const wname = (w) => (w > 18 ? ["Wild card", "Divisional", "Conference finals", "Super Bowl"][w - 19] || "Playoffs" : `Week ${w}`);
+  $("#wk").innerHTML = weeks.map((w) => `<option value="${w}">${wname(w)}${w === open ? " (this week)" : ""}</option>`).join("");
+  $("#wk").value = weeks.includes(+q.get("w")) ? +q.get("w") : open;
+  const pc = (x) => Math.round(x * 100) + "%";
+  const draw = () => {
+    const w = +$("#wk").value, G = ids.filter((k) => +k.split("_")[1] === w);
+    let right = 0, n = 0;
+    const rows = G.map((id) => {
+      const [, , a, h] = id.split("_"), b = BD.games[id], lg = live[id], p = lg ? lg.p : b ? b.E : lean[`${w}_${h}`];
+      const line = lg?.line ?? b?.line, pick = p === undefined ? null : p >= 0.5 ? h : a, ch = p === undefined ? null : Math.max(p, 1 - p);
+      const vg = line ? (line > 0 ? h : a) : null, played = !!b;
+      let res = "";
+      if (played) { const win = b.hs > b.as_ ? h : b.as_ > b.hs ? a : null; if (win && pick) { n++; if (pick === win) right++; res = pick === win ? '<b class="up">Right</b>' : '<b class="down">Wrong</b>'; } else res = "Tie"; }
+      const row = (t, sc, gr, won) => `<div class="gm-row${played && !won ? " lost" : ""}">${badge(t, 24)}<span class="nm">${tl(t, y)}</span>${played ? `<span class="sc">${sc}</span><span class="gr ${gr >= 0 ? "up" : "down"}" title="Game grade">${fmt(gr, 2, true)}</span>` : ""}</div>`;
+      const top = played ? `<span class="small">Final</span>` : `<span class="small">${K[id] ? fmtKick(K[id]) : ""}${lg ? ` &middot; ${lg.aqb || "?"} / ${lg.hqb || "?"}` : ""}</span>`;
+      return `<div class="gm card${played ? "" : " soon"}">
+        <div class="gm-rows">${top}${row(a, b?.as_, b?.away.grade, b && b.as_ >= b.hs)}${row(h, b?.hs, b?.home.grade, b && b.hs >= b.as_)}</div>
+        <div class="gm-foot">${pick ? `<span>${played || lg ? "Pick" : "Leaning"} <b>${tl(pick, y)}</b> ${pc(ch)}</span>${vg ? `<span class="small">Vegas: ${tl(vg, y)} by ${Math.abs(line)}</span>` : ""}` : ""}<span class="gm-r">${res}<a class="pv" href="matchup.html?g=${id}">${played ? "Breakdown" : "Preview"}</a></span></div></div>`;
+    });
+    $("#glist").innerHTML = rows.join("");
+    $("#wkrec").textContent = n ? `Model went ${right}-${n - right}` : "";
+    const legend = n ? "The small number next to each score is that team's game grade, from \u22121 to 1. " : "";
+    $("#wknote").innerHTML = legend + (w < firstLogged && n ? `Picks logged live start in Week ${firstLogged}. For earlier weeks these are the model's chances using only what it knew before each kickoff, worked out afterward.` : w >= open && !G.some((k) => live[k]) ? "These are the model's current leans. The official picks are logged Tuesday morning." : "");
+    const u = new URL(location.href); u.searchParams.set("w", w); history.replaceState(null, "", u);
+  };
+  $("#wk").addEventListener("change", draw); draw();
+}
 async function versus(meta) {
   let mine = []; try { mine = await getJSON("dante"); } catch (e) { /* no picks yet */ }
   const live = Object.fromEntries(meta.live.map((g) => [g.id, g]));
@@ -76,12 +106,7 @@ async function versus(meta) {
 (async () => {
   const meta = await getJSON("meta"), L = meta.live.slice().reverse();
   versus(meta).catch(showError);
-  // this week
   const K = await kickoffs();
-  const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
-  $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => { const code = (n) => Object.keys(meta.names).find((k) => meta.names[k] === n), [an, hn] = p.game.split(" at "), A = code(an), H = code(hn), when = A && H && findKick(K, meta.current, A, H, p.date)?.at;
-    return `<tr><td>${A && H ? `${tl(A, meta.current)} at ${tl(H, meta.current)} <a class="pv" href="matchup.html?a=${A}&h=${H}">Preview</a>` : p.game}<br><span class="small">${when ? fmtKick(when) + " &middot; " : ""}</span><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${(() => { const t = Object.keys(meta.names).find((k) => meta.names[k] === p.pick); return t ? badge(t, 22) + " " + tl(t, meta.current) : p.pick; })()}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`; }).join("");
-  $("#picks").closest(".card").classList.toggle("hide", !meta.picks.length); $("#nopicks").classList.toggle("hide", meta.picks.length > 0);
   // track record: dots on a common scale, with the simple baselines for context (bars that start at 50% exaggerate small gaps)
   const bt = meta.backtest, n = bt.reduce((s, r) => s + r.games, 0), tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / n;
   const G = await getJSON("games"), gc = Object.fromEntries(G.cols.map((k, i) => [k, i]));
@@ -102,26 +127,14 @@ async function versus(meta) {
   const show = (v) => { $$("#ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$("main section[data-v]").forEach((s) => s.classList.toggle("hide", s.dataset.v !== v)); const u = new URL(location.href); u.searchParams.set("tab", v); history.replaceState(null, "", u); };
   $$("#ptabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));
   const want = new URLSearchParams(location.search).get("tab");
-  show(["week", "log", "record", "dante"].includes(want) ? want : meta.picks.length ? "week" : "log");
+  show(["record", "dante"].includes(want) ? want : "games");
   const done = L.filter((g) => g.S !== null && g.S !== 0.5), right = done.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
   const vg = done.filter((g) => g.line), vr = vg.filter((g) => (g.line > 0) === (g.S === 1)).length;
   const ll = done.reduce((s, g) => s - (g.S ? Math.log(g.p) : Math.log(1 - g.p)), 0) / Math.max(1, done.length);
   $("#kpis").innerHTML = [[`${right}-${done.length - right}`, "Model's record"], [done.length ? Math.round((100 * right) / done.length) + "%" : "-", "Picked right"], [vg.length ? `${vr}-${vg.length - vr}` : "-", "Vegas favorites, same games"], [L.filter((g) => g.S === null).length, "Waiting to be played"]]
     .map(([v, l]) => `<div class="card"><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");
   $("#note").textContent = done.length < 50 ? `${done.length} games is a small sample. Even a model that's right 65% of the time will have stretches where it looks like a coin flip.` : "";
-  const key = (g) => `${g.season}-${g.week}`, weeks = [...new Set(L.map(key))];
-  const wname = (k) => { const [y, w] = k.split("-").map(Number); return `Week ${w}${y !== meta.current ? ", " + y : ""}`; };
-  $("#wk").innerHTML = weeks.map((k) => `<option value="${k}">${wname(k)}</option>`).join("");
-  const drawLog = () => {
-    const G = L.filter((g) => key(g) === $("#wk").value), d = G.filter((g) => g.S !== null && g.S !== 0.5), r = d.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
-    $("#wkrec").textContent = d.length ? `Model went ${r}-${d.length - r} this week` : "No results yet this week";
-    $("#tbl").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + G.map((g) => {
-      const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
-      const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
-      return `<tr><td>${tl(g.away, g.season)} at ${tl(g.home, g.season)} <a class="pv" href="matchup.html?g=${g.id}">${g.S !== null && g.season === meta.current ? "Breakdown" : g.S !== null ? "Recap" : "Preview"}</a><br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${tl(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
-    }).join("");
-  };
-  $("#wk").addEventListener("change", drawLog); drawLog();
+  await gamesList(meta, K);
 })();
 </script>
 </body></html>

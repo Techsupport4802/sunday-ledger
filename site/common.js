@@ -77,7 +77,7 @@ function setTheme(t) {
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0e1116" : "#ffffff";
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
-const MENU = [["index.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Picks"], ["columns.html", "Columns"], ["customize.html", "Play"]];
+const MENU = [["index.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Columns"], ["customize.html", "Play"]];
 const MENU_OF = { "records.html": "index.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
 function nav(active) {
   const on = MENU_OF[active] || active;
@@ -85,7 +85,14 @@ function nav(active) {
     .map(([h, n]) => `<a href="${h}"${h === on ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
   const grid = Object.keys(TEAM_DIV).sort((a, b) => TEAM_DIV[a].localeCompare(TEAM_DIV[b]) || a.localeCompare(b));
   document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in teams" aria-label="All 32 teams">${grid.map((t) => `<a href="team.html?t=${t}" title="${fullName(t)}" aria-label="${fullName(t)}">${badge(t, 30)}</a>`).join("")}</div><div class="in"><span class="small" id="updated" style="flex-basis:100%"></span></div><div class="in"><img src="favicon.svg" alt="">${[...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
-  [$("#tog"), $("#tog2")].forEach((b) => b.addEventListener("click", () => setTheme(isDark() ? "light" : "dark")));
+  // desktop sidebar: the menu down the left, with the current section's tabs opened under it
+  document.body.insertAdjacentHTML("afterbegin", `<aside class="side" aria-label="Site"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a>
+    <nav class="snav">${MENU.map(([h, n]) => `<a class="si${h === on ? " on" : ""}" href="${h}"${h === on ? ' aria-current="page"' : ""}>${n}</a>${h === on ? '<div class="ssub" id="sidesub"></div>' : ""}`).join("")}</nav>
+    <nav class="snav low"><a class="si" href="records.html">Record book</a><a class="si" href="how.html">How it works</a></nav>
+    <button class="tog" id="tog3" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></aside>`);
+  document.body.classList.add("has-side");
+  setTimeout(sideTabs, 0);
+  [$("#tog"), $("#tog2"), $("#tog3")].forEach((b) => b.addEventListener("click", () => setTheme(isDark() ? "light" : "dark")));
   const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
   getJSON("meta").then((m) => { const g = m.generated ? new Date(m.generated) : null;
     $("#updated").textContent = `${g ? `Updated ${g.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}, through` : "Updated through"} games on ${new Date(m.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}. New numbers every Tuesday and Thursday morning.`; }).catch(() => {});
@@ -126,7 +133,17 @@ new MutationObserver(() => { document.querySelectorAll(".click:not([tabindex])")
 addEventListener("keydown", (e) => { const el = document.activeElement; if ((e.key === "Enter" || e.key === " ") && el && el.classList && el.classList.contains("click")) { e.preventDefault(); el.click(); } });
 // a row of tabs that are links to sibling pages (Play, and Rankings / All-time)
 function pageTabs(items, active, where = $("main")) {
-  where.insertAdjacentHTML("afterbegin", `<nav class="tabs pagetabs" aria-label="Sections">${items.map(([h, n]) => `<a href="${h}"${h === active ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`);
+  where.insertAdjacentHTML("afterbegin", `<nav class="tabs pagetabs" data-side aria-label="Sections">${items.map(([h, n]) => `<a href="${h}"${h === active ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`);
+  sideTabs();
+}
+// copies the page's main tab bar into the sidebar and keeps the two in step; on desktop the original bar is hidden
+function sideTabs() {
+  const sub = $("#sidesub"), bar = $("main [data-side]"); if (!sub || !bar || bar.dataset.mirrored) return;
+  bar.dataset.mirrored = 1; bar.classList.add("side-mirrored");
+  const items = [...bar.children];
+  const draw = () => { sub.innerHTML = items.map((el, i) => el.classList.contains("hide") ? "" : `<a href="${el.getAttribute("href") || "#"}" data-i="${i}"${el.classList.contains("on") ? ' class="on" aria-current="true"' : ""}>${($(".lg", el) || el).textContent}</a>`).join(""); };
+  sub.addEventListener("click", (e) => { const a = e.target.closest("a[data-i]"); if (!a) return; const el = items[+a.dataset.i]; if (el.tagName === "BUTTON") { e.preventDefault(); el.click(); const r = bar.parentElement.getBoundingClientRect(); if (r.top < -40 || r.top > innerHeight * 0.6) bar.parentElement.scrollIntoView({ behavior: "smooth" }); } });
+  new MutationObserver(draw).observe(bar, { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true }); draw();
 }
 const PLAY_TABS = [["customize.html", "Build your model"], ["gut.html", "Gut check"], ["blind.html", "Blind test"]];
 // tiny markdown: paragraphs, ## headings, > quotes, **bold**, *italic*, [links](url). Escapes everything else.
@@ -196,8 +213,13 @@ function notePicker(el, col, snap) {
   const sel = $("select", el), out = $(".note", el);
   const show = () => {
     const t = sel.value, v = snap?.teams[t], n = col.notes?.[t];
-    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${tl(t, col.season)} this week.</span>`}</p>`;
+    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${tl(t, col.season)} this week.</span>`}</p>${game(t)}`;
   };
+  let K = {}; const game = (t) => {   // that team's game this week, with a link to its breakdown or preview
+    const id = Object.keys(K).find((k) => k.startsWith(`${col.season}_${String(col.week).padStart(2, "0")}_`) && k.split("_").slice(2).includes(t)); if (!id) return "";
+    const [, , a, h] = id.split("_"), o = t === a ? h : a, done = new Date(K[id]) < Date.now();
+    return `<p class="small" style="margin:0">Week ${col.week}: ${t === a ? "at" : "vs"} ${tl(o, col.season)} <a class="pv" href="matchup.html?g=${id}">${done ? "Breakdown" : "Preview"}</a></p>`; };
+  kickoffs().then((k) => { K = k || {}; show(); });
   sel.addEventListener("change", () => { store.set("sl_team", sel.value); show(); }); show();
 }
 async function seasonPicker(el, onChange, initial) {

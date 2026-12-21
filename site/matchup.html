@@ -11,14 +11,16 @@
 </head>
 <body>
 <main>
+  <a class="back small" id="back" href="picks.html">&larr; All games</a>
   <div class="kick" id="kick">&nbsp;</div>
   <h1 id="title">&nbsp;</h1>
   <div class="card mu-odds" id="odds"></div>
   <p class="small" id="vegas"></p>
   <div id="bd" class="hide"></div>
-  <h2 id="nowh" class="hide">The two teams now</h2>
+  <div id="nowwrap">
   <div class="card" style="padding:4px 10px;margin-top:18px"><table class="mu" id="cmp"></table></div>
   <div class="grid2" id="notes" style="margin-top:18px"></div>
+  </div>
   <p class="small" id="foot" style="margin-top:18px"></p>
 </main>
 <script src="common.js"></script>
@@ -38,7 +40,7 @@ function breakdown(g, B, a, h, y) {
   const pmT = g.pm > 0 ? h : a, Ea = 1 - g.E, dA = -g.delta;
   $("#bd").innerHTML = `
     <h2>How the game was played</h2>
-    <p class="small">The stats the model reads from every snap. Success rate is the share of plays that gained enough yards for the situation. EPA per play is how much each play changed the expected points on that drive, with turnover plays left out so they're only counted once, in their own row.</p>
+    <p class="small"><a href="how.html#breakdown">How breakdowns work</a>. The stats the model reads from every snap. EPA per play is how much each play changed the expected points on that drive, with turnover plays left out since they get their own row. Success rate is the share of plays with positive EPA, meaning the offense was better off after the snap.</p>
     ${tbl([["Plays", A.off.n, H.off.n], ["Success rate", pct(A.off.sr), pct(H.off.sr), A.off.sr, H.off.sr], ["EPA per play", sg(A.off.epa, 3), sg(H.off.epa, 3), A.off.epa, H.off.epa], ["Turnovers", A.off.to, H.off.to, -A.off.to, -H.off.to],
       ["Stats-based win chance", pct(A.q), pct(H.q), A.q, H.q]])}
     <p class="small">${statLine}</p>
@@ -53,7 +55,7 @@ function breakdown(g, B, a, h, y) {
     ${tbl([["Rating before", g.pre[1].toFixed(1), g.pre[0].toFixed(1)], ["Pregame chance", pct(Ea), pct(g.E)],
       ["Game score", n3(1 - g.s), n3(g.s), 1 - g.s, g.s], ["Change", sg(dA), sg(g.delta), dA, g.delta], ["Rating after", g.post[1].toFixed(1), g.post[0].toFixed(1), g.post[1], g.post[0], "tot"]])}
     <p class="small">${g.neutral ? "Neutral site, so no home edge." : `The ${tl(h, y)} got ${g.hfa} rating points for home field.`}${Math.abs(g.qb) >= 1 ? ` The quarterback matchup was worth ${Math.abs(g.qb).toFixed(0)} more to the ${tl(g.qb > 0 ? h : a, y)}.` : ""} The final margin was ${g.hs === g.as_ ? "zero" : `${tl(g.hs > g.as_ ? h : a, y)} by ${Math.abs(g.hs - g.as_)}`}; the play-by-play says ${Math.abs(g.pm) < 0.5 ? "dead even" : `${tl(pmT, y)} by ${Math.abs(g.pm).toFixed(1)}`}, which makes the blended margin ${Math.abs(g.blend) < 0.05 ? "even" : `${tl(g.blend > 0 ? h : a, y)} by ${Math.abs(g.blend).toFixed(1)}`}. The ${tl(dA > 0 ? a : h, y)} gain ${Math.abs(g.delta).toFixed(1)} points, and the ${tl(dA > 0 ? h : a, y)} lose the same.</p>`;
-  $("#bd").classList.remove("hide"); $("#nowh").classList.remove("hide");
+  $("#bd").classList.remove("hide");
 }
 const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the spread
 (async () => {
@@ -94,7 +96,9 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   const iw = past ? {} : snap.ifwin || {}, od = past ? {} : snap.odds || {};
   const BD = played && y === meta.current && id ? (await getJSON(`breakdowns_${y}`).catch(() => null)) : null, bg = BD?.games[id];
   if (bg) breakdown(bg, BD, a, h, y);
-  if (past) (bg ? $("#nowh") : $("#vegas")).insertAdjacentHTML("afterend", `<p class="small"><b>This game has been played.</b> The comparison below uses each team's numbers as of ${y < meta.current ? `the end of the ${y} season` : "now"}, not before kickoff.</p>`);
+  if (wk && y === meta.current) { $("#back").href = `picks.html?w=${wk}`; $("#back").innerHTML = `&larr; All ${wk > 18 ? "playoff" : "Week " + wk} games`; }
+  if (bg) { const w = $("#nowwrap"); w.outerHTML = `<details class="fold" id="nowfold" style="margin-top:30px"><summary>The two teams now: ratings, records and the week's column notes</summary>${w.innerHTML}</details>`; }
+  if (past) (bg ? $("#nowfold summary") : $("#vegas")).insertAdjacentHTML("afterend", `<p class="small"><b>This game has been played.</b> The comparison below uses each team's numbers as of ${y < meta.current ? `the end of the ${y} season` : "now"}, not before kickoff.</p>`);
   const rec = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`, sgn = (x) => fmt(x, 1, true);
   const rows = [
     ["Power rating", `${ra[0]} <small>(${ord(ra[1])})</small>`, `${rh[0]} <small>(${ord(rh[1])})</small>`, ra[0], rh[0]],
@@ -118,7 +122,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
     return `<div class="card"><a class="team" href="team.html?t=${t}&y=${y}" style="text-decoration:none">${badge(t, 30)}<span>${fullName(t, y)}<small>${T.div}</small></span></a>
       <p class="small" style="margin:10px 0 4px">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
       ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t], true, y)}</div>` : ""}</div>`; }).join("");
-  $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${tl(a, y)} ${g[2].slice(0, 2)} ${tl(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number. <a href="picks.html">All of this week's picks</a>.`;
+  $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${tl(a, y)} ${g[2].slice(0, 2)} ${tl(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number.`;
 })().catch(showError);
 </script>
 </body></html>
