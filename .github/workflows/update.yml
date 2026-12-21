@@ -41,7 +41,8 @@ jobs:
       - name: Click through the whole site before publishing
         run: |
           pip install playwright==1.63.0
-          python -m playwright install --with-deps chromium
+          # GitHub's machines already have Google Chrome; only download a browser if it's missing
+          if command -v google-chrome > /dev/null; then export USE_SYSTEM_CHROME=1; else python -m playwright install --with-deps chromium; fi
           python -m http.server 8765 --directory site > /dev/null 2>&1 &
           sleep 2
           python tests/site_test.py
