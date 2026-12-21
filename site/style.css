@@ -520,13 +520,13 @@ table.mini .rk { width: 22px; font: 700 14px var(--mono); color: var(--mut); } t
 .front .lead-art .by { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
 aside.side .about { font-size: 12.5px; line-height: 1.45; color: var(--mut); margin: -2px 8px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 /* column photos (Getty embeds) */
-.photo { margin: 6px 0 18px; max-width: 760px; }
-.photo iframe, .photo .gie-single { width: 100% !important; max-width: 100%; height: auto !important; aspect-ratio: var(--ar); border: 0; display: block; }
+.photo { margin: 6px 0 18px; }
+.photo .getty { display: block !important; width: 100% !important; max-width: none !important; background: transparent !important; }
 .lead-art .photo { margin: 0 0 16px; }
 /* lead photo with the headline on it */
 .photo { border-radius: 12px; overflow: hidden; }
 .hero { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 14px; background: #15181d; }
-.hero .photo { aspect-ratio: var(--ar); } .hero .photo > a.gie-single { display: none !important; }
+.hero .photo { min-height: 200px; } .hero .photo .getty { color: #9aa3ad !important; }
 .hero .photo { margin: 0; border-radius: 0; max-width: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 32%, rgba(0,0,0,0) 60%); pointer-events: none; z-index: 1; }
 .hero-h { position: absolute; left: 24px; right: 24px; bottom: 34px; z-index: 2; color: #fff; text-decoration: none; transform-origin: left bottom; transition: transform .2s ease; }
