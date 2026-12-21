@@ -51,7 +51,7 @@
 </main>
 <script src="common.js"></script>
 <script>
-nav("customize.html");
+nav("customize.html"); pageTabs(PLAY_TABS, "customize.html");
 const CTL = [
   ["K", "How fast ratings react", 10, 120, 1, "How much one game moves a rating. Higher reacts faster but chases noise.", (v) => v.toFixed(0)],
   ["carry", "Carry over from last season", 0, 1, 0.01, "0 starts everyone at average each year. 1 keeps last year's rating as is.", (v) => Math.round(v * 100) + "%"],

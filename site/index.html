@@ -11,32 +11,24 @@
 <main>
   <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
   <section class="yours hide" id="yours"></section>
-  <div id="sub1"></div>
   <h2 id="rankings">NFL rankings</h2>
-  <p class="lead">The power rating is who I'd pick on a neutral field next week. The season grade is who has had the best year. Playoff odds come from playing out the rest of the season 10,000 times.</p>
-  <div class="tabs" id="tabs" style="margin-bottom:12px"><button data-v="power" class="on">Power</button><button data-v="grade">Season grade</button><button data-v="odds">Playoff odds</button></div>
+  <p class="lead">The power rating is who I'd pick on a neutral field next week. The season grade is who has had the best year. <a href="how.html">How it works</a>.</p>
+  <div class="tabs" id="tabs" style="margin-bottom:12px"><button data-v="power" class="on">Power</button><button data-v="grade">Season grade</button><a href="records.html">All-time</a></div>
   <div class="row" style="margin-bottom:14px;gap:8px">
     <select id="season" aria-label="Season"></select><select id="week" aria-label="Week"></select>
   </div>
   <p class="small" id="explain"></p>
   <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
   <p class="small" id="rebuilt"></p>
-  <section id="picksSec">
-    <h2>This week's picks</h2>
-    <p class="small">The model's chance next to what the betting line implies. Picks are logged before kickoff and never changed. <a href="picks.html">See every logged pick</a>.</p>
-    <div class="card" style="padding:4px 10px"><table id="picks"></table></div>
-  </section>
-  <h2>How accurate is it?</h2>
-  <p class="lead" id="acc"></p>
-  <div class="card"><div id="bt"></div></div>
-  <p class="small" style="margin-top:14px">Want the details? <a href="how.html">Here's how the formulas work</a>, with a real game worked through step by step.</p>
+  <div id="sub1"></div>
   <footer id="foot"></footer>
 </main>
 <script src="common.js"></script>
 <script>
 nav("index.html");
 const q = new URLSearchParams(location.search);
-let view = q.get("view") || "power", season, meta, W, S, wi, open = new Set(), COLS = [];
+if (q.get("view") === "odds") location.replace("playoffs.html");
+let view = q.get("view") === "grade" ? "grade" : "power", season, meta, W, S, wi, open = new Set(), COLS = [];
 const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Math.round(x * 100)) + "%";
 const move = (now, before) => { if (!before) return ""; const d = before - now; return d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""; };
 async function loadSeason(y) {
@@ -44,10 +36,6 @@ async function loadSeason(y) {
   const ws = W.weeks; $("#week").innerHTML = ws.map((w, i) => `<option value="${i}">${w.label}${w.partial ? " (in progress)" : ""}</option>`).join("");
   wi = ws.length - 1; const qw = q.get("week"); if (qw && y === +q.get("season")) { const k = ws.findIndex((w) => String(w.w) === qw); if (k >= 0) wi = k; }
   $("#week").value = wi; draw();
-}
-function oddsSnap() { // latest snapshot at or before this week that has playoff odds
-  for (let i = wi; i >= 0; i--) if (W.weeks[i].odds) return [i, W.weeks[i]];
-  return [null, null];
 }
 function draw() {
   const snap = W.weeks[wi], prev = W.weeks[wi - 1], latest = wi === W.weeks.length - 1, cur = season === meta.current && latest;
@@ -58,17 +46,7 @@ function draw() {
   const head = (cols) => `<tr><th></th><th>Team</th>${cols}</tr>`;
   const teamCell = (t) => `<td><div class="team">${badge(t.t, 34)}<div><a href="team.html?t=${t.t}&y=${season}" onclick="event.stopPropagation()" style="text-decoration:none">${shortName(t.t, season)}</a><small>${recS(t)}</small></div></div></td>`;
   let html;
-  if (view === "odds") {
-    const [oi, os] = oddsSnap();
-    if (!os) { $("#explain").textContent = "Playoff odds start after week 1."; $("#tbl").innerHTML = ""; return; }
-    const o = os.odds, po = W.weeks[oi - 1]?.odds, nb = season >= 2020 ? "the 1 seed" : "a bye";
-    $("#explain").textContent = (oi !== wi ? `The regular season is over, so these are the last odds, from ${os.label}. ` : `As of ${os.label}. `) + `Each team's chance to make the playoffs, win its division, get ${nb}, and win the Super Bowl. Ties are broken at random, which is simpler than the real rules.`;
-    const rows = T.slice().sort((a, b) => o[b.t][4] - o[a.t][4] || o[b.t][0] - o[a.t][0]);
-    html = head(`<th class="num">Playoffs</th><th class="num hide-sm">Division</th><th class="num hide-sm">${season >= 2020 ? "1 seed" : "Bye"}</th><th class="num">Super Bowl</th>`) + rows.map((t, i) => {
-      const x = o[t.t], d = po ? Math.round((x[0] - po[t.t][0]) * 100) : 0;
-      return `<tr class="click" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}<td class="num pct">${pct(x[0])}${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "+" : "\u2212"}${Math.abs(d)}</span>` : ""}</td><td class="num pct hide-sm">${pct(x[1])}</td><td class="num pct hide-sm">${pct(x[2])}</td><td class="num"><b>${pct(x[4])}</b></td></tr>`;
-    }).join("");
-  } else {
+  {
     const pw = view === "power", rows = T.slice().sort((a, b) => pw ? a.prank - b.prank : a.grank - b.grank);
     $("#explain").textContent = pw
       ? (cur ? `Through ${snap.label.toLowerCase()}. Ratings include the quarterback each team is expected to start next.` : `Going into the game after ${snap.label.toLowerCase()}, with that game's starting quarterback.`) + " 1500 is an average team, and 100 points is worth about 4 to 5 points on the scoreboard. Arrows show the change from the week before."
@@ -85,8 +63,7 @@ function draw() {
     }).join("");
   }
   $("#tbl").innerHTML = html;
-  $$("#tbl tr.click").forEach((r) => r.addEventListener("click", () => { if (view === "odds") { location.href = `team.html?t=${r.dataset.t}&y=${season}`; return; } const t = r.dataset.t; open.has(t) ? open.delete(t) : open.add(t); draw(); }));
-  $("#picksSec").classList.toggle("hide", !cur || !meta.picks.length);
+  $$("#tbl tr.click").forEach((r) => r.addEventListener("click", () => { const t = r.dataset.t; open.has(t) ? open.delete(t) : open.add(t); draw(); }));
   $("#rebuilt").textContent = cur ? "" : "Past weeks are rebuilt from the data using only games played by then. They weren't saved at the time, except the logged picks.";
   history.replaceState(null, "", `?view=${view}&season=${season}&week=${snap.w}`);
 }
@@ -151,13 +128,6 @@ async function story() {
   $$("#tabs button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
   await loadSeason(y0);
   story().catch(showError); subscribeBox($("#sub1"));
-  const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
-  $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => `<tr><td>${p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`).join("");
-  const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);
-  const beat = bt.filter((r) => r.model > r.vegas).length; let streak = 0; for (let i = bt.length - 1; i >= 0 && bt[i].vegas > bt[i].model; i--) streak++;
-  $("#acc").textContent = `From ${bt[0].season} through this season, the model picked ${Math.round(tot("model") * 1000) / 10}% of games right. The closing betting line picked ${Math.round(tot("vegas") * 1000) / 10}%. It beat Vegas in ${beat} of ${bt.length} seasons${streak > 1 ? `, and Vegas has come out ahead every year since ${bt[bt.length - streak].season}` : ""}. None of these seasons were used to build it.`;
-  $("#bt").innerHTML = `<div class="row small" style="gap:18px;margin-bottom:10px"><span><i class="key" style="background:var(--bar)"></i>Model</span><span><i class="key" style="background:var(--bar2)"></i>Vegas</span></div>` +
-    bt.map((r) => `<div style="display:grid;grid-template-columns:44px 1fr 48px;gap:4px 10px;align-items:center;margin:6px 0"><b style="font:600 14px var(--mono)">${r.season}</b><div><div class="bar" style="margin-bottom:3px"><i style="width:${(r.model - .5) / .25 * 100}%"></i></div><div class="bar"><i class="solid" style="width:${(r.vegas - .5) / .25 * 100}%"></i></div></div><span style="font:500 13px/1.25 var(--mono);color:var(--mut)">${Math.round(r.model * 100)}%<br>${Math.round(r.vegas * 100)}%</span></div>`).join("") + `<p class="small" style="margin:10px 0 0">Bars start at 50%, a coin flip. Ties and games with no favorite are left out. <a href="picks.html">The live pick log</a> tracks every pick made since the site started.</p>`;
   $("#foot").textContent = `Updated through games played on ${meta.updated}. The site updates itself every Tuesday and Thursday morning.`;
 })();
 </script>

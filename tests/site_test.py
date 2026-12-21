@@ -43,7 +43,7 @@ async def main():
                 weeks = await pg.eval_on_selector_all("#week option", "o => o.map(x => x.value)")
                 for wk in (weeks if y in (seasons[0], "2023") else [weeks[0], weeks[len(weeks) // 2], weeks[-1]]):
                     await pg.select_option("#week", wk)
-                    for v in ("power", "grade", "odds"):
+                    for v in ("power", "grade"):
                         await pg.click(f"#tabs button[data-v={v}]"); await check(f"rankings {y} wk{wk} {v}", "#tbl tr" if v != "odds" else None, 33 if v != "odds" else 0)
             await pg.select_option("#season", seasons[0]); await pg.click("#tabs button[data-v=power]")
             await pg.click("#tbl tr.click"); await check("expand team", ".gl span", 4)
@@ -59,7 +59,7 @@ async def main():
             await pg.click("#lock"); await check("lock and test", "#testafter:not(.hide)", 1)
             await pg.fill("#c_K", "90"); await pg.dispatch_event("#c_K", "input"); await pg.wait_for_timeout(400); await check("slider"); await check("test hides after slider", "#testbefore:not(.hide)", 1)
             await pg.select_option("#season", "2010"); await pg.wait_for_timeout(300); await check("customize season", "#tbl tr", 33)
-            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(800); await pg.click(".fold summary"); await pg.wait_for_timeout(200); await check("picks", "#tbl tr", 2)
+            await pg.goto(BASE + "picks.html?tab=log"); await pg.wait_for_timeout(800); await pg.click("section[data-v=log] .fold summary"); await pg.wait_for_timeout(200); await check("picks", "#tbl tr", 2)
             await pg.goto(BASE + "how.html"); await pg.wait_for_timeout(800); await check("how", "#work1 tr", 5)
             for mode in ("gut", "blind"):
                 for y in (seasons[0], "2012"):
@@ -120,7 +120,12 @@ async def main():
             await pg.goto(BASE + "index.html"); await pg.wait_for_selector("#tbl tr.click", timeout=8000); await pg.wait_for_timeout(600); await check("your teams", "#yours .card", 1)
             await pg.goto(BASE + "team.html?t=DET"); await pg.wait_for_timeout(900); await pg.click("#fol"); await pg.wait_for_timeout(200)
             # picks scoreboard renders (with or without picks yet)
-            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(1200); await check("picks scoreboard", "#vkpis .card", 4)
+            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(1200)
+            for tab, sel, n in (("week", "#ptabs button", 4), ("log", "#kpis .card", 4), ("record", "#bt .bar", 4), ("dante", "#vkpis .card", 4)):
+                await pg.click(f"#ptabs button[data-v={tab}]"); await pg.wait_for_timeout(200); await check(f"picks {tab}", sel, n)
+            # Play tabs link the three games
+            for href in ("gut.html", "blind.html", "customize.html"):
+                await pg.click(f"nav.pagetabs a[href='{href}']"); await pg.wait_for_timeout(1500); await check(f"play tab {href}", "nav.pagetabs a.on", 1)
             # theme switch: flips, survives a reload, and team charts redraw without errors
             for page in ("index.html", "team.html?t=SEA"):
                 await pg.goto(BASE + page); await pg.wait_for_timeout(700)
@@ -133,7 +138,7 @@ async def main():
             # contrast: every bit of text on every page, in both themes, against what's actually behind it
             for th in ("light", "dark"):
                 await pg.evaluate(f"localStorage.setItem('sl_theme', '{th}')")
-                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "columns.html", "playoffs.html", "playoffs.html?season=2024", "records.html", "records.html?tab=upsets"):
+                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "picks.html?tab=record", "picks.html?tab=dante", "columns.html", "playoffs.html", "playoffs.html?season=2024", "records.html", "records.html?tab=upsets"):
                     await pg.goto(BASE + page); await pg.wait_for_timeout(900)
                     if "index" in page: await pg.click("#tbl tr.click")
                     bad = await pg.evaluate(CONTRAST)

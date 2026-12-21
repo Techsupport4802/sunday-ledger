@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: pick log</title><meta name="theme-color" content="#ffffff">
+<title>The Sunday Ledger: picks</title><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
@@ -8,18 +8,33 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>Pick log</h1>
-  <p class="lead">Every pick the model has made since the site started, saved before kickoff and never edited. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
-  <div class="kpis" id="kpis"></div>
-  <p class="small" id="note"></p>
-  <details class="fold"><summary>Show the games</summary>
-  <div class="row" style="margin:12px 0"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
-  <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
-  </details>
-  <p class="small">Want the longer track record? The <a href="index.html#acc">rankings page</a> has every season since 2019, picked as if each week were live.</p>
-  <section id="vs">
-    <h2>Dante vs. the model</h2>
-    <p class="lead">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
+  <h1>Picks</h1>
+  <p class="lead">Every pick is logged before kickoff and never changed, so the record is the record.</p>
+  <div class="tabs" id="ptabs" style="margin-bottom:8px"><button data-v="week"><span class="lg">This week</span><span class="sm">Week</span></button><button data-v="log"><span class="lg">Pick log</span><span class="sm">Log</span></button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
+  <section data-v="week">
+    <h2 style="border:0;margin-top:14px;padding:0">This week's picks</h2>
+    <p class="small">The model's chance next to what the betting line implies.</p>
+    <div class="card" style="padding:4px 10px"><table id="picks"></table></div>
+    <p class="small hide" id="nopicks">Next week's picks are logged Tuesday morning, after Monday night's game.</p>
+  </section>
+  <section data-v="log" class="hide">
+    <h2 style="border:0;margin-top:14px;padding:0">Pick log</h2>
+    <p class="small">Every pick the model has made since the site started. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
+    <div class="kpis" id="kpis"></div>
+    <p class="small" id="note"></p>
+    <details class="fold"><summary>Show the games</summary>
+    <div class="row" style="margin:12px 0"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
+    <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
+    </details>
+  </section>
+  <section data-v="record" class="hide">
+    <h2 style="border:0;margin-top:14px;padding:0">How accurate is it?</h2>
+    <p class="lead" id="acc"></p>
+    <div class="card"><div id="bt"></div></div>
+  </section>
+  <section data-v="dante" class="hide" id="vs">
+    <h2 style="border:0;margin-top:14px;padding:0">Dante vs. the model</h2>
+    <p class="small">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
     <div class="kpis" id="vkpis"></div>
     <p class="small" id="vnote"></p>
     <details class="fold" id="vfold"><summary>Show my picks</summary>
@@ -61,6 +76,21 @@ async function versus(meta) {
 (async () => {
   const meta = await getJSON("meta"), L = meta.live.slice().reverse();
   versus(meta).catch(showError);
+  // this week
+  const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
+  $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => `<tr><td>${p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`).join("");
+  $("#picks").closest(".card").classList.toggle("hide", !meta.picks.length); $("#nopicks").classList.toggle("hide", meta.picks.length > 0);
+  // track record
+  const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);
+  const beat = bt.filter((r) => r.model > r.vegas).length; let streak = 0; for (let i = bt.length - 1; i >= 0 && bt[i].vegas > bt[i].model; i--) streak++;
+  $("#acc").textContent = `From ${bt[0].season} through this season, the model picked ${Math.round(tot("model") * 1000) / 10}% of games right. The closing betting line picked ${Math.round(tot("vegas") * 1000) / 10}%. It beat Vegas in ${beat} of ${bt.length} seasons${streak > 1 ? `, and Vegas has come out ahead every year since ${bt[bt.length - streak].season}` : ""}. None of these seasons were used to build it.`;
+  $("#bt").innerHTML = `<div class="row small" style="gap:18px;margin-bottom:10px"><span><i class="key" style="background:var(--bar)"></i>Model</span><span><i class="key" style="background:var(--bar2)"></i>Vegas</span></div>` +
+    bt.map((r) => `<div style="display:grid;grid-template-columns:44px 1fr 48px;gap:4px 10px;align-items:center;margin:6px 0"><b style="font:600 14px var(--mono)">${r.season}</b><div><div class="bar" style="margin-bottom:3px"><i style="width:${(r.model - .5) / .25 * 100}%"></i></div><div class="bar"><i class="solid" style="width:${(r.vegas - .5) / .25 * 100}%"></i></div></div><span style="font:500 13px/1.25 var(--mono);color:var(--mut)">${Math.round(r.model * 100)}%<br>${Math.round(r.vegas * 100)}%</span></div>`).join("") + `<p class="small" style="margin:10px 0 0">Every season since ${bt[0].season}, picked as if each week were live, using only what was known before kickoff. Bars start at 50%, a coin flip. Ties and games with no favorite are left out.</p>`;
+  // tabs
+  const show = (v) => { $$("#ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$("main section[data-v]").forEach((s) => s.classList.toggle("hide", s.dataset.v !== v)); const u = new URL(location.href); u.searchParams.set("tab", v); history.replaceState(null, "", u); };
+  $$("#ptabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));
+  const want = new URLSearchParams(location.search).get("tab");
+  show(["week", "log", "record", "dante"].includes(want) ? want : meta.picks.length ? "week" : "log");
   const done = L.filter((g) => g.S !== null && g.S !== 0.5), right = done.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
   const vg = done.filter((g) => g.line), vr = vg.filter((g) => (g.line > 0) === (g.S === 1)).length;
   const ll = done.reduce((s, g) => s - (g.S ? Math.log(g.p) : Math.log(1 - g.p)), 0) / Math.max(1, done.length);

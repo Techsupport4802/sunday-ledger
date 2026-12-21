@@ -76,14 +76,21 @@ function setTheme(t) {
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0e1116" : "#ffffff";
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
+const MENU = [["index.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Picks"], ["columns.html", "Columns"], ["customize.html", "Play"]];
+const MENU_OF = { "records.html": "index.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
 function nav(active) {
-  const pages = [["index.html", "Rankings", "Rankings"], ["playoffs.html", "Playoffs", "Playoffs"], ["picks.html", "Pick log", "Picks"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
-  document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${pages
-    .map(([h, n, s, w]) => `<a href="${h}" class="${[h === active && "on", w].filter(Boolean).join(" ")}"><span class="long">${n}</span><span class="short">${s}</span></a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="playoffs.html">Playoffs</a><a href="picks.html">Pick log</a><a href="records.html">Record book</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
-  $("#tog").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+  const on = MENU_OF[active] || active;
+  document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${MENU
+    .map(([h, n]) => `<a href="${h}"${h === on ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt="">${[...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
+  [$("#tog"), $("#tog2")].forEach((b) => b.addEventListener("click", () => setTheme(isDark() ? "light" : "dark")));
   const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
 }
+// a row of tabs that are links to sibling pages (Play, and Rankings / All-time)
+function pageTabs(items, active, where = $("main")) {
+  where.insertAdjacentHTML("afterbegin", `<nav class="tabs pagetabs" aria-label="Sections">${items.map(([h, n]) => `<a href="${h}"${h === active ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`);
+}
+const PLAY_TABS = [["customize.html", "Build your model"], ["gut.html", "Gut check"], ["blind.html", "Blind test"]];
 // tiny markdown: paragraphs, ## headings, > quotes, **bold**, *italic*, [links](url). Escapes everything else.
 function md(src) {
   const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
