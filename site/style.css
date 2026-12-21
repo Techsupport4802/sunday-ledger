@@ -249,6 +249,19 @@ tr.mine td { background: color-mix(in srgb, var(--acc) 9%, transparent); }
 .mu-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 14px; gap: 2px; } .mu-bar i { display: block; height: 100%; }
 table.mu td, table.mu td.num { font: 500 15.5px var(--sans); } table.mu td.lbl { text-align: center; color: var(--mut); font-size: 13.5px; }
 table.mu td small { color: var(--mut); font-size: 12.5px; } table.mu td.best { color: var(--good); font-weight: 700; }
+/* team links take the team's color on hover */
+a[data-hc] { transition: color .12s, text-decoration-color .12s, box-shadow .12s; }
+a[data-hc]:hover { color: var(--hl); text-decoration-color: var(--hl); }
+[data-theme="dark"] a[data-hc]:hover { color: var(--hd); text-decoration-color: var(--hd); }
+a[data-hc].card:hover, a[data-hc].seed:hover, .arch a[data-hc]:hover { border-color: var(--hl); color: inherit; }
+[data-theme="dark"] a[data-hc].card:hover, [data-theme="dark"] a[data-hc].seed:hover { border-color: var(--hd); }
+.sitefoot .teams a[data-hc]:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hl); color: inherit; }
+[data-theme="dark"] .sitefoot .teams a[data-hc]:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hd); }
+a[data-hc] .badge { transition: transform .12s; } a[data-hc]:hover .badge { transform: scale(1.06); }
+/* preview button */
+a.pv { display: inline-block; vertical-align: 1px; margin-left: 6px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: 700 12px/1.6 var(--sans); text-decoration: none; letter-spacing: .2px; white-space: nowrap; }
+a.pv::after { content: " \2192"; color: var(--acc); }
+a.pv:hover { border-color: var(--acc); color: var(--ink); background: color-mix(in srgb, var(--acc) 8%, var(--card)); }
 /* follow */
 .followbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 7px 12px; font: 700 14.5px var(--sans); cursor: pointer; }
 .followbtn[aria-pressed="true"] { background: currentColor; } .followbtn[aria-pressed="true"] span, .followbtn[aria-pressed="true"] svg { color: var(--tc1, var(--bg)); }

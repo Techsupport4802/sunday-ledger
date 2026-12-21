@@ -80,7 +80,7 @@ async function versus(meta) {
   const K = await kickoffs();
   const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
   $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => { const code = (n) => Object.keys(meta.names).find((k) => meta.names[k] === n), [an, hn] = p.game.split(" at "), A = code(an), H = code(hn), when = A && H && findKick(K, meta.current, A, H, p.date)?.at;
-    return `<tr><td>${A && H ? `${tl(A, meta.current)} at ${tl(H, meta.current)} <a class="small" href="matchup.html?a=${A}&h=${H}">preview</a>` : p.game}<br><span class="small">${when ? fmtKick(when) + " &middot; " : ""}</span><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${(() => { const t = Object.keys(meta.names).find((k) => meta.names[k] === p.pick); return t ? badge(t, 22) + " " + tl(t, meta.current) : p.pick; })()}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`; }).join("");
+    return `<tr><td>${A && H ? `${tl(A, meta.current)} at ${tl(H, meta.current)} <a class="pv" href="matchup.html?a=${A}&h=${H}">Preview</a>` : p.game}<br><span class="small">${when ? fmtKick(when) + " &middot; " : ""}</span><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${(() => { const t = Object.keys(meta.names).find((k) => meta.names[k] === p.pick); return t ? badge(t, 22) + " " + tl(t, meta.current) : p.pick; })()}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`; }).join("");
   $("#picks").closest(".card").classList.toggle("hide", !meta.picks.length); $("#nopicks").classList.toggle("hide", meta.picks.length > 0);
   // track record
   const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);
@@ -108,7 +108,7 @@ async function versus(meta) {
     $("#tbl").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + G.map((g) => {
       const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
       const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
-      return `<tr><td>${tl(g.away, g.season)} at ${tl(g.home, g.season)} <a class="small" href="matchup.html?g=${g.id}">preview</a><br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${tl(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
+      return `<tr><td>${tl(g.away, g.season)} at ${tl(g.home, g.season)} <a class="pv" href="matchup.html?g=${g.id}">Preview</a><br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${tl(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
     }).join("");
   };
   $("#wk").addEventListener("change", drawLog); drawLog();

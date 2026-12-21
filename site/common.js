@@ -90,8 +90,24 @@ function nav(active) {
   getJSON("meta").then((m) => { const g = m.generated ? new Date(m.generated) : null;
     $("#updated").textContent = `${g ? `Updated ${g.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}, through` : "Updated through"} games on ${new Date(m.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}. New numbers every Tuesday and Thursday morning.`; }).catch(() => {});
 }
+// links to a team page light up in that team's colors on hover: one color that reads on the light page and one for dark
+function hoverColors(t) {
+  const [, , c1, c2] = TEAMS[t], pick = (bg, toward) => {
+    for (const c of [c1, c2]) if (contrast(c, bg) >= 3) return c;
+    let [r, g, b] = [1, 3, 5].map((i) => parseInt(c1.slice(i, i + 2), 16));
+    for (let k = 0; k < 40; k++) { [r, g, b] = [r, g, b].map((v) => Math.round(v + (toward - v) * 0.08)); const h = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""); if (contrast(h, bg) >= 3) return h; }
+    return toward ? "#eef1f4" : "#0e1116";
+  };
+  return [pick("#ffffff", 0), pick("#0e1116", 255)];
+}
+function paintTeamLinks() {
+  document.querySelectorAll('a[href*="team.html?t="]:not([data-hc])').forEach((a) => {
+    const t = (a.getAttribute("href").match(/[?&]t=([A-Z]{2,3})/) || [])[1]; if (!TEAMS[t]) return;
+    const [l, d] = hoverColors(t); a.dataset.hc = t; a.style.setProperty("--hl", l); a.style.setProperty("--hd", d); a.style.setProperty("--h1", TEAMS[t][2]);
+  });
+}
 // tappable rows and cards work from the keyboard too: Tab to reach them, Enter or Space to open
-new MutationObserver(() => document.querySelectorAll(".click:not([tabindex])").forEach((el) => el.setAttribute("tabindex", "0"))).observe(document.documentElement, { childList: true, subtree: true });
+new MutationObserver(() => { document.querySelectorAll(".click:not([tabindex])").forEach((el) => el.setAttribute("tabindex", "0")); paintTeamLinks(); }).observe(document.documentElement, { childList: true, subtree: true });
 addEventListener("keydown", (e) => { const el = document.activeElement; if ((e.key === "Enter" || e.key === " ") && el && el.classList && el.classList.contains("click")) { e.preventDefault(); el.click(); } });
 // a row of tabs that are links to sibling pages (Play, and Rankings / All-time)
 function pageTabs(items, active, where = $("main")) {
