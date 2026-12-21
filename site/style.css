@@ -580,3 +580,8 @@ footer.sitefoot { margin-top: 8px; padding-top: 0; }
 .charts2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
 .charts2 > section.hide { display: none; } .charts2:has(> section.hide) { grid-template-columns: 1fr; }
 @media (max-width: 900px) { .charts2 { grid-template-columns: 1fr; } }
+/* the lead photo stays a sensible size; the rail takes the extra width */
+.front { grid-template-columns: minmax(0, 640px) minmax(280px, 1fr); }
+.front-rail { display: grid; gap: 16px; align-content: start; }
+@media (min-width: 1320px) { .front-rail { grid-template-columns: 1fr 1fr; gap: 0 22px; } }
+@media (max-width: 900px) { .front { grid-template-columns: 1fr; } }
