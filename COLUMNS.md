@@ -24,6 +24,10 @@ by: Your byline, or leave it blank
 
 `title`, `season` and `week` are required. If one is missing, Netlify's build fails and the site keeps the last good version, so nothing breaks in public.
 
+## Style
+
+Casual, in your own voice, the way you'd talk about it. Skip anything readers can get anywhere else: final scores, stat lines, game recaps. Spend the words on substance: what it means, why it happened, who's for real and who isn't, what to watch next. The model's own numbers (game grades, power ranks, playoff odds, where it disagrees with Vegas) are fair game, because nobody else has them, but use them to back a take, not as the take.
+
 ## Team notes
 
 Under the column, add a `## Teams` line, then one note per team, starting with its code:
