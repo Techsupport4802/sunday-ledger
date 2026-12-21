@@ -51,7 +51,7 @@ async function draw() {
   followButton($("#fol"), t);
   const cols = (await getColumns()).filter((c) => c.season === season && c.notes?.[t]);
   $("#newsl").innerHTML = cols.map((c) => { const v = W.weeks.find((w) => w.w === c.week)?.teams[t];
-    return `<li><div class="kick">Week ${c.week}${v ? ` &middot; ${ord(v[1])}, ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}` : ""}</div><p>${mdi(c.notes[t])}</p><div class="small">From the column: <a href="col-${c.slug}.html">${mdi(c.title)}</a></div></li>`; }).join("");
+    return `<li><div class="kick">Week ${c.week}${v ? ` &middot; ${ord(v[1])}, ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}` : ""}</div><p>${mdi(c.notes[t], true, season)}</p><div class="small">From the column: <a href="col-${c.slug}.html">${mdi(c.title)}</a></div></li>`; }).join("");
   $("#newsnote").textContent = cols.length ? `What the weekly column said about the ${shortName(t, season)}, newest first.` : `No notes on the ${shortName(t, season)} for ${season} yet. They come with each week's column.`;
   $("#ttabs button[data-v=news]").textContent = cols.length ? `News (${cols.length})` : "News";
   const lastW = W.weeks[W.weeks.length - 1], lastOdds = [...W.weeks].reverse().find((w) => w.odds);
@@ -70,10 +70,12 @@ async function draw() {
     $("#oddsnote").textContent = `Chance to make the playoffs after each week. Latest: ${pct(l[1])} to make it and ${pct(l[2])} to win the Super Bowl.`;
   }
   $("#upSec").classList.toggle("hide", !me.upcoming?.length);
-  $("#up").innerHTML = (me.upcoming || []).map(([w, o, date, p]) => `<tr><td class="small">Wk ${w}</td><td><div class="team">${badge(o.slice(3), 26)}<a href="matchup.html?${o.startsWith("at") ? `a=${t}&h=${o.slice(3)}` : `a=${o.slice(3)}&h=${t}`}">${o.slice(0, 3)}${shortName(o.slice(3), season)}</a></div></td><td class="small hide-sm">${date}</td><td class="num"><b>${Math.round(p * 100)}%</b></td></tr>`).join("");
+  const K = await kickoffs();
+  $("#up").innerHTML = (me.upcoming || []).map(([w, o, date, p]) => { const op = o.slice(3), [A, H] = o.startsWith("at") ? [t, op] : [op, t], k = findKick(K, season, A, H, date);
+    return `<tr><td class="small">Wk ${w}</td><td><div class="team">${badge(op, 26)}<span>${o.slice(0, 3)}${tl(op, season)} <a class="small" href="matchup.html?a=${A}&h=${H}">preview</a></span></div></td><td class="small hide-sm">${k ? fmtKick(k.at) : date}</td><td class="num"><b>${Math.round(p * 100)}%</b></td></tr>`; }).join("");
   $("#games").innerHTML = `<tr><th>Week</th><th>Opponent</th><th class="num">Result</th><th class="num">Grade</th></tr>` + me.games.map((g) => {
     const o = g[2].replace(/^(vs|at) /, "");
-    return `<tr><td class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</td><td><div class="team">${badge(o, 26)}${g[2].slice(0, 3)}${shortName(o, season)}</div></td><td class="num" style="white-space:nowrap">${g[3]}</td><td class="num">${stamp(g[4], true)}</td></tr>`;
+    return `<tr><td class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</td><td><div class="team">${badge(o, 26)}<span>${g[2].slice(0, 3)}${tl(o, season)}</span></div></td><td class="num" style="white-space:nowrap">${g[3]}</td><td class="num">${stamp(g[4], true)}</td></tr>`;
   }).join("");
   history.replaceState(null, "", `?t=${t}&y=${season}${$("#news").classList.contains("hide") ? "" : "&tab=news"}`);
 }

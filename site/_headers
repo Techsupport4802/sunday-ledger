@@ -1,0 +1,11 @@
+# Browser caching. Data changes a few times a week, so reuse it for 5 minutes and refresh quietly in the background.
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/common.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/rankgame.js
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/style.css
+  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+/share/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

@@ -108,6 +108,6 @@ from zoneinfo import ZoneInfo
 _s = pd.read_csv(os.path.join(HERE if "HERE" in globals() else os.path.dirname(os.path.abspath(__file__)), "data", "games.csv"), usecols=["game_id", "season", "gameday", "gametime"])
 _s = _s[(_s.season >= 2026) & _s.gametime.notna()]
 dump("kickoffs", {g: pd.Timestamp(f"{day} {tm}").tz_localize(ZoneInfo("America/New_York")).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ") for g, day, tm in zip(_s.game_id, _s.gameday, _s.gametime)})
-dump("meta", dict(backtest=bt, live=live, picks=picks, updated=str(d[d.S.notna()].gameday.max()), current=Y, week=int(cw.max()) if len(cw) else 0,
+dump("meta", dict(generated=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), backtest=bt, live=live, picks=picks, updated=str(d[d.S.notna()].gameday.max()), current=Y, week=int(cw.max()) if len(cw) else 0,
                   seasons=list(range(2006, Y + 1)), names=NAMES, example=ex, params=params))
 print(pd.DataFrame(bt).to_string()); print(ex)

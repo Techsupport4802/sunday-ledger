@@ -38,20 +38,29 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   const [W, S, cols] = await Promise.all([getJSON(`weeks_${y}`), getJSON(`season_${y}`), getColumns()]);
   const snap = W.weeks.at(-1), info = Object.fromEntries(S.teams.map((t) => [t.t, t])), A = info[a], H = info[h], live = meta.live.find((g) => g.id === id);
   const ra = snap.teams[a], rh = snap.teams[h];
-  const p = live ? live.p : 1 / (1 + 10 ** (-(rh[0] - ra[0] + meta.params.hfa) / 400));
-  const kick = id && K[id] ? new Date(K[id]) : null, played = live && live.S !== null;
+  let p = live ? live.p : 1 / (1 + 10 ** (-(rh[0] - ra[0] + meta.params.hfa) / 400));
+  const kick = id && K[id] ? new Date(K[id]) : null;
+  let played = live && live.S !== null, finalScore = live?.score, past = played || (kick && kick < Date.now()) || y < meta.current;
+  if (past && !live && id) {   // an older game: look up the model's pregame chance and the score
+    const G = await getJSON("games"), c = Object.fromEntries(G.cols.map((k, i) => [k, i]));
+    const i = G.games.findIndex((g) => g[c.season] === y && g[c.week] === wk && g[c.home_team] === h && g[c.away_team] === a);
+    if (i >= 0) { p = G.E[i]; const g = G.games[i]; if (g[c.home_score] !== null) { played = true; finalScore = `${g[c.away_score]}-${g[c.home_score]}`; } }
+  }
   document.title = `${shortName(a, y)} at ${shortName(h, y)} | The Sunday Ledger`;
   $("#kick").textContent = [wk && (wk > 18 ? "Playoffs" : `Week ${wk}`), kick && kick.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })].filter(Boolean).join(" \u00b7 ");
   $("#title").textContent = `${shortName(a, y)} at ${shortName(h, y)}`;
-  const side = (t, x, right) => `<div class="mu-side${right ? " r" : ""}">${badge(t, 44)}<div><div class="mu-nm">${shortName(t, y)}</div><div class="mu-p">${P(x)}</div></div></div>`;
-  $("#odds").innerHTML = `<div class="mu-row">${side(a, 1 - p)}<div class="mu-mid small">${played ? `Final: ${live.score}` : "Model's chance"}</div>${side(h, p, true)}</div>
-    <div class="mu-bar"><i style="width:${(1 - p) * 100}%;background:${teamLine(a)}"></i><i style="width:${p * 100}%;background:${teamLine(h)}"></i></div>`;
+  const ca = teamLine(a); let ch = teamLine(h);
+  if (contrast(ca, ch) < 1.6) { const alt = TEAMS[h][3]; ch = contrast(alt, ca) >= 1.6 && contrast(alt, pageBg()) >= 1.5 ? alt : isDark() ? "#c9ced6" : "#8a939e"; }
+  const side = (t, x, right) => `<div class="mu-side${right ? " r" : ""}">${badge(t, 44)}<div><div class="mu-nm">${tl(t, y)}</div><div class="mu-p">${P(x)}</div></div></div>`;
+  $("#odds").innerHTML = `<div class="mu-row">${side(a, 1 - p)}<div class="mu-mid small">${played ? `<b class="mu-final">${finalScore}</b><br>Final` : "Model's chance"}</div>${side(h, p, true)}</div>
+    <div class="mu-bar"><i style="width:${(1 - p) * 100}%;background:${ca}"></i><i style="width:${p * 100}%;background:${ch}"></i></div>${played ? `<p class="small" style="margin:8px 0 0;text-align:center">Percentages are the model's chances before kickoff.</p>` : ""}`;
   if (live && live.line) {
     const v = vegasP(live.line), fav = live.line > 0 ? h : a, gap = Math.round((p - v) * 100);
-    $("#vegas").innerHTML = `Vegas has the ${shortName(fav, y)} by ${Math.abs(live.line)}, about ${P(live.line > 0 ? v : 1 - v)} to win. ` +
-      (Math.abs(gap) >= 5 ? `<b>The model is ${Math.abs(gap)} points higher on the ${shortName(gap > 0 ? h : a, y)} than Vegas.</b>` : "The model and Vegas are close on this one.");
-  } else $("#vegas").textContent = live ? "" : "The model's official pick for this game is logged Tuesday morning; this is its current lean.";
-  const iw = snap.ifwin || {}, od = snap.odds || {};
+    $("#vegas").innerHTML = `Vegas has the ${tl(fav, y)} by ${Math.abs(live.line)}, about ${P(live.line > 0 ? v : 1 - v)} to win. ` +
+      (Math.abs(gap) >= 5 ? `<b>The model is ${Math.abs(gap)} points higher on the ${tl(gap > 0 ? h : a, y)} than Vegas.</b>` : "The model and Vegas are close on this one.");
+  } else $("#vegas").textContent = live || past ? "" : "The model's official pick for this game is logged Tuesday morning; this is its current lean.";
+  const iw = past ? {} : snap.ifwin || {}, od = past ? {} : snap.odds || {};
+  if (past) $("#vegas").insertAdjacentHTML("afterend", `<p class="small"><b>This game has been played.</b> The comparison below uses each team's numbers as of ${y < meta.current ? `the end of the ${y} season` : "now"}, not before kickoff.</p>`);
   const rec = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`, sgn = (x) => fmt(x, 1, true);
   const rows = [
     ["Power rating", `${ra[0]} <small>(${ord(ra[1])})</small>`, `${rh[0]} <small>(${ord(rh[1])})</small>`, ra[0], rh[0]],
@@ -66,7 +75,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   ];
   if (od[a] && od[h]) rows.push(["Playoff chances", P(od[a][0]), P(od[h][0])]);
   if (iw[a] && iw[h] && iw[a][2] === h) rows.push(["With a win / a loss", `${P(iw[a][0])} / ${P(iw[a][1])}`, `${P(iw[h][0])} / ${P(iw[h][1])}`]);
-  $("#cmp").innerHTML = `<tr><th class="num">${shortName(a, y)}</th><th style="text-align:center"></th><th>${shortName(h, y)}</th></tr>` + rows.map(([k, x, z, nx, nz]) => {
+  $("#cmp").innerHTML = `<tr><th class="num">${tl(a, y)}</th><th style="text-align:center"></th><th>${tl(h, y)}</th></tr>` + rows.map(([k, x, z, nx, nz]) => {
     const bx = nx !== undefined && nx > nz ? " best" : "", bz = nz !== undefined && nz > nx ? " best" : "";
     return `<tr><td class="num${bx}">${x}</td><td class="lbl">${k}</td><td class="${bz.trim()}">${z}</td></tr>`; }).join("");
   const met = A.games.filter((g) => g[2].slice(3) === h);
@@ -75,7 +84,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
     return `<div class="card"><a class="team" href="team.html?t=${t}&y=${y}" style="text-decoration:none">${badge(t, 30)}<span>${fullName(t, y)}<small>${T.div}</small></span></a>
       <p class="small" style="margin:10px 0 4px">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
       ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t])}</div>` : ""}</div>`; }).join("");
-  $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${shortName(a, y)} ${g[2].slice(0, 2)} ${shortName(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number. <a href="picks.html">All of this week's picks</a>.`;
+  $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${tl(a, y)} ${g[2].slice(0, 2)} ${tl(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number. <a href="picks.html">All of this week's picks</a>.`;
 })().catch(showError);
 </script>
 </body></html>

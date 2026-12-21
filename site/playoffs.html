@@ -63,9 +63,9 @@ function drawProj() {
   const tile = (x, i) => `<a class="seed${isFollowed(x.t) ? " mine" : ""}" href="team.html?t=${x.t}&y=${season}"><b>${i + 1}</b>${badge(x.t, 34)}<span class="nm">${shortName(x.t, season)}<small>${rec(snap.teams[x.t])} &middot; ${P(x.p)} at this seed</small></span></a>`;
   $("#seeds").innerHTML = sd.map(tile).join("");
   const hfa = meta.params.hfa, games = ns === 7 ? [[1, 6], [2, 5], [3, 4]] : [[2, 5], [3, 4]];
-  $("#wc").innerHTML = (ns === 7 ? `<div class="card wcg"><span class="small">Bye</span><div class="team">${badge(sd[0].t, 28)}${shortName(sd[0].t, season)}</div></div>` : "") + games.map(([a, b]) => {
+  $("#wc").innerHTML = (ns === 7 ? `<div class="card wcg"><span class="small">Bye</span><div class="team">${badge(sd[0].t, 28)}${tl(sd[0].t, season)}</div></div>` : "") + games.map(([a, b]) => {
     const h = sd[a].t, v = sd[b].t, p = winp(R(h), R(v), hfa);
-    return `<div class="card wcg"><span class="small">${a + 1} vs. ${b + 1}</span><div class="team">${badge(h, 28)}${shortName(h, season)}<span class="pct">${P(p)}</span></div><div class="team">${badge(v, 28)}${shortName(v, season)}<span class="pct">${P(1 - p)}</span></div></div>`;
+    return `<div class="card wcg"><span class="small">${a + 1} vs. ${b + 1}</span><div class="team">${badge(h, 28)}${tl(h, season)}<span class="pct">${P(p)}</span></div><div class="team">${badge(v, 28)}${tl(v, season)}<span class="pct">${P(1 - p)}</span></div></div>`;
   }).join("");
   const rows = teams.slice().sort((a, b) => snap.rounds[b][0] - snap.rounds[a][0] || snap.rounds[b][4] - snap.rounds[a][4]);
   const iw = snap.ifwin || {};
@@ -80,30 +80,29 @@ function drawProj() {
       return `<tr class="click${isFollowed(t) ? " mine" : ""}" onclick="location.href='team.html?t=${t}&y=${season}'"><td><div class="team">${badge(t, 30)}<span><a href="team.html?t=${t}&y=${season}">${shortName(t, season)}</a><small>${rec(snap.teams[t])}</small></span></div></td><td class="num"><b>${P(r[0])}</b></td><td class="num hide-sm small">${iw[t] && iw[t][0] - iw[t][1] >= 0.01 ? `${P(iw[t][0])} / ${P(iw[t][1])}` : ""}</td><td class="hide-sm">${strip(t)}</td><td class="num hide-sm">${P(o[1])}</td><td class="num">${P(r[2])}</td><td class="num">${P(r[3])}</td><td class="num">${P(r[4])}</td></tr>`; }).join("");
 }
 function drawBracket() {
-  const G = window.GAMES, c = G.cols, ix = Object.fromEntries(c.map((k, i) => [k, i]));
-  const rows = G.games.map((g, i) => ({ g, E: G.E[i] })).filter(({ g }) => g[ix.season] === season && g[ix.game_type] === 1);
-  const pw = [...new Set(rows.map(({ g }) => g[ix.week]))].sort((a, b) => a - b), first = pw.length ? pw[0] : 19;   // playoff weeks were 18-21 before the 17-game season
+  const rows = (window.PO[season] || []).map((r) => ({ w: r[0], h: r[1], a: r[2], hs: r[3], as: r[4], E: r[5] }));
+  const pw = [...new Set(rows.map((r) => r.w))].sort((a, b) => a - b), first = pw.length ? pw[0] : 19;   // playoff weeks were 18-21 before the 17-game season
   const names = Object.fromEntries(["Wild Card", "Divisional", "Conference", "Super Bowl"].map((n, i) => [first + i, n]));
   let right = 0, done = 0;
   $("#rounds").innerHTML = [first, first + 1, first + 2, first + 3].map((w) => {
-    const gs = rows.filter(({ g }) => g[ix.week] === w);
-    return `<div class="round"><h3>${names[w]}</h3>${gs.length ? gs.map(({ g, E }) => {
-      const h = g[ix.home_team], a = g[ix.away_team], hs = g[ix.home_score], as = g[ix.away_score], played = hs !== null;
+    const gs = rows.filter((r) => r.w === w);
+    return `<div class="round"><h3>${names[w]}</h3>${gs.length ? gs.map(({ h, a, hs, as, E }) => {
+      const played = hs !== null;
       const pick = E >= 0.5 ? h : a, hw = played && hs > as;
       if (played && hs !== as) { done++; if ((E >= 0.5) === hw) right++; }
-      const line = (t, s, p, won) => `<div class="team${played && !won ? " lost" : ""}">${badge(t, 26)}<span>${shortName(t, season)}</span><span class="pct">${played ? s : P(p)}</span></div>`;
+      const line = (t, s, p, won) => `<div class="team${played && !won ? " lost" : ""}">${badge(t, 26)}<span>${tl(t, season)}</span><span class="pct">${played ? s : P(p)}</span></div>`;
       const verdict = played ? ((E >= 0.5) === hw ? `<span class="small up">Model picked ${shortName(pick, season)}, ${P(Math.max(E, 1 - E))}: right</span>` : `<span class="small down">Model picked ${shortName(pick, season)}, ${P(Math.max(E, 1 - E))}: wrong</span>`) : `<span class="small">Model's pick: ${shortName(pick, season)}</span>`;
       return `<div class="card game">${line(a, as, 1 - E, played && !hw)}${line(h, hs, E, hw)}${verdict}</div>`;
     }).join("") : `<p class="small">Not set yet.</p>`}</div>`;
   }).join("");
   const last = [...W.weeks].reverse().find((x) => x.odds), fav = last && Object.entries(last.odds).sort((a, b) => b[1][4] - a[1][4])[0];
-  const champ = rows.find(({ g }) => g[ix.week] === first + 3 && g[ix.home_score] !== null);
-  const winner = champ && (champ.g[ix.home_score] > champ.g[ix.away_score] ? champ.g[ix.home_team] : champ.g[ix.away_team]);
+  const champ = rows.find((r) => r.w === first + 3 && r.hs !== null);
+  const winner = champ && (champ.hs > champ.as ? champ.h : champ.a);
   $("#pre").innerHTML = [fav && `Going into the playoffs, the model's favorite was the ${shortName(fav[0], season)} at ${P(fav[1][4])} to win it all.`, winner && `The ${shortName(winner, season)} won it.`, done && `The model picked ${right} of ${done} playoff games right.`].filter(Boolean).join(" ");
 }
 async function load(y) {
   season = y; W = await getJSON(`weeks_${y}`);
-  const hasPO = window.GAMES.games.some((g) => g[0] === y && g[2] === 1);
+  const hasPO = (window.PO[y] || []).length > 0;
   const withSeeds = W.weeks.map((w, i) => (w.seeds ? i : -1)).filter((i) => i >= 0);
   const proj = !hasPO && withSeeds.length;
   $("#proj").classList.toggle("hide", !proj); $("#bracket").classList.toggle("hide", proj);
@@ -122,7 +121,7 @@ async function load(y) {
   url();
 }
 (async () => {
-  [meta, window.GAMES] = await Promise.all([getJSON("meta"), getJSON("games")]);
+  [meta, window.PO] = await Promise.all([getJSON("meta"), getJSON("postseason")]);
   await seasonPicker($("#season"), (y) => load(y).catch(showError), +q.get("season") || meta.current);
   $("#week").addEventListener("change", () => { wi = +$("#week").value; drawProj(); url(); });
   $$("#conf button").forEach((b) => b.addEventListener("click", () => { conf = b.dataset.c; drawProj(); url(); }));

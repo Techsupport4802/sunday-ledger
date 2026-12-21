@@ -67,14 +67,14 @@ function rankGame(MODE) {
     const best = comps.reduce((a, b) => (b[1] > a[1] ? b : a));
     $("#match").innerHTML = comps.map(([n, c]) => `<div class="card${n === best[0] ? " best" : ""}"><div class="stat">${Math.round(c * 100)}%</div><div class="small">of your picks agree with ${n.toLowerCase()}</div></div>`).join("");
     $("#list").innerHTML = `<tr><th></th><th>Team</th><th class="num">Record</th><th class="num">My power rank</th></tr>` + S.teams.slice().sort((a, b) => mine[a.t] - mine[b.t]).map((t) => {
-      return `<tr><td class="rk" style="font-size:18px">${mine[t.t]}</td><td><div class="team">${badge(t.t, 28)}${shortName(t.t, season)}</div></td><td class="num" style="white-space:nowrap">${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}</td><td class="num">${t.prank}</td></tr>`;
+      return `<tr><td class="rk" style="font-size:18px">${mine[t.t]}</td><td><div class="team">${badge(t.t, 28)}${tl(t.t, season)}</div></td><td class="num" style="white-space:nowrap">${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}</td><td class="num">${t.prank}</td></tr>`;
     }).join("");
     lastResult = { shares, mine, agree, n: real.length };
     const o = store.get(okey(season)); $("#cmp").classList.toggle("hide", !o); $("#cmpCta").classList.toggle("hide", !!o);
     if (o) {
       const gut = MODE === "gut" ? mine : o.mine, blind = MODE === "gut" ? o.mine : mine;
       const diff = S.teams.map((t) => [t.t, blind[t.t] - gut[t.t]]).sort((a, b) => b[1] - a[1]);
-      const line = ([t, d]) => `<li>${badge(t, 22)} <span><b>${shortName(t, season)}</b>: ${ord(gut[t])} with the logo, ${ord(blind[t])} blind</span></li>`;
+      const line = ([t, d]) => `<li>${badge(t, 22)} <span><b>${tl(t, season)}</b>: ${ord(gut[t])} with the logo, ${ord(blind[t])} blind</span></li>`;
       const up = diff.filter((x) => x[1] >= 4).slice(0, 3), down = diff.filter((x) => x[1] <= -4).reverse().slice(0, 3);
       $("#cmpBody").innerHTML = `<p>Your two rankings line up ${Math.round(spearman(gut, blind) * 100)}% (100% would be identical). ${up.length || down.length ? "The biggest gaps:" : "No team moved more than three spots, so the logos didn't sway you much."}</p>` +
         (up.length ? `<h3>You liked them more when you could see who they were</h3><ul class="plain">${up.map(line).join("")}</ul>` : "") +

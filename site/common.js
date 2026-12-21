@@ -5,7 +5,8 @@ const GOATCOUNTER = "";
 function showError(e) {
   if (document.getElementById("loaderr")) return;
   const m = document.querySelector("main"); if (!m) return;
-  m.insertAdjacentHTML("afterbegin", `<div id="loaderr" class="card" style="border-color:var(--acc);margin-bottom:18px"><b>Something didn't load.</b> Try refreshing the page. If it keeps happening, the data may be mid-update. <span class="small">(${String(e && e.message || e).slice(0, 120)})</span></div>`);
+  console.error(e);
+  m.insertAdjacentHTML("afterbegin", `<div id="loaderr" class="card" role="alert" style="border-color:var(--acc);margin-bottom:18px"><b>Couldn't load the latest numbers.</b> Try refreshing the page. If it keeps happening, the site may be in the middle of its update, so give it a few minutes.</div>`);
 }
 addEventListener("unhandledrejection", (ev) => showError(ev.reason)); addEventListener("error", (ev) => showError(ev.error || ev.message));
 if (GOATCOUNTER) { const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.append(s); }
@@ -82,24 +83,31 @@ function nav(active) {
   const on = MENU_OF[active] || active;
   document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${MENU
     .map(([h, n]) => `<a href="${h}"${h === on ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt="">${[...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
+  const grid = Object.keys(TEAM_DIV).sort((a, b) => TEAM_DIV[a].localeCompare(TEAM_DIV[b]) || a.localeCompare(b));
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in teams" aria-label="All 32 teams">${grid.map((t) => `<a href="team.html?t=${t}" title="${fullName(t)}" aria-label="${fullName(t)}">${badge(t, 30)}</a>`).join("")}</div><div class="in"><span class="small" id="updated" style="flex-basis:100%"></span></div><div class="in"><img src="favicon.svg" alt="">${[...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
   [$("#tog"), $("#tog2")].forEach((b) => b.addEventListener("click", () => setTheme(isDark() ? "light" : "dark")));
   const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
+  getJSON("meta").then((m) => { const g = m.generated ? new Date(m.generated) : null;
+    $("#updated").textContent = `${g ? `Updated ${g.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}, through` : "Updated through"} games on ${new Date(m.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}. New numbers every Tuesday and Thursday morning.`; }).catch(() => {});
 }
+// tappable rows and cards work from the keyboard too: Tab to reach them, Enter or Space to open
+new MutationObserver(() => document.querySelectorAll(".click:not([tabindex])").forEach((el) => el.setAttribute("tabindex", "0"))).observe(document.documentElement, { childList: true, subtree: true });
+addEventListener("keydown", (e) => { const el = document.activeElement; if ((e.key === "Enter" || e.key === " ") && el && el.classList && el.classList.contains("click")) { e.preventDefault(); el.click(); } });
 // a row of tabs that are links to sibling pages (Play, and Rankings / All-time)
 function pageTabs(items, active, where = $("main")) {
   where.insertAdjacentHTML("afterbegin", `<nav class="tabs pagetabs" aria-label="Sections">${items.map(([h, n]) => `<a href="${h}"${h === active ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`);
 }
 const PLAY_TABS = [["customize.html", "Build your model"], ["gut.html", "Gut check"], ["blind.html", "Blind test"]];
 // tiny markdown: paragraphs, ## headings, > quotes, **bold**, *italic*, [links](url). Escapes everything else.
-function md(src) {
+function md(src, link = false, y = null) {
   const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const inline = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (/^(https?:|\/|[\w-]+\.html)/.test(u) ? `<a href="${u.replace(/"/g, "%22")}">${t}</a>` : t));
   return src.trim().split(/\n\s*\n/).map((b) => { b = b.trim();
     if (b.startsWith("## ")) return `<h2>${inline(b.slice(3))}</h2>`;
-    if (b.startsWith(">")) return `<blockquote>${inline(b.replace(/^>\s?/gm, ""))}</blockquote>`;
-    return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`; }).join("");
+    const L = (h) => (link ? linkTeams(h, y) : h);
+    if (b.startsWith(">")) return `<blockquote>${L(inline(b.replace(/^>\s?/gm, "")))}</blockquote>`;
+    return `<p>${L(inline(b).replace(/\n/g, "<br>"))}</p>`; }).join("");
 }
 const TEAM_DIV = Object.fromEntries(Object.entries({ "AFC East": "BUF MIA NE NYJ", "AFC North": "BAL CIN CLE PIT", "AFC South": "HOU IND JAX TEN", "AFC West": "DEN KC LV LAC",
   "NFC East": "DAL NYG PHI WAS", "NFC North": "CHI DET GB MIN", "NFC South": "ATL CAR NO TB", "NFC West": "ARI LA SF SEA" }).flatMap(([d, ts]) => ts.split(" ").map((t) => [t, d])));
@@ -112,6 +120,32 @@ function followButton(el, t) {
   const draw = () => { const on = isFollowed(t); el.innerHTML = `${STAR(on)}<span>${on ? "Following" : "Follow"}</span>`; el.setAttribute("aria-pressed", on); el.title = on ? "Stop following" : "Follow this team: it shows up first on the front page"; };
   el.classList.add("followbtn"); el.addEventListener("click", () => { toggleFollow(t); draw(); }); draw();
 }
+// ---------- team links ----------
+// a team's name as a link to its page (y = season, optional)
+const tl = (t, y, label) => `<a class="tl" href="team.html?t=${t}${y ? "&y=" + y : ""}">${label || shortName(t, y)}</a>`;
+// links the first mention of each team in a block of prose (nicknames plus a few common short forms), skipping text already inside a link
+const ALIAS = { Niners: "SF", Bucs: "TB", Jags: "JAX", Pats: "NE", Commies: "WAS", Commanders: "WAS", Rams: "LA", Chargers: "LAC", Raiders: "LV" };
+const NICK = Object.fromEntries([...Object.entries(TEAMS).map(([t, v]) => [v[1], t]), ...Object.entries(ALIAS)]);
+const NICK_RE = new RegExp(`\\b(${Object.keys(NICK).sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
+function linkTeams(html, y) {
+  const seen = new Set(); let inA = 0;
+  return html.split(/(<[^>]+>)/).map((part) => {
+    if (part.startsWith("<")) { if (/^<a[\s>]/i.test(part)) inA++; else if (/^<\/a>/i.test(part)) inA = Math.max(0, inA - 1); return part; }
+    if (inA) { part.replace(NICK_RE, (m) => seen.add(NICK[m])); return part; }
+    return part.replace(NICK_RE, (m) => { const t = NICK[m]; if (seen.has(t)) return m; seen.add(t); return tl(t, y, m); });
+  }).join("");
+}
+// kickoff times, shown in the reader's own time zone
+const kickId = (y, w, a, h) => `${y}_${String(w).padStart(2, "0")}_${a}_${h}`;
+const fmtKick = (iso) => new Date(iso).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+// the kickoff of a game between a (away) and h (home) in season y: the one nearest `near` (a date), or else the next one coming up
+function findKick(K, y, a, h, near) {
+  const ids = Object.keys(K).filter((k) => k.startsWith(y + "_") && k.endsWith(`_${a}_${h}`)); if (!ids.length) return null;
+  const t0 = near ? new Date(near + "T12:00").getTime() : Date.now();
+  const id = near ? ids.sort((x, z) => Math.abs(new Date(K[x]) - t0) - Math.abs(new Date(K[z]) - t0))[0] : ids.filter((k) => new Date(K[k]) > t0).sort((x, z) => K[x].localeCompare(K[z]))[0] || ids.sort().at(-1);
+  return { id, at: K[id] };
+}
+async function kickoffs() { try { return await getJSON("kickoffs"); } catch (e) { return {}; } }
 // ---------- newsletter signup (Buttondown, list "sundayledger") ----------
 function subscribeBox(el, line = "The column, in your inbox every week. Free.") {
   if (!el) return;
@@ -121,7 +155,7 @@ function subscribeBox(el, line = "The column, in your inbox every week. Free.") 
   $("form", el).addEventListener("submit", (e) => { setTimeout(() => { $("form", el).innerHTML = `<div><div class="kick">The newsletter</div><p>Almost done: check your inbox to confirm.</p></div>`; }, 50); });
 }
 // ---------- team notes from the weekly column ----------
-const mdi = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
+const mdi = (x, link = false, y = null) => md(x, link, y).replace(/^<p>|<\/p>$/g, "");
 async function getColumns() { try { return await getJSON("columns"); } catch (e) { return []; } }
 // a dropdown of all 32 teams (in that week's power order) that shows the chosen team's note
 function notePicker(el, col, snap) {
@@ -131,7 +165,7 @@ function notePicker(el, col, snap) {
   const sel = $("select", el), out = $(".note", el);
   const show = () => {
     const t = sel.value, v = snap?.teams[t], n = col.notes?.[t];
-    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n) : `<span class="small">No note for the ${shortName(t, col.season)} this week.</span>`}</p>`;
+    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${shortName(t, col.season)} this week.</span>`}</p>`;
   };
   sel.addEventListener("change", () => { store.set("sl_team", sel.value); show(); }); show();
 }

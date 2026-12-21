@@ -147,7 +147,7 @@ function table(r) {
   const bk = rank(br), list = Object.entries(yr).sort((a, b) => b[1] - a[1]);
   $("#tbl").innerHTML = `<tr><th></th><th>Team</th><th class="num">Rating</th><th class="num">Mine</th></tr>` + list.map(([t, v], i) => {
     const d = bk[t] - (i + 1);
-    return `<tr><td class="rk" style="font-size:18px">${i + 1}</td><td><div class="team">${badge(t, 28)}${shortName(t, season)}</div></td><td class="num"><b>${Math.round(v)}</b></td><td class="num">${bk[t]}${d ? ` <span class="small ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`;
+    return `<tr><td class="rk" style="font-size:18px">${i + 1}</td><td><div class="team">${badge(t, 28)}${tl(t, season)}</div></td><td class="num"><b>${Math.round(v)}</b></td><td class="num">${bk[t]}${d ? ` <span class="small ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`;
   }).join("");
 }
 (async () => {

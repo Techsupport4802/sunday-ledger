@@ -76,6 +76,12 @@ def main():
         missed=pick(missed, lambda x: x["model"], rev=False),
     )
     json.dump(out, open(os.path.join(D, "records.json"), "w"), separators=(",", ":"))
+    # every playoff game, small enough for the Playoffs page to load instantly: {season: [[week, home, away, home score, away score, model home chance]]}
+    po = {}
+    for row, e in zip(G["games"], G["E"]):
+        if row[c["game_type"]] == 1:
+            po.setdefault(str(row[c["season"]]), []).append([row[c["week"]], row[c["home_team"]], row[c["away_team"]], row[c["home_score"]], row[c["away_score"]], round(e, 3)])
+    json.dump(po, open(os.path.join(D, "postseason.json"), "w"), separators=(",", ":"))
     print("records: " + ", ".join(f"{k} {len(v)}" for k, v in out.items() if isinstance(v, list)))
 
 if __name__ == "__main__":

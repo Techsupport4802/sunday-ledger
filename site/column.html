@@ -24,7 +24,7 @@ nav("columns.html"); subscribeBox($("#sub2"), "Get the next column by email. Fre
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
   const i = cols.indexOf(c), newer = cols[i - 1], older = cols[i + 1];
   document.title = `${c.title.replace(/[*_]/g, "")} | The Sunday Ledger`;
-  $("#art").innerHTML = `<div class="kick">The column &middot; ${c.season} week ${c.week}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${strip(c.dek)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })].filter(Boolean).join(" &middot; ")}</div><div class="prose">${md(body)}</div><div id="np"></div>` +
+  $("#art").innerHTML = `<div class="kick">The column &middot; ${c.season} week ${c.week}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${strip(c.dek)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })].filter(Boolean).join(" &middot; ")}</div><div class="prose">${md(body, true, c.season)}</div><div id="np"></div>` +
     `<div class="row small" style="justify-content:space-between;margin-top:30px;border-top:1px solid var(--line);padding-top:14px">${older ? `<a href="col-${older.slug}.html">&larr; Week ${older.week}: ${strip(older.title)}</a>` : "<span></span>"}${newer ? `<a href="col-${newer.slug}.html">Week ${newer.week}: ${strip(newer.title)} &rarr;</a>` : ""}</div>`;
   if (c.notes && Object.keys(c.notes).length) { let snap = null; try { snap = (await getJSON(`weeks_${c.season}`)).weeks.find((w) => w.w === c.week); } catch (e) { /* ranks are optional */ } notePicker($("#np"), c, snap); }
 })();

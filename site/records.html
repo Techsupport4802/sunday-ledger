@@ -47,13 +47,13 @@ const team = (t, y, sub) => `<div class="team">${badge(t, 30)}<span><a href="tea
 (async () => {
   const R = await getJSON("records"), C = R.current;
   const tbl = (id, head, rows) => { $("#" + id).innerHTML = `<tr><th></th>${head.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr>` + rows.map((r, i) => `<tr${r.mine ? ' class="mine"' : ""}><td class="rk">${i + 1}</td>${r.cells.map((c, j) => `<td${j ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join(""); };
-  const gameRow = (x) => ({ cells: [team(x.t, x.y, `${wk(x)} &middot; ${x.where} ${shortName(x.opp, x.y)} &middot; ${x.res}` + now(x.y, C)), stamp(x.g)] });
+  const gameRow = (x) => ({ cells: [team(x.t, x.y, `${wk(x)} &middot; ${x.where} ${tl(x.opp, x.y)} &middot; ${x.res}` + now(x.y, C)), stamp(x.g)] });
   tbl("best_games", ["Game", "Grade"], R.best_games.map(gameRow)); tbl("worst_games", ["Game", "Grade"], R.worst_games.map(gameRow));
   const seasonRow = (x) => ({ cells: [team(x.t, x.y, x.rec + (x.done ? "" : " so far") + now(x.y, C)), stamp(x.g)] });
   tbl("best_seasons", ["Season", "Avg. grade"], R.best_seasons.map(seasonRow)); tbl("worst_seasons", ["Season", "Avg. grade"], R.worst_seasons.map(seasonRow));
   tbl("peaks", ["Team", "Rating"], R.peaks.map((x) => ({ cells: [team(x.t, x.y, "after " + x.after + now(x.y, C)), `<b>${x.r}</b>`] })));
   tbl("streaks", ["Team", "Weeks"], R.streaks.map((x) => ({ cells: [team(x.t, x.y, `${x.frm} to ${x.to}` + (x.live ? " &middot; still going" : "") + now(x.y, C)), `<b>${x.n}</b>`] })));
-  const up = (x, extra) => team(x.win, x.y, `beat the ${shortName(x.lose, x.y)} ${x.score} &middot; ${wk(x)}` + now(x.y, C));
+  const up = (x, extra) => team(x.win, x.y, `beat the ${tl(x.lose, x.y)} ${x.score} &middot; ${wk(x)}` + now(x.y, C));
   tbl("called", ["Game", "Model", "Vegas"], R.called.map((x) => ({ cells: [up(x), `<b>${P(x.model)}</b>`, P(x.vegas)] })));
   tbl("missed", ["Game", "Model gave them"], R.missed.map((x) => ({ cells: [up(x), `<b>${P(x.model)}</b>`] })));
   const show = (v) => { $$("#rtabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$("section[data-v]").forEach((s) => s.classList.toggle("hide", s.dataset.v !== v)); const u = new URL(location.href); u.searchParams.set("tab", v); history.replaceState(null, "", u); };

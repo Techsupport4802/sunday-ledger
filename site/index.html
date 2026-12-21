@@ -22,7 +22,6 @@
   <p class="small" id="rebuilt"></p>
   <p class="small hide" id="shareimg"><a href="share/rankings-latest.png" download="sunday-ledger-top-10.png">Download this week's top 10 as an image</a>, sized for Instagram and X.</p>
   <div id="sub1"></div>
-  <footer id="foot"></footer>
 </main>
 <script src="common.js"></script>
 <script>
@@ -59,7 +58,7 @@ function draw() {
       const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
       const row = `<tr class="click${open.has(t.t) ? " open" : ""}${isFollowed(t.t) ? " mine" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
       const col = COLS.find((c) => c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
-      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="col-${col.slug}.html" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
+      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="col-${col.slug}.html" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note, true, season)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${tl(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
       return row + gl;
     }).join("");
   }
@@ -71,8 +70,9 @@ function draw() {
 }
 // ---------- the lead story: this week's column if there is one, otherwise one written from the numbers ----------
 const nick = (t) => shortName(t, meta.current);
-const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${nick(t)} beat the ${nick(o)} ${sc}` : r === "L" ? `${nick(t)} lost to the ${nick(o)} ${sc}` : `${nick(t)} tied the ${nick(o)} ${sc}`; };
-const card = (k, t, h, p) => `<a class="card" href="team.html?t=${t}&y=${meta.current}"><div class="kick">${k}</div><h3>${h}</h3><p>${p}</p></a>`;
+const L = (t) => tl(t, meta.current, nick(t));
+const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${L(t)} beat the ${L(o)} ${sc}` : r === "L" ? `${L(t)} lost to the ${L(o)} ${sc}` : `${L(t)} tied the ${L(o)} ${sc}`; };
+const card = (k, t, h, p) => `<div class="card"><div class="kick">${k}</div><h3>${h}</h3><p>${p}</p></div>`;
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
   const cols = await getColumns();
@@ -91,8 +91,8 @@ async function story() {
     .filter((x) => x.p < 0.45).sort((x, y) => x.p - y.p)[0];
   const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Game grade <span class="num">${fmt(best.g[4], 2, true)}</span>, the best of week ${wk}.`),
     ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Game grade <span class="num">${fmt(ugly.g[4], 2, true)}</span>. A win is a win, but the model wasn't impressed.`),
-    upset && card("Biggest upset", upset.win, `${nick(upset.win)} beat the ${nick(upset.lose)} ${upset.sc}`, `The model gave the ${nick(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
-    swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${nick(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
+    upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave the ${nick(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
+    swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${L(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
   const col = cols.find((c) => c.season === meta.current && c.week >= done.w);
   let main;
   if (col) {
@@ -109,19 +109,20 @@ async function story() {
     else if (gap >= 30) h = `The ${nick(top.t)} are still the team to beat, by a lot`;
     else h = `The ${nick(top.t)} hold No. 1${streak > 1 ? ` for a ${ord(streak)} straight week` : ""}`;
     const bits = [];
-    bits.push(pTop && pTop !== top.t ? `${nick(top.t)} moved past ${nick(pTop)} with a rating of ${top.r}.` : `${nick(top.t)} sit at ${top.r}, ${gap} points clear of the ${nick(T[1].t)}.`);
-    if (up.d > 0 && !(up.d >= 4 && h.includes(nick(up.t)))) bits.push(`${nick(up.t)} rose ${up.d} spot${up.d > 1 ? "s" : ""} to ${ord(up.k)}.`);
+    bits.push(pTop && pTop !== top.t ? `${L(top.t)} moved past ${L(pTop)} with a rating of ${top.r}.` : `${L(top.t)} sit at ${top.r}, ${gap} points clear of the ${L(T[1].t)}.`);
+    if (up.d > 0 && !(up.d >= 4 && h.includes(nick(up.t)))) bits.push(`${L(up.t)} rose ${up.d} spot${up.d > 1 ? "s" : ""} to ${ord(up.k)}.`);
     else if (up.d >= 4) bits.push(`That's the biggest jump of the week, up to ${ord(up.k)}.`);
-    if (dn.d < 0) bits.push(`${nick(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
+    if (dn.d < 0) bits.push(`${L(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
   $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
   if (col && Object.keys(col.notes || {}).length) notePicker($("#np"), col, ws.find((w) => w.w === col.week) || now);
+  const K = await kickoffs();
   const yours = () => {
     const f = follows(); $("#yours").classList.toggle("hide", !f.length); if (!f.length) return;
     $("#yours").innerHTML = `<h2 style="border:0;margin:0 0 10px;padding:0">Your teams</h2><div class="grid">${f.map((t) => {
       const v = now.teams[t], d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, tm = S0.teams.find((x) => x.t === t), nx = tm?.upcoming?.[0], o = now.odds?.[t], note = col?.notes?.[t];
-      return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note)}</p>` : ""}${nx ? `<div class="small">Next: <a href="matchup.html?${nx[1].startsWith("at") ? `a=${t}&h=${nx[1].slice(3)}` : `a=${nx[1].slice(3)}&h=${t}`}">${nx[1].slice(0, 2)} ${shortName(nx[1].slice(3), meta.current)}</a>, ${new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
+      return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note, true, meta.current)}</p>` : ""}${nx ? `<div class="small">Next: ${nx[1].slice(0, 2)} ${tl(nx[1].slice(3), meta.current)}, ${(() => { const [A, H] = nx[1].startsWith("at") ? [t, nx[1].slice(3)] : [nx[1].slice(3), t], k = findKick(K, meta.current, A, H, nx[2]); return (k ? fmtKick(k.at) : new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + ` (<a href="matchup.html?a=${A}&h=${H}">preview</a>)`; })()}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
     }).join("")}</div>`;
   };
   yours(); addEventListener("followchange", yours);
@@ -135,7 +136,6 @@ async function story() {
   $$("#tabs button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
   await loadSeason(y0);
   story().catch(showError); subscribeBox($("#sub1"));
-  $("#foot").textContent = `Updated through games played on ${meta.updated}. The site updates itself every Tuesday and Thursday morning.`;
 })();
 </script>
 </body></html>
