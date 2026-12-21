@@ -1,11 +1,12 @@
 # Browser caching. Data changes a few times a week, so reuse it for 5 minutes and refresh quietly in the background.
+# The site's own code and styles are always re-checked, so design changes show up right away.
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /common.js
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /rankgame.js
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /style.css
-  Cache-Control: public, max-age=600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=0, must-revalidate
 /share/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
