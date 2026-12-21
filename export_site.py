@@ -8,7 +8,17 @@ STRETCH = 1.174; SD = PR["engine"][4]; OUT = os.path.join(HERE, "site", "data");
 ALL = "--all" in sys.argv; K, carry, w_, share, sd_, cq_ = PR["engine"]
 d["hh"] = b["hfa"]; d["dq"] = b["chg"][:, 0] - b["chg"][:, 1]
 d["pm"] = d[["sr_all", "epa_nt_all"]].values @ np.array(PR["play"])
-dump = lambda name, obj: json.dump(obj, open(os.path.join(OUT, name + ".json"), "w"), separators=(",", ":"), default=str)
+def clean(x):
+    """Browsers can't read NaN in JSON, so a missing number becomes null. allow_nan=False makes any leftover fail the run instead of breaking the site."""
+    if isinstance(x, dict): return {k: clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)): return [clean(v) for v in x]
+    if isinstance(x, (float, np.floating)): return None if x != x else float(x)
+    if isinstance(x, np.integer): return int(x)
+    if isinstance(x, np.bool_): return bool(x)
+    return x
+def dump(name, obj):
+    s = json.dumps(clean(obj), separators=(",", ":"), default=str, allow_nan=False)
+    open(os.path.join(OUT, name + ".json"), "w").write(s)
 def strengths(g):
     T = sorted(set(g.home_team) | set(g.away_team)); ix = {t: i for i, t in enumerate(T)}; X = np.zeros((len(g), len(T))); n = np.arange(len(g))
     X[n, g.home_team.map(ix)] = 1; X[n, g.away_team.map(ix)] -= 1

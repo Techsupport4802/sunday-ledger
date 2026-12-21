@@ -1,6 +1,13 @@
 // Shared code: team info, data loading, nav, and the head-to-head ranking game used by two pages.
 // Visitor counter: make a free account at goatcounter.com and put your code here, like "sundayledger".
 const GOATCOUNTER = "";
+// If anything fails while loading, say so on the page instead of leaving it blank.
+function showError(e) {
+  if (document.getElementById("loaderr")) return;
+  const m = document.querySelector("main"); if (!m) return;
+  m.insertAdjacentHTML("afterbegin", `<div id="loaderr" class="card" style="border-color:var(--acc);margin-bottom:18px"><b>Something didn't load.</b> Try refreshing the page. If it keeps happening, the data may be mid-update. <span class="small">(${String(e && e.message || e).slice(0, 120)})</span></div>`);
+}
+addEventListener("unhandledrejection", (ev) => showError(ev.reason)); addEventListener("error", (ev) => showError(ev.error || ev.message));
 if (GOATCOUNTER) { const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.append(s); }
 const TEAMS = {
   ARI: ["Arizona", "Cardinals", "#97233F", "#FFB612"], ATL: ["Atlanta", "Falcons", "#A71930", "#101820"],

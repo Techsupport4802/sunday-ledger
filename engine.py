@@ -14,6 +14,10 @@ TUNE_FIRST, TUNE_LAST = 2010, 2018      # 2006-09 is burn-in, 2019 onward is hel
 def load():
     d = pd.read_csv(os.path.join(HERE, "data", "features.csv"))
     d["neutral"] = (d.location == "Neutral").astype(int)
+    # a game can have a final score hours before its play-by-play is posted: treat it as unplayed until the stats arrive
+    late = d.result.notna() & (d.epa_all.isna() | d.sr_all.isna())
+    if late.any(): print("waiting on play-by-play for", d.game_id[late].tolist())
+    d.loc[late, ["result", "home_score", "away_score"]] = np.nan
     d["S"] = np.where(d.result > 0, 1.0, np.where(d.result < 0, 0.0, 0.5))
     d.loc[d.result.isna(), "S"] = np.nan
     return d
