@@ -2,195 +2,201 @@
 
     python make_carousel.py
 
-Writes site/share/carousel/<season>-w<week>-1.png ... -6.png. Needs Pillow.
-
-Layout rules, so every slide lines up:
-  - one margin (M) on both sides; every row's number column right-aligns to the same edge
-  - every slide: small green kicker, then one headline line in the same size
-  - rows are a fixed height; team colors appear as a straight bar or a full block, never a sliver
-  - the only slants are the logo's speed stripe and the link-in-bio bar
+Each slide is laid out as HTML (real typography: letter spacing, tabular numbers, gradients) and captured
+with a headless browser at 2x, then scaled to 1080x1350 for crisp edges. Writes
+site/share/carousel/<season>-w<week>-1.png ... -6.png. Needs Playwright with Chromium and Pillow.
 """
-import json, os
-from PIL import Image, ImageDraw, ImageFilter
-from make_rankings_image import SITE, font, teams, contrast, tile_color
+import json, os, asyncio, html
+from PIL import Image
+from playwright.async_api import async_playwright
+from make_rankings_image import SITE, teams, contrast, tile_color
 
+ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(SITE, "data")
 load = lambda n: json.load(open(os.path.join(D, n + ".json")))
 T = teams()
-W_, H_, M = 1080, 1350, 72
-R = W_ - M                                   # right edge every number aligns to
-BG, INK, MUT, DIM, GRN, RED, WHITE = "#0e1116", "#f3f5f7", "#8f99a5", "#262d36", "#3fd08f", "#ff6b5e", "#ffffff"
-X = lambda s: font("ArchivoBlackCondItalic.ttf", s)
-C = lambda s: font("ArchivoBlackCond.ttf", s)
-A = lambda s, wght=700, wdth=100: font("Archivo.ttf", s, wght, wdth)
-NAME = lambda t: T[t][1].upper()
+FONTS = "file://" + os.path.join(ROOT, "assets", "fonts")
+LOGO = "file://" + os.path.join(SITE, "favicon.svg")
+BG = "#0c0f13"
+esc = html.escape
 ordinal = lambda n: f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
-HEAD_Y, KICK = 150, A(26, 800, 90)
-TOP = 330                                    # where content starts under the headline
 
-def bright(t):
+def chip_colors(t):
+    c1 = tile_color(T[t][2]); c2 = T[t][3]
+    tx = "#ffffff" if contrast(c1, "#ffffff") >= contrast(c1, "#0e1116") else "#0e1116"
+    return c1, c2, tx
+
+def glow(t):
+    """The team color that shows up on the dark background: used for the soft glow behind a slide."""
     for c in (T[t][2], T[t][3]):
-        if contrast(c, BG) >= 3: return c
-    r, g, b = (int(T[t][2][i:i + 2], 16) for i in (1, 3, 5))
-    for _ in range(30):
-        r, g, b = (v + (255 - v) * 0.08 for v in (r, g, b)); h = "#%02x%02x%02x" % (int(r), int(g), int(b))
-        if contrast(h, BG) >= 3: return h
-    return INK
+        if contrast(c, BG) >= 2.2: return c
+    return "#3fd08f"
 
-def block_colors(t):
-    """Main team color for a big block, unless it's nearly the background (then the second color leads)."""
-    c1, c2 = tile_color(T[t][2]), T[t][3]
-    if contrast(c1, BG) < 1.6: c1, c2 = tile_color(c2), T[t][2]
-    return c1, c2
+def chip(t, s=56):
+    c1, c2, tx = chip_colors(t)
+    return f'<span class="chip" style="--s:{s}px;--c1:{c1};--c2:{c2};--tx:{tx}">{t}</span>'
 
-def on(c): return WHITE if contrast(c, WHITE) >= contrast(c, BG) else BG
+CSS = f"""
+@font-face {{ font-family: A; src: url('{FONTS}/Archivo.ttf'); font-style: normal; font-weight: 100 900; font-stretch: 62% 125%; }}
+@font-face {{ font-family: A; src: url('{FONTS}/Archivo-Italic.ttf'); font-style: italic; font-weight: 100 900; font-stretch: 62% 125%; }}
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{ width: 1080px; height: 1350px; }}
+body {{ background: {BG}; color: #f2f4f7; font-family: A; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; overflow: hidden; }}
+.s {{ position: relative; width: 1080px; height: 1350px; padding: 76px 80px 0; display: flex; flex-direction: column; }}
+.s::before {{ content: ""; position: absolute; inset: 0; background: radial-gradient(900px 700px at 100% 0%, color-mix(in srgb, var(--glow, #3fd08f) 16%, transparent), transparent 70%); pointer-events: none; }}
+.s::after {{ content: ""; position: absolute; left: 0; top: 0; width: 360px; height: 10px; background: #3fd08f; clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); }}
+.top {{ position: relative; display: flex; align-items: center; justify-content: space-between; }}
+.brand {{ display: flex; align-items: center; gap: 14px; font: italic 900 30px/1 A; font-stretch: 68%; letter-spacing: .02em; text-transform: uppercase; }}
+.brand img {{ width: 40px; height: 40px; }}
+.pg {{ font: 600 20px/1 A; letter-spacing: .14em; color: #7d8794; }}
+.eyebrow {{ position: relative; margin-top: 74px; font: 700 22px/1 A; letter-spacing: .16em; text-transform: uppercase; color: #3fd08f; }}
+h1 {{ position: relative; margin-top: 16px; font: italic 900 116px/.9 A; font-stretch: 64%; letter-spacing: -.005em; text-transform: uppercase; }}
+.body {{ position: relative; flex: 1; margin-top: 52px; display: flex; flex-direction: column; }}
+.foot {{ position: relative; height: 104px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.1); font: 700 20px/1 A; letter-spacing: .16em; text-transform: uppercase; color: #7d8794; }}
+.foot b {{ color: #f2f4f7; font-weight: 800; }}
+.chip {{ flex: none; width: var(--s); height: var(--s); border-radius: calc(var(--s) * .22); background: var(--c1); box-shadow: inset 0 calc(var(--s) * -.1) 0 var(--c2); color: var(--tx); display: grid; place-items: center; font: 800 calc(var(--s) * .3)/1 A; font-stretch: 80%; letter-spacing: .02em; padding-bottom: calc(var(--s) * .08); }}
+.lab {{ font: 700 19px/1 A; letter-spacing: .14em; text-transform: uppercase; color: #7d8794; }}
+.up {{ color: #3fd08f; }} .dn {{ color: #ff6b5e; }} .mu {{ color: #7d8794; }}
+.nm {{ font: italic 900 50px/1 A; font-stretch: 66%; text-transform: uppercase; letter-spacing: .005em; }}
+.sub {{ font: 600 19px/1 A; letter-spacing: .1em; text-transform: uppercase; color: #7d8794; margin-top: 8px; }}
+.num {{ font: 800 40px/1 A; font-stretch: 85%; }}
+.lead {{ display: grid; grid-template-columns: 64px 76px 1fr auto; align-items: center; gap: 0 22px; padding: 26px 30px; border-radius: 18px; background: linear-gradient(100deg, var(--tc) 0%, color-mix(in srgb, var(--tc) 55%, {BG}) 100%); color: var(--tt); margin-bottom: 18px; }}
+.lead .rk {{ font: italic 900 92px/.8 A; font-stretch: 62%; }} .lead .nm {{ font-size: 76px; }} .lead .sub {{ color: inherit; opacity: .8; }} .lead .num {{ font-size: 56px; }}
+.row {{ display: grid; grid-template-columns: 64px 56px 1fr 120px 64px; align-items: center; gap: 0 22px; height: 76px; border-bottom: 1px solid rgba(255,255,255,.07); padding: 0 30px; }}
+.row:last-child {{ border-bottom: 0; }}
+.row .rk {{ font: italic 800 40px/1 A; font-stretch: 70%; color: #7d8794; text-align: right; }}
+.row .nm {{ font-size: 44px; }} .row .rec {{ font: 600 19px/1 A; color: #7d8794; letter-spacing: .06em; margin-left: 12px; font-style: normal; }}
+.row .num {{ font-size: 34px; text-align: right; }} .row .mv {{ font: 800 26px/1 A; text-align: right; }}
+.grp + .grp {{ margin-top: 46px; }}
+.mrow {{ display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 0 26px; height: 120px; border-bottom: 1px solid rgba(255,255,255,.07); }}
+.mrow:last-child {{ border-bottom: 0; }}
+.big {{ font: italic 900 104px/1 A; font-stretch: 64%; }}
+.card {{ position: relative; border-radius: 22px; padding: 30px 36px; overflow: hidden; background: linear-gradient(110deg, var(--tc) 0%, color-mix(in srgb, var(--tc) 62%, {BG}) 100%); color: var(--tt); }}
+.card + .card {{ margin-top: 22px; }}
+.card .lab {{ color: inherit; opacity: .85; }}
+.card .score {{ font: italic 900 138px/.82 A; font-stretch: 62%; margin-top: 18px; letter-spacing: -.01em; }}
+.card .who {{ position: absolute; right: 36px; top: 74px; text-align: right; }}
+.card .who .nm {{ font-size: 56px; }} .card .who .sub {{ color: inherit; opacity: .85; }}
+.card .note {{ margin-top: 18px; font: 600 21px/1.3 A; opacity: .9; }}
+.recs {{ display: grid; grid-template-columns: 1fr 1fr; }}
+.recs .big {{ font-size: 220px; line-height: .86; margin-top: 18px; }}
+.ladder {{ margin-top: 64px; padding-top: 44px; border-top: 1px solid rgba(255,255,255,.1); }}
+.lrow {{ display: grid; grid-template-columns: 330px 1fr 130px; align-items: center; gap: 0 24px; height: 74px; }}
+.track {{ position: relative; height: 10px; border-radius: 5px; background: rgba(255,255,255,.08); }}
+.track i {{ position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; }}
+.track b {{ position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 4px solid {BG}; }}
+.lrow .lab {{ font-size: 20px; }}
+.take {{ margin-top: 30px; font: 600 26px/1.35 A; color: #c9ced6; }} .lrow .num {{ text-align: right; font-size: 38px; }}
+.shead {{ display: grid; grid-template-columns: 64px 1fr 170px 170px; align-items: end; gap: 0 26px; padding-bottom: 14px; }}
+.srow {{ display: grid; grid-template-columns: 64px 1fr 170px 170px; align-items: center; gap: 0 26px; height: 116px; border-top: 1px solid rgba(255,255,255,.07); }}
+.srow .pct {{ font: italic 900 82px/1 A; font-stretch: 64%; text-align: right; }}
+.statement {{ font: italic 900 168px/.86 A; font-stretch: 62%; text-transform: uppercase; margin-top: 70px; position: relative; }}
+.list {{ position: relative; margin-top: 54px; }}
+.list div {{ display: flex; align-items: center; gap: 20px; height: 64px; font: 800 30px/1 A; font-stretch: 85%; letter-spacing: .04em; text-transform: uppercase; }}
+.list div::before {{ content: ""; width: 14px; height: 14px; background: #3fd08f; border-radius: 3px; }}
+.cta {{ position: relative; margin: auto 0 40px; height: 120px; display: grid; place-items: center; background: #3fd08f; color: {BG}; font: italic 900 72px/1 A; font-stretch: 64%; text-transform: uppercase; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }}
+"""
 
-def slide(page, total, week, kicker, title):
-    im = Image.new("RGB", (W_, H_), BG); d = ImageDraw.Draw(im)
-    d.polygon([(0, 0), (330, 0), (312, 12), (0, 12)], fill=GRN)
-    d.text((M, 58), "SUNDAY LEDGER", font=X(30), fill=INK)
-    d.text((R, 62), f"{page:02d}/{total:02d}", font=C(26), fill=MUT, anchor="ra")
-    d.text((M, HEAD_Y), kicker.upper(), font=KICK, fill=GRN)
-    size = 118
-    while title and d.textlength(title, font=X(size)) > R - M + 6: size -= 2      # headlines always fit inside the margins
-    d.text((M - 6, HEAD_Y + 30 + (118 - size) // 2), title, font=X(size), fill=INK)
-    d.line([M, 1236, R, 1236], fill=DIM, width=2)
-    d.text((M, 1258), "SUNDAYLEDGER.ORG", font=C(28), fill=INK)
-    d.text((R, 1258), f"WEEK {week}", font=C(28), fill=GRN, anchor="ra")
-    return im, d
+def page(n, total, week, eyebrow, title, body, glow_c="#3fd08f", head=True):
+    top = f'<div class="top"><div class="brand"><img src="{LOGO}">Sunday Ledger</div><div class="pg">{n:02d} / {total:02d}</div></div>'
+    hd = f'<div class="eyebrow">{esc(eyebrow)}</div><h1>{esc(title)}</h1>' if head else ""
+    foot = f'<div class="foot"><b>sundayledger.org</b><span>Week {week}</span></div>'
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="s" style="--glow:{glow_c}">{top}{hd}<div class="body">{body}</div>{foot}</div></body></html>'
 
-def bar(d, t, x, y, h): d.rectangle([x, y, x + 8, y + h], fill=bright(t))
+def team_bg(t):
+    c1 = tile_color(T[t][2]); c2 = T[t][3]
+    if contrast(c1, BG) < 1.6: c1 = tile_color(c2)
+    tt = "#ffffff" if contrast(c1, "#ffffff") >= contrast(c1, "#0e1116") else "#0e1116"
+    return c1, tt
 
-def finish(im):
-    n = Image.effect_noise((W_ // 2, H_ // 2), 30).resize((W_, H_)).filter(ImageFilter.GaussianBlur(0.8))
-    return Image.blend(im, Image.merge("RGB", (n, n, n)), 6 / 255)
-
-def main():
+def build():
     meta = load("meta"); y = meta["current"]; W = load(f"weeks_{y}")["weeks"]; S = load(f"season_{y}")
-    now, prev = W[-1], W[-2]; wk = now["w"]; total = 6; slides = []
-    out = os.path.join(SITE, "share", "carousel"); os.makedirs(out, exist_ok=True)
+    now, prev = W[-1], W[-2]; wk = now["w"]; total = 6; pages = []
     rec = lambda v: f"{v[4]}-{v[5]}" + (f"-{v[6]}" if v[6] else "")
+    NM = lambda t: esc(T[t][1])
 
-    # 1 - top 10
-    im, d = slide(1, total, wk, f"Week {wk}", "POWER RANKINGS")
+    # 1 - power rankings
     top = sorted(now["teams"].items(), key=lambda kv: kv[1][1])[:10]
-    yy = TOP
-    t, v = top[0]; c1, c2 = block_colors(t); fg = on(c1)                 # No. 1: a full block
-    d.rectangle([M, yy, R, yy + 128], fill=c1); d.rectangle([M, yy + 120, R, yy + 128], fill=c2)
-    d.text((M + 28, yy + 62), "1", font=X(96), fill=fg, anchor="lm")
-    d.text((M + 110, yy + 44), NAME(t), font=X(70), fill=fg, anchor="lm")
-    d.text((M + 112, yy + 92), rec(v), font=A(22), fill=fg, anchor="lm")
-    d.text((R - 28, yy + 62), str(v[0]), font=C(56), fill=fg, anchor="rm")
-    yy += 128 + 22
+    t1, v1 = top[0]; tc, tt = team_bg(t1)
+    rows = f'<div class="lead" style="--tc:{tc};--tt:{tt}"><div class="rk">1</div>{chip(t1, 76)}<div><div class="nm">{NM(t1)}</div><div class="sub">{rec(v1)}</div></div><div class="num">{v1[0]}</div></div>'
     for t, v in top[1:]:
         mv = prev["teams"][t][1] - v[1]
-        d.text((M + 54, yy + 38), str(v[1]), font=X(52), fill=MUT, anchor="rm")
-        bar(d, t, M + 78, yy + 10, 58)
-        d.text((M + 106, yy + 26), NAME(t), font=X(48), fill=INK, anchor="lm")
-        d.text((M + 108, yy + 62), rec(v), font=A(20), fill=MUT, anchor="lm")
-        d.text((R - 96, yy + 38), str(v[0]), font=C(42), fill=INK, anchor="rm")
-        d.text((R, yy + 38), (("+" if mv > 0 else "\u2212") + str(abs(mv))) if mv else "\u2013", font=C(38), fill=GRN if mv > 0 else RED if mv < 0 else MUT, anchor="rm")
-        yy += 82
-    slides.append(im)
+        mvs = f'<span class="{"up" if mv > 0 else "dn"}">{"+" if mv > 0 else "&minus;"}{abs(mv)}</span>' if mv else '<span class="mu">&ndash;</span>'
+        rows += f'<div class="row"><div class="rk">{v[1]}</div>{chip(t, 52)}<div class="nm">{NM(t)}<span class="rec">{rec(v)}</span></div><div class="num">{v[0]}</div><div class="mv">{mvs}</div></div>'
+    p1 = min(prev["teams"].items(), key=lambda kv: kv[1][1])[0]
+    title1 = f"{T[t1][1]} stay on top" if p1 == t1 else f"{T[t1][1]} take over"
+    pages.append(page(1, total, wk, f"Power rankings · Week {wk}", title1, rows, glow(t1)))
 
     # 2 - movers
-    im, d = slide(2, total, wk, f"Week {wk}", "WHO MOVED")
     mv = sorted(((prev["teams"][t][1] - v[1], v[0] - prev["teams"][t][0], t) for t, v in now["teams"].items()), reverse=True)
-    yy = TOP
-    for label, rows, col in (("Rising", [m for m in mv if m[0] > 0][:3], GRN), ("Falling", [m for m in mv if m[0] < 0][::-1][:3], RED)):
-        d.text((M, yy), label.upper(), font=KICK, fill=col); yy += 52
-        for dr, dp, t in rows:
-            bar(d, t, M, yy + 8, 84)
-            d.text((M + 30, yy + 28), NAME(t), font=X(64), fill=INK, anchor="lm")
-            d.text((M + 32, yy + 78), f"NOW {ordinal(now['teams'][t][1]).upper()}   RATING {dp:+d}", font=A(22, 700, 90), fill=MUT, anchor="lm")
-            d.text((R, yy + 50), ("+" if dr > 0 else "\u2212") + str(abs(dr)), font=X(96), fill=col, anchor="rm")
-            yy += 116
-        yy += 40
-    slides.append(im)
+    body = ""
+    for label, rws, cls in (("Rising", [m for m in mv if m[0] > 0][:3], "up"), ("Falling", [m for m in mv if m[0] < 0][::-1][:3], "dn")):
+        body += f'<div class="grp"><div class="lab {cls}">{label}</div>'
+        for dr, dp, t in rws:
+            body += f'<div class="mrow">{chip(t, 64)}<div><div class="nm" style="font-size:64px">{NM(t)}</div><div class="sub">{"Up" if dr > 0 else "Down"} to {ordinal(now["teams"][t][1])}</div></div><div class="big {cls}">{"+" if dr > 0 else "&minus;"}{abs(dr)}</div></div>'
+        body += "</div>"
+    pages.append(page(2, total, wk, f"Power rankings · Week {wk}", "Risers and fallers", body, glow(mv[0][2])))
 
-    # 3 - the week in three games: full blocks in the team's colors, score as the hero
+    # 3 - three games
     games = [(g[4], tm["t"], g) for tm in S["teams"] for g in tm["games"] if g[0] == wk and not g[1]]
     best = max(games, key=lambda x: x[0]); wins = [x for x in games if x[2][3][0] == "W"]; ugly = min(wins, key=lambda x: x[0]) if wins else None
     live = [g for g in meta["live"] if g["season"] == y and g["week"] == wk and g["S"] is not None and g["S"] != 0.5]
     ups = sorted((((g["p"] if g["S"] == 1 else 1 - g["p"]), g) for g in live), key=lambda x: x[0])
     scored = lambda t, g: (t, g[2][3:], *map(int, g[3].split(" ")[1].split("-")))
-    blocks = [("Game of the week", *scored(best[1], best[2]), f"Grade {best[0]:+.2f}, the best of the week")]
+    blocks = [("Game of the week", *scored(best[1], best[2]), f"Best game grade of the week ({best[0]:+.2f})")]
     if ups and ups[0][0] < 0.45:
         p, g = ups[0]; wn = g["home"] if g["S"] == 1 else g["away"]; ls = g["away"] if wn == g["home"] else g["home"]; a, b = sorted(map(int, g["score"].split("-")), reverse=True)
-        blocks.append(("Biggest upset", wn, ls, a, b, f"The model gave them {round(p * 100)}%"))
-    if ugly and ugly[0] < 0.1: blocks.append(("Ugliest win", *scored(ugly[1], ugly[2]), f"Grade {ugly[0]:+.2f}. A win is a win"))
+        blocks.append(("Biggest upset", wn, ls, a, b, f"The model gave them a {round(p * 100)}% chance"))
+    if ugly and ugly[0] < 0.1: blocks.append(("Ugliest win", *scored(ugly[1], ugly[2]), f"Won, but graded {ugly[0]:+.2f}. A win's a win"))
     else:
-        worst = min(games, key=lambda x: x[0]); blocks.append(("Rough day", *scored(worst[1], worst[2]), f"Grade {worst[0]:+.2f}, the worst of the week"))
-    im, d = slide(3, total, wk, f"Week {wk}", ["", "ONE GAME", "TWO GAMES", "THREE GAMES"][len(blocks)])
-    yy = TOP
-    for label, t, o, a, b, sub in blocks:
-        c1, c2 = block_colors(t); fg = on(c1)
-        d.rectangle([M, yy, R, yy + 262], fill=c1); d.rectangle([M, yy + 254, R, yy + 262], fill=c2)
-        d.text((M + 32, yy + 28), label.upper(), font=A(24, 800, 90), fill=fg)
-        d.text((M + 26, yy + 60), f"{a}\u2013{b}", font=X(128), fill=fg)
-        d.text((R - 32, yy + 82), NAME(t), font=X(52), fill=fg, anchor="ra")
-        d.text((R - 32, yy + 142), ("OVER " if a > b else "LOST TO ") + NAME(o), font=A(22, 800, 90), fill=fg, anchor="ra")
-        d.text((M + 32, yy + 214), sub.upper(), font=A(22, 700, 90), fill=fg)
-        yy += 262 + 28
-    slides.append(im)
+        worst = min(games, key=lambda x: x[0]); blocks.append(("Worst showing", *scored(worst[1], worst[2]), f"Worst game grade of the week ({worst[0]:+.2f})"))
+    body = ""
+    for label, t, o, a, b, note in blocks:
+        tc, tt = team_bg(t)
+        body += f'<div class="card" style="--tc:{tc};--tt:{tt}"><div class="lab">{label}</div><div class="score">{a}&ndash;{b}</div><div class="who"><div class="nm">{NM(t)}</div><div class="sub">{"over" if a > b else "lost to"} the {NM(o)}</div></div><div class="note">{esc(note)}</div></div>'
+    pages.append(page(3, total, wk, f"Week {wk} recap", "Best and worst", body, glow(best[1])))
 
     # 4 - model vs Vegas
-    im, d = slide(4, total, wk, f"Week {wk} picks", "MODEL VS. VEGAS")
     m_r = sum((g["p"] >= 0.5) == (g["S"] == 1) for _, g in ups); vg = [g for _, g in ups if g.get("line")]; v_r = sum((g["line"] > 0) == (g["S"] == 1) for g in vg)
-    yy = TOP
-    for x0, label, rec_, col in ((M, "The model", f"{m_r}-{len(ups) - m_r}", GRN), (W_ // 2 + 20, "Vegas favorites", f"{v_r}-{len(vg) - v_r}", INK)):
-        d.text((x0, yy), label.upper(), font=KICK, fill=MUT)
-        d.text((x0 - 8, yy + 30), rec_, font=X(210), fill=col)
-    yy += 330
-    d.line([M, yy, R, yy], fill=DIM, width=2); yy += 44
     bt = meta["backtest"]; n = sum(r["games"] for r in bt); Mo = sum(r["model"] * r["games"] for r in bt) / n; V = sum(r["vegas"] * r["games"] for r in bt) / n
-    d.text((M, yy), f"Every game since {bt[0]['season']}".upper(), font=KICK, fill=GRN); yy += 70
-    rows = (("Coin flip", 0.5, MUT), ("Home team, every time", 0.535, MUT), ("The model", Mo, GRN), ("Vegas", V, INK))
-    x0, x1 = M + 360, R - 130
-    for label, val, col in rows:
-        d.text((M, yy + 18), label.upper(), font=A(24, 800, 90), fill=col, anchor="lm")
-        d.rectangle([x0, yy + 14, x1, yy + 22], fill=DIM)
-        cx = x0 + (val - 0.5) / 0.2 * (x1 - x0); d.rectangle([x0, yy + 14, cx, yy + 22], fill=col)
-        d.ellipse([cx - 13, yy + 5, cx + 13, yy + 31], fill=col)
-        d.text((R, yy + 18), f"{val * 100:.1f}%", font=C(38), fill=col, anchor="rm")
-        yy += 74
-    slides.append(im)
+    X = lambda v: (v - 0.5) / 0.2 * 100
+    lad = "".join(f'<div class="lrow"><div class="lab" style="color:{c}">{l}</div><div class="track"><i style="width:{X(v)}%;background:{c}"></i><b style="left:{X(v)}%;background:{c}"></b></div><div class="num" style="color:{c}">{v * 100:.1f}%</div></div>'
+                  for l, v, c in (("Coin flip", 0.5, "#7d8794"), ("Picking the home team", 0.535, "#7d8794"), ("The model", Mo, "#3fd08f"), ("Vegas", V, "#f2f4f7")))
+    body = f'<div class="recs"><div><div class="lab">The model</div><div class="big up">{m_r}-{len(ups) - m_r}</div></div><div><div class="lab">Vegas</div><div class="big">{v_r}-{len(vg) - v_r}</div></div></div><div class="ladder"><div class="lab up" style="margin-bottom:18px">Since {bt[0]["season"]}, every game</div>{lad}</div>'
+    share = round((Mo - 0.535) / (V - 0.535) * 100)
+    body += f'<div class="take">The model gets {share}% of the way from picking the home team to Vegas.</div>'
+    pages.append(page(4, total, wk, f"Week {wk} picks", "Model vs. Vegas", body))
 
     # 5 - playoff stakes
-    snap = next((w for w in reversed(W) if w.get("ifwin")), None)
-    im, d = slide(5, total, wk, "Playoff race", "WIN AND YOU'RE IN")
-    yy = TOP
-    d.text((M, yy), "PLAYOFF CHANCES NEXT WEEK", font=KICK, fill=MUT)
-    d.text((R - 190, yy), "WIN", font=KICK, fill=GRN, anchor="ra"); d.text((R, yy), "LOSE", font=KICK, fill=RED, anchor="ra")
-    yy += 64
+    snap = next((w for w in reversed(W) if w.get("ifwin")), None); body = ""; st = []
     if snap:
         iw = snap["ifwin"]; st = sorted([t for t in iw if iw[t][0] - iw[t][1] >= 0.05], key=lambda t: iw[t][1] - iw[t][0])[:6]
+        body = '<div class="shead"><div></div><div class="lab">Playoff odds</div><div class="lab up" style="text-align:right">If they win</div><div class="lab dn" style="text-align:right">If they lose</div></div>'
         for t in st:
             w_, l_, o, home = iw[t]
-            bar(d, t, M, yy + 8, 84)
-            d.text((M + 30, yy + 28), NAME(t), font=X(60), fill=INK, anchor="lm")
-            d.text((M + 32, yy + 76), f"{'VS' if home else 'AT'} {NAME(o)}", font=A(22, 700, 90), fill=MUT, anchor="lm")
-            d.text((R - 190, yy + 50), f"{round(w_ * 100)}%", font=X(76), fill=GRN, anchor="rm")
-            d.text((R, yy + 50), f"{round(l_ * 100)}%", font=X(76), fill=RED, anchor="rm")
-            if t != st[-1]: d.line([M + 30, yy + 116, R, yy + 116], fill=DIM, width=2)
-            yy += 130
-    slides.append(im)
+            body += f'<div class="srow">{chip(t, 64)}<div><div class="nm" style="font-size:54px">{NM(t)}</div><div class="sub">{"vs" if home else "at"} the {NM(o)}</div></div><div class="pct up">{round(w_ * 100)}%</div><div class="pct dn">{round(l_ * 100)}%</div></div>'
+    pages.append(page(5, total, wk, f"Playoff race · Week {wk + 1}", "What's on the line", body, glow(st[0]) if st else "#3fd08f"))
 
     # 6 - the site
-    im, d = slide(6, total, wk, "Every week", "")
-    yy = HEAD_Y + 30
-    for ln in ("THE WHOLE", "LEAGUE,", "GRADED."):
-        d.text((M - 8, yy), ln, font=X(170), fill=INK); yy += 150
-    yy += 50
-    for line in ("Rankings for all 32 teams", "Playoff odds, seed by seed", "A note on every team, every week", "Picks logged before kickoff"):
-        d.rectangle([M, yy + 14, M + 16, yy + 30], fill=GRN)
-        d.text((M + 36, yy + 22), line.upper(), font=C(38), fill=INK, anchor="lm"); yy += 66
-    d.polygon([(M, 1060), (R + 20, 1060), (R, 1180), (M - 20, 1180)], fill=GRN)
-    d.text((W_ // 2, 1120), "LINK IN BIO", font=X(80), fill=BG, anchor="mm")
-    slides.append(im)
+    body = '<div class="statement">The whole<br>league,<br>graded.</div><div class="list"><div>Rankings for all 32 teams</div><div>Playoff odds, seed by seed</div><div>A take on every team, every week</div><div>Picks locked before kickoff</div></div><div class="cta">Link in bio</div>'
+    pages.append(page(6, total, wk, "", "", body, head=False))
+    return y, wk, pages
 
-    for i, s in enumerate(slides, 1): finish(s).save(os.path.join(out, f"{y}-w{wk}-{i}.png"))
-    print("made", len(slides), "slides for week", wk)
+async def render(pages, y, wk):
+    out = os.path.join(SITE, "share", "carousel"); os.makedirs(out, exist_ok=True)
+    tmp = os.path.join(ROOT, "assets", "_slide.html")
+    async with async_playwright() as p:
+        b = await (p.chromium.launch(channel="chrome") if os.environ.get("USE_SYSTEM_CHROME") else p.chromium.launch(args=["--allow-file-access-from-files"]))
+        pg = await b.new_page(viewport=dict(width=1080, height=1350), device_scale_factor=2)
+        for i, h in enumerate(pages, 1):
+            open(tmp, "w").write(h); await pg.goto("file://" + tmp); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(150)
+            path = os.path.join(out, f"{y}-w{wk}-{i}.png"); await pg.screenshot(path=path)
+            Image.open(path).resize((1080, 1350), Image.LANCZOS).save(path)
+        await b.close()
+    os.remove(tmp)
+
+def main():
+    y, wk, pages = build(); asyncio.run(render(pages, y, wk)); print("made", len(pages), "slides for week", wk)
 
 if __name__ == "__main__":
     main()
