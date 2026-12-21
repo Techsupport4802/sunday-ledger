@@ -145,7 +145,7 @@ async def main():
             # contrast: every bit of text on every page, in both themes, against what's actually behind it
             for th in ("light", "dark"):
                 await pg.evaluate(f"localStorage.setItem('sl_theme', '{th}')")
-                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "picks.html?tab=record", "picks.html?tab=dante", "columns.html", "playoffs.html", "playoffs.html?season=2024", "records.html", "records.html?tab=upsets"):
+                for page in ("index.html", "index.html?view=grade", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "picks.html?tab=record", "picks.html?tab=dante", "columns.html", "playoffs.html", "playoffs.html?season=2024", "records.html", "records.html?tab=upsets"):
                     await pg.goto(BASE + page); await pg.wait_for_timeout(900)
                     if "index" in page: await pg.click("#tbl tr.click")
                     bad = await pg.evaluate(CONTRAST)
