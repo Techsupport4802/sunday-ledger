@@ -83,8 +83,13 @@ async function story() {
   let po = null; for (let k = i - 1; k >= 0; k--) if (ws[k].odds) { po = ws[k].odds; break; }
   const swing = now.odds && po ? Object.keys(now.odds).map((t) => ({ t, a: po[t][0], b: now.odds[t][0] })).sort((x, y) => Math.abs(y.b - y.a) - Math.abs(x.b - x.a))[0] : null;
   const pc = (x) => pct(x);
+  // biggest upset: the winner the model gave the smallest pregame chance, from the logged picks
+  const upset = meta.live.filter((g) => g.season === meta.current && g.week === wk && g.S !== null && g.S !== 0.5)
+    .map((g) => { const hw = g.S === 1, [a, b] = (g.score || "").split("-").map(Number); return { win: hw ? g.home : g.away, lose: hw ? g.away : g.home, p: hw ? g.p : 1 - g.p, sc: a > b ? `${a}-${b}` : `${b}-${a}` }; })
+    .filter((x) => x.p < 0.45).sort((x, y) => x.p - y.p)[0];
   const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Game grade <span class="num">${fmt(best.g[4], 2, true)}</span>, the best of week ${wk}.`),
     ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Game grade <span class="num">${fmt(ugly.g[4], 2, true)}</span>. A win is a win, but the model wasn't impressed.`),
+    upset && card("Biggest upset", upset.win, `${nick(upset.win)} beat the ${nick(upset.lose)} ${upset.sc}`, `The model gave the ${nick(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
     swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${nick(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
   const col = cols.find((c) => c.season === meta.current && c.week >= done.w);
   let main;
