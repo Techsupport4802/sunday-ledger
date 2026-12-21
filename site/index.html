@@ -23,14 +23,14 @@
       <p class="small">Points better than an average team on a neutral field.</p>
     </div>
   </section>
-  <h2>Around the site</h2>
+  <h2 class="hsm">More from the site</h2>
   <div class="tiles" id="tiles">
-    <a class="card tile" href="playoffs.html"><b>Playoff picture</b><span>Projected seeds, wild card matchups and every team's odds from 10,000 simulations.</span></a>
-    <a class="card tile" href="playoffs.html?tab=race"><b>The race</b><span>Every team's season as one line, by record or by game grades.</span></a>
-    <a class="card tile" href="picks.html?tab=record"><b>Track record</b><span>How the model's picks stack up against Vegas, every season since 2019.</span></a>
-    <a class="card tile" href="records.html"><b>Record book</b><span>The best and worst games and seasons since 2006.</span></a>
-    <a class="card tile" href="customize.html"><b>Play</b><span>Build your own model, or rank teams without seeing the names.</span></a>
-    <a class="card tile" href="how.html"><b>How it works</b><span>Every formula, plus what I tried that didn't work.</span></a>
+    <a class="card tile" href="playoffs.html"><b>Playoff picture</b></a>
+    <a class="card tile" href="playoffs.html?tab=race"><b>The race</b></a>
+    <a class="card tile" href="picks.html?tab=record"><b>Track record</b></a>
+    <a class="card tile" href="records.html"><b>Record book</b></a>
+    <a class="card tile" href="customize.html"><b>Play</b></a>
+    <a class="card tile" href="how.html"><b>How it works</b></a>
   </div>
   <div id="sub1"></div>
 </main>
@@ -47,7 +47,7 @@ const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Ma
 const nick = (t) => shortName(t, meta.current);
 const L = (t) => tl(t, meta.current, nick(t));
 const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${L(t)} beat the ${L(o)} ${sc}` : r === "L" ? `${L(t)} lost to the ${L(o)} ${sc}` : `${L(t)} tied the ${L(o)} ${sc}`; };
-const card = (k, t, h, p) => `<div class="card"><div class="kick">${k}</div><h3>${h}</h3><p>${p}</p></div>`;
+const card = (k, t, h, p) => `<div class="glance"><div class="kick">${k}</div><p>${h}<span class="small"> ${p}</span></p></div>`;
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
   const cols = await getColumns();
@@ -64,15 +64,15 @@ async function story() {
   const upset = meta.live.filter((g) => g.season === meta.current && g.week === wk && g.S !== null && g.S !== 0.5)
     .map((g) => { const hw = g.S === 1, [a, b] = (g.score || "").split("-").map(Number); return { win: hw ? g.home : g.away, lose: hw ? g.away : g.home, p: hw ? g.p : 1 - g.p, sc: a > b ? `${a}-${b}` : `${b}-${a}` }; })
     .filter((x) => x.p < 0.45).sort((x, y) => x.p - y.p)[0];
-  const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Game grade <span class="num">${fmt(best.g[4], 2, true)}</span>, the best of week ${wk}.`),
-    ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Game grade <span class="num">${fmt(ugly.g[4], 2, true)}</span>. A win is a win, but the model wasn't impressed.`),
-    upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave the ${L(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
-    swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${L(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
+  const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Best game grade of the week, ${fmt(best.g[4], 2, true)}.`),
+    ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Graded ${fmt(ugly.g[4], 2, true)}. A win's a win.`),
+    upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave them ${pc(upset.p)}.`),
+    swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${L(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago.`)].filter(Boolean).join("");
   const col = cols.find((c) => c.season === meta.current && c.week >= done.w);
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a><div id="np"></div>`;
+    main = `<article class="lead-art"><div class="kick">The column &middot; Week ${col.week}</div><h1><a href="col-${col.slug}.html">${md(col.title).replace(/^<p>|<\/p>$/g, "")}</a></h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div>${col.lede ? `<div class="body">${md(col.lede, true, col.season)}</div>` : ""}<a class="more" href="col-${col.slug}.html">Keep reading &rarr;</a></article>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
@@ -91,7 +91,7 @@ async function story() {
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
   $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
-  if (col && Object.keys(col.notes || {}).length) notePicker($("#np"), col, ws.find((w) => w.w === col.week) || now);
+
   const K = await kickoffs();
   const yours = () => {
     const f = follows(); $("#yours").classList.toggle("hide", !f.length); if (!f.length) return;

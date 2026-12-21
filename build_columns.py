@@ -59,7 +59,7 @@ def parse(path):
     first = next((p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.lstrip().startswith(("#", ">"))), "")
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"\*+", "", first)).strip()
     return {"slug": os.path.basename(path)[:-3], "title": head["title"], "dek": head.get("dek", ""), "season": int(head["season"]),
-            "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
+            "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "lede": first.strip(), "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
             "notes": notes, "missing": sorted(TEAMS - set(notes))}
 
 def esc(x):
