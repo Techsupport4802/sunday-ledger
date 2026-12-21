@@ -4,6 +4,25 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8765/"
 problems = []
+# Walks every visible text element, finds the first solid background behind it, and returns any pair under WCAG AA:
+# 4.5:1 for normal text, 3:1 for large text (24px, or 18.5px bold).
+CONTRAST = """() => {
+  const rgb = (c) => { const m = c.match(/[\\d.]+/g); return m ? m.map(Number) : null; };
+  const lum = ([r, g, b]) => [r, g, b].map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && (c.length < 4 || c[3] > 0.9)) return c; } return [255, 255, 255]; };
+  const out = [], seen = new Set();
+  for (const el of document.querySelectorAll("body *")) {
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (!r.width || !r.height || cs.visibility === "hidden" || +cs.opacity === 0 || el.closest(".hide,[hidden],option,select")) continue;
+    let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; if (o < 0.5) continue; // disabled controls
+    const fg = rgb(cs.color), bg = bgOf(el), a = fg[3] ?? 1, mix = fg.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
+    const x = lum(mix), y = lum(bg.slice(0, 3)), ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+    const size = parseFloat(cs.fontSize), big = size >= 24 || (size >= 18.5 && +cs.fontWeight >= 700);
+    if (ratio < (big ? 3 : 4.5)) { const k = el.className + "|" + cs.color + "|" + bg; if (!seen.has(k)) { seen.add(k); out.push(`${ratio.toFixed(2)} "${el.textContent.trim().slice(0, 30)}" (${el.tagName.toLowerCase()}.${el.className})`); } }
+  }
+  return out;
+}"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -57,9 +76,35 @@ async def main():
                     await dl.value; await check(f"{mode} share")
                     await pg.click("#more"); await pg.wait_for_timeout(200); await check(f"{mode} more", sel, 2)
                     await pg.goto(BASE + f"{mode}.html"); await pg.wait_for_timeout(500); await pg.click("#resume"); await pg.wait_for_timeout(300); await check(f"{mode} resume", "#list tr", 33)
-            for link in ("Rankings", "How"):
+            for href in ("index.html", "columns.html"):
                 await pg.goto(BASE + "how.html"); await pg.wait_for_timeout(300)
-                await pg.click(f"nav.menu a[href='{'index.html' if link == 'Rankings' else 'how.html'}']"); await pg.wait_for_timeout(500); await check(f"nav {link}")
+                await pg.click(f"nav.menu a[href='{href}']"); await pg.wait_for_timeout(500); await check(f"nav {href}")
+            # front page lead story and side cards
+            await pg.goto(BASE + "index.html"); await pg.wait_for_selector("#tbl tr.click", timeout=8000); await pg.wait_for_timeout(500)
+            if len((await pg.inner_text("#story h1")).strip()) < 10: problems.append(f"{nm}: front page headline is empty")
+            await check("front page story", "#story .side .card", 1)
+            # columns: the archive, and the newest column if there is one
+            await pg.goto(BASE + "columns.html"); await pg.wait_for_timeout(600); await check("columns page")
+            first = await pg.query_selector(".arch a")
+            if first:
+                await first.click(); await pg.wait_for_timeout(800); await check("column page", ".prose p", 1)
+            # theme switch: flips, survives a reload, and team charts redraw without errors
+            for page in ("index.html", "team.html?t=SEA"):
+                await pg.goto(BASE + page); await pg.wait_for_timeout(700)
+                t0 = await pg.evaluate("document.documentElement.dataset.theme"); await pg.click("#tog"); await pg.wait_for_timeout(200)
+                t1 = await pg.evaluate("document.documentElement.dataset.theme")
+                await pg.reload(); await pg.wait_for_timeout(700); t2 = await pg.evaluate("document.documentElement.dataset.theme")
+                if not (t0 != t1 == t2): problems.append(f"{nm} theme switch on {page}: {t0} -> {t1} -> after reload {t2}")
+                await check(f"theme switch {page}")
+                await pg.click("#tog"); await pg.wait_for_timeout(200)
+            # contrast: every bit of text on every page, in both themes, against what's actually behind it
+            for th in ("light", "dark"):
+                await pg.evaluate(f"localStorage.setItem('sl_theme', '{th}')")
+                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "columns.html"):
+                    await pg.goto(BASE + page); await pg.wait_for_timeout(900)
+                    if "index" in page: await pg.click("#tbl tr.click")
+                    bad = await pg.evaluate(CONTRAST)
+                    for x in bad[:3]: problems.append(f"{nm} {th} {page}: low contrast {x}")
             await ctx.close()
         await b.close()
     print("PROBLEMS:", len(problems)); [print(" ", x) for x in problems[:40]]

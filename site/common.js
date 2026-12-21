@@ -32,9 +32,28 @@ const OLD = { LV: [2019, "Oakland"], LAC: [2016, "San Diego"], LA: [2015, "St. L
 const city = (t, y) => (OLD[t] && y && y <= OLD[t][0] ? OLD[t][1] : TEAMS[t][0]);
 const fullName = (t, y) => (t === "WAS" && y && y <= 2021 ? "Washington" : `${city(t, y)} ${TEAMS[t][1]}`);
 const shortName = (t, y) => (t === "WAS" && y && y <= 2021 ? "Washington" : TEAMS[t][1]);
+// contrast helpers (WCAG relative luminance)
+function lum(h) { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+const onColor = (c) => (contrast(c, "#ffffff") >= contrast(c, "#0e1116") ? "#ffffff" : "#0e1116"); // text that reads best on a team color
+const isDark = () => document.documentElement.dataset.theme === "dark";
+const pageBg = () => (isDark() ? "#0e1116" : "#ffffff");
+// a team color that shows up against the page: the main color if it does, else the second, else a lightened main color
+function teamLine(t) {
+  const [, , c1, c2] = TEAMS[t], bg = pageBg();
+  if (contrast(c1, bg) >= 3) return c1; if (contrast(c2, bg) >= 3) return c2;
+  return isDark() ? "#c9ced6" : "#2a2f37";
+}
+// a team color with letters on it: if neither white nor black letters reach 4.5:1, darken the color a little until white does
+function tileColor(c) {
+  if (Math.max(contrast(c, "#ffffff"), contrast(c, "#0e1116")) >= 4.5) return c;
+  let [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), k = 0;
+  while (k++ < 40) { [r, g, b] = [r, g, b].map((v) => Math.round(v * 0.97)); const h = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""); if (contrast(h, "#ffffff") >= 4.5) return h; }
+  return c;
+}
 function badge(t, size = 40) {
-  const [, , c1, c2] = TEAMS[t];
-  return `<span class="badge" style="--c1:${c1};--c2:${c2};--s:${size}px"><span>${t}</span></span>`;
+  const [, , c0, c2] = TEAMS[t], c1 = tileColor(c0);
+  return `<span class="badge" style="--c1:${c1};--c2:${c2};--tx:${onColor(c1)};--s:${size}px"><span>${t}</span></span>`;
 }
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -49,11 +68,31 @@ const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+const SUN = `<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+const MOON = `<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`;
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("sl_theme", t); } catch (e) { /* private mode */ }
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0e1116" : "#ffffff";
+  dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
+}
 function nav(active) {
-  const pages = [["index.html", "Rankings", "Rankings"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["how.html", "How it works", "How"]];
-  document.body.insertAdjacentHTML("afterbegin", `<header class="top mast"><div class="rules"></div><a class="brand" href="index.html">The Sunday <b>Ledger</b></a><div class="tag">The unofficial almanac of professional football &middot; every game graded since 2006</div></header><nav class="menu">${pages
-    .map(([h, n, s]) => `<a href="${h}"${h === active ? ' class="on"' : ""}><span class="long">${n}</span><span class="short">${s}</span></a>`).join("")}</nav>`);
-  document.body.insertAdjacentHTML("beforeend", `<div class="sitefoot"><a href="index.html">Rankings</a> &middot; <a href="picks.html">Pick log</a> &middot; <a href="how.html">How it works</a> &middot; <a href="customize.html">Build your model</a></div>`);
+  const pages = [["index.html", "Rankings", "Rankings"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
+  document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${pages
+    .map(([h, n, s, w]) => `<a href="${h}" class="${[h === active && "on", w].filter(Boolean).join(" ")}"><span class="long">${n}</span><span class="short">${s}</span></a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="picks.html">Pick log</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
+  $("#tog").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
+  const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
+}
+// tiny markdown: paragraphs, ## headings, > quotes, **bold**, *italic*, [links](url). Escapes everything else.
+function md(src) {
+  const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const inline = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (/^(https?:|\/|[\w-]+\.html)/.test(u) ? `<a href="${u.replace(/"/g, "%22")}">${t}</a>` : t));
+  return src.trim().split(/\n\s*\n/).map((b) => { b = b.trim();
+    if (b.startsWith("## ")) return `<h2>${inline(b.slice(3))}</h2>`;
+    if (b.startsWith(">")) return `<blockquote>${inline(b.replace(/^>\s?/gm, ""))}</blockquote>`;
+    return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`; }).join("");
 }
 async function seasonPicker(el, onChange, initial) {
   const meta = await getJSON("meta");

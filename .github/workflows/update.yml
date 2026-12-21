@@ -30,7 +30,9 @@ jobs:
           python build_features.py --refresh
           python build_extras.py --refresh
       - name: Rerun the model and write the site's data
-        run: python export_site.py
+        run: |
+          python export_site.py
+          python build_columns.py
       - name: Check the data files
         run: python tests/check_data.py
       - name: Click through the whole site before publishing

@@ -1,3 +1,4 @@
 [build]
   publish = "site"
-  command = ""
+  # indexes the weekly columns, so a column added or edited on GitHub goes live on its own
+  command = "python3 build_columns.py"

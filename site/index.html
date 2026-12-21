@@ -1,11 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Sunday Ledger: NFL rankings</title><meta name="description" content="NFL power ratings, season grades and playoff odds from a model built on how teams actually play.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>NFL rankings</h1>
+  <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
+  <h2 id="rankings">NFL rankings</h2>
   <p class="lead">The power rating is who I'd pick on a neutral field next week. The season grade is who has had the best year. Playoff odds come from playing out the rest of the season 10,000 times.</p>
   <div class="tabs" id="tabs" style="margin-bottom:12px"><button data-v="power" class="on">Power</button><button data-v="grade">Season grade</button><button data-v="odds">Playoff odds</button></div>
   <div class="row" style="margin-bottom:14px;gap:8px">
@@ -66,12 +71,13 @@ function draw() {
     $("#explain").textContent = pw
       ? (cur ? `Through ${snap.label.toLowerCase()}. Ratings include the quarterback each team is expected to start next.` : `Going into the game after ${snap.label.toLowerCase()}, with that game's starting quarterback.`) + " 1500 is an average team, and 100 points is worth about 4 to 5 points on the scoreboard. Arrows show the change from the week before."
       : `Average game grade through ${snap.label.toLowerCase()}. 0 is what an average team would have done with the same schedule.`;
-    html = head(pw ? `<th class="num">Rating</th><th class="num">Grade rank</th><th class="hide-sm">QB</th>` : `<th class="num">Grade</th><th class="num">Power rank</th><th class="hide-sm">Best game</th>`) + rows.map((t, i) => {
+    const tr = (v) => Math.max(2, Math.min(100, (v - 1250) / 5)); // bar runs from 1250 to 1750
+    html = head(pw ? `<th class="trk"></th><th class="num">Rating</th><th class="num">Grade rank</th><th class="hide-sm">QB</th>` : `<th class="num">Grade</th><th class="num">Power rank</th><th class="hide-sm">Best game</th>`) + rows.map((t, i) => {
       const games = (info[t.t]?.games || []).filter((g) => g[0] <= snap.w), best = games.reduce((a, g) => (!a || g[4] > a[4] ? g : a), null);
       const main = pw ? `<td class="num"><b>${t.power}</b>${move(t.prank, t.pp)}</td>` : `<td class="num">${stamp(t.grade, true)}${move(t.grank, t.gp)}</td>`;
       const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
-      const row = `<tr class="click" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
-      const gl = open.has(t.t) ? `<tr><td colspan="5" style="padding:4px 6px 12px;background:#efe4cb"><div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
+      const row = `<tr class="click${open.has(t.t) ? " open" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
+      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px"><div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
       return row + gl;
     }).join("");
   }
@@ -81,6 +87,49 @@ function draw() {
   $("#rebuilt").textContent = cur ? "" : "Past weeks are rebuilt from the data using only games played by then. They weren't saved at the time, except the logged picks.";
   history.replaceState(null, "", `?view=${view}&season=${season}&week=${snap.w}`);
 }
+// ---------- the lead story: this week's column if there is one, otherwise one written from the numbers ----------
+const nick = (t) => shortName(t, meta.current);
+const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${nick(t)} beat the ${nick(o)} ${sc}` : r === "L" ? `${nick(t)} lost to the ${nick(o)} ${sc}` : `${nick(t)} tied the ${nick(o)} ${sc}`; };
+const card = (k, t, h, p) => `<a class="card" href="team.html?t=${t}&y=${meta.current}"><div class="kick">${k}</div><h3>${h}</h3><p>${p}</p></a>`;
+async function story() {
+  const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
+  let cols = []; try { cols = await getJSON("columns"); } catch (e) { /* no columns yet */ }
+  const ws = W0.weeks, i = ws.length - 1, now = ws[i], prev = ws[i - 1], wk = now.w;
+  const done = [...ws].reverse().find((w) => !w.partial) || now;
+  const T = Object.entries(now.teams).map(([t, v]) => ({ t, r: v[0], k: v[1], d: prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, dr: prev?.teams[t] ? v[0] - prev.teams[t][0] : 0 })).sort((a, b) => a.k - b.k);
+  const games = S0.teams.flatMap((x) => x.games.filter((g) => g[0] === wk && !g[1]).map((g) => ({ t: x.t, g })));
+  const best = games.reduce((a, b) => (!a || b.g[4] > a.g[4] ? b : a), null);
+  const ugly = games.filter((x) => x.g[3][0] === "W").reduce((a, b) => (!a || b.g[4] < a.g[4] ? b : a), null);
+  let po = null; for (let k = i - 1; k >= 0; k--) if (ws[k].odds) { po = ws[k].odds; break; }
+  const swing = now.odds && po ? Object.keys(now.odds).map((t) => ({ t, a: po[t][0], b: now.odds[t][0] })).sort((x, y) => Math.abs(y.b - y.a) - Math.abs(x.b - x.a))[0] : null;
+  const pc = (x) => pct(x);
+  const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Game grade <span class="num">${fmt(best.g[4], 2, true)}</span>, the best of week ${wk}.`),
+    ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Game grade <span class="num">${fmt(ugly.g[4], 2, true)}</span>. A win is a win, but the model wasn't impressed.`),
+    swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${nick(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
+  const col = cols.find((c) => c.season === meta.current && c.week >= done.w);
+  let main;
+  if (col) {
+    const mins = Math.max(1, Math.round(col.words / 230));
+    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="column.html?c=${encodeURIComponent(col.slug)}">Read the column &rarr;</a>`;
+  } else {
+    const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
+    let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
+    const up = T.slice().sort((a, b) => b.d - a.d || b.dr - a.dr)[0], dn = T.slice().sort((a, b) => a.d - b.d || a.dr - b.dr)[0];
+    const gap = T[0].r - T[1].r;
+    let h;
+    if (pTop && pTop !== top.t) h = `The ${nick(top.t)} take over at No. 1`;
+    else if (up.d >= 4) h = `The ${nick(up.t)} climb ${up.d} spots. The ${nick(top.t)} are still on top.`;
+    else if (gap >= 30) h = `The ${nick(top.t)} are still the team to beat, by a lot`;
+    else h = `The ${nick(top.t)} hold No. 1${streak > 1 ? ` for a ${ord(streak)} straight week` : ""}`;
+    const bits = [];
+    bits.push(pTop && pTop !== top.t ? `${nick(top.t)} moved past ${nick(pTop)} with a rating of ${top.r}.` : `${nick(top.t)} sit at ${top.r}, ${gap} points clear of the ${nick(T[1].t)}.`);
+    if (up.d > 0 && !(up.d >= 4 && h.includes(nick(up.t)))) bits.push(`${nick(up.t)} rose ${up.d} spot${up.d > 1 ? "s" : ""} to ${ord(up.k)}.`);
+    else if (up.d >= 4) bits.push(`That's the biggest jump of the week, up to ${ord(up.k)}.`);
+    if (dn.d < 0) bits.push(`${nick(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
+    main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
+  }
+  $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
+}
 (async () => {
   meta = await getJSON("meta");
   $("#season").innerHTML = meta.seasons.slice().reverse().map((y) => `<option value="${y}">${y}${y === meta.current ? " season" : ""}</option>`).join("");
@@ -89,13 +138,14 @@ function draw() {
   $("#week").addEventListener("change", () => { wi = +$("#week").value; open.clear(); draw(); });
   $$("#tabs button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
   await loadSeason(y0);
+  story().catch(showError);
   const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
   $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => `<tr><td>${p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`).join("");
   const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);
   const beat = bt.filter((r) => r.model > r.vegas).length; let streak = 0; for (let i = bt.length - 1; i >= 0 && bt[i].vegas > bt[i].model; i--) streak++;
   $("#acc").textContent = `From ${bt[0].season} through this season, the model picked ${Math.round(tot("model") * 1000) / 10}% of games right. The closing betting line picked ${Math.round(tot("vegas") * 1000) / 10}%. It beat Vegas in ${beat} of ${bt.length} seasons${streak > 1 ? `, and Vegas has come out ahead every year since ${bt[bt.length - streak].season}` : ""}. None of these seasons were used to build it.`;
-  $("#bt").innerHTML = `<div class="row small" style="gap:18px;margin-bottom:10px"><span><i style="display:inline-block;width:16px;height:11px;border:1px solid var(--ink);background:var(--hatch);vertical-align:-1px"></i> Model</span><span><i style="display:inline-block;width:16px;height:11px;border:1px solid var(--ink);background:var(--acc);vertical-align:-1px"></i> Vegas</span></div>` +
-    bt.map((r) => `<div style="display:grid;grid-template-columns:44px 1fr 48px;gap:4px 10px;align-items:center;margin:6px 0"><b class="small" style="color:var(--ink)">${r.season}</b><div><div class="bar" style="margin-bottom:3px"><i style="width:${(r.model - .5) / .25 * 100}%"></i></div><div class="bar"><i class="solid" style="width:${(r.vegas - .5) / .25 * 100}%"></i></div></div><span class="small">${Math.round(r.model * 100)}%<br>${Math.round(r.vegas * 100)}%</span></div>`).join("") + `<p class="small" style="margin:10px 0 0">Bars start at 50%, a coin flip. Ties and games with no favorite are left out. <a href="picks.html">The live pick log</a> tracks every pick made since the site started.</p>`;
+  $("#bt").innerHTML = `<div class="row small" style="gap:18px;margin-bottom:10px"><span><i class="key" style="background:var(--bar)"></i>Model</span><span><i class="key" style="background:var(--bar2)"></i>Vegas</span></div>` +
+    bt.map((r) => `<div style="display:grid;grid-template-columns:44px 1fr 48px;gap:4px 10px;align-items:center;margin:6px 0"><b style="font:600 14px var(--mono)">${r.season}</b><div><div class="bar" style="margin-bottom:3px"><i style="width:${(r.model - .5) / .25 * 100}%"></i></div><div class="bar"><i class="solid" style="width:${(r.vegas - .5) / .25 * 100}%"></i></div></div><span style="font:500 13px/1.25 var(--mono);color:var(--mut)">${Math.round(r.model * 100)}%<br>${Math.round(r.vegas * 100)}%</span></div>`).join("") + `<p class="small" style="margin:10px 0 0">Bars start at 50%, a coin flip. Ties and games with no favorite are left out. <a href="picks.html">The live pick log</a> tracks every pick made since the site started.</p>`;
   $("#foot").textContent = `Updated through games played on ${meta.updated}. The site updates itself every Tuesday and Thursday morning.`;
 })();
 </script>

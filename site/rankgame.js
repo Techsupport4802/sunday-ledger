@@ -65,7 +65,7 @@ function rankGame(MODE) {
     const agreeWith = (r) => real.filter(([a, b]) => r[a] < r[b]).length / Math.max(1, real.length);
     const comps = [["Record alone", rankBy(wp)], ["My power rating", Object.fromEntries(S.teams.map((t) => [t.t, t.prank]))], ["My season grade", Object.fromEntries(S.teams.map((t) => [t.t, t.grank]))]].map(([n, r]) => [n, agreeWith(r)]);
     const best = comps.reduce((a, b) => (b[1] > a[1] ? b : a));
-    $("#match").innerHTML = comps.map(([n, c]) => `<div class="card"${n === best[0] ? ' style="box-shadow:3px 3px 0 var(--acc)"' : ""}><div class="stat">${Math.round(c * 100)}%</div><div class="small">of your picks agree with ${n.toLowerCase()}</div></div>`).join("");
+    $("#match").innerHTML = comps.map(([n, c]) => `<div class="card${n === best[0] ? " best" : ""}"><div class="stat">${Math.round(c * 100)}%</div><div class="small">of your picks agree with ${n.toLowerCase()}</div></div>`).join("");
     $("#list").innerHTML = `<tr><th></th><th>Team</th><th class="num">Record</th><th class="num">My power rank</th></tr>` + S.teams.slice().sort((a, b) => mine[a.t] - mine[b.t]).map((t) => {
       return `<tr><td class="rk" style="font-size:18px">${mine[t.t]}</td><td><div class="team">${badge(t.t, 28)}${shortName(t.t, season)}</div></td><td class="num" style="white-space:nowrap">${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}</td><td class="num">${t.prank}</td></tr>`;
     }).join("");
@@ -83,30 +83,32 @@ function rankGame(MODE) {
   }
   async function shareCard() {
     const { shares, mine } = lastResult, c = document.createElement("canvas"); c.width = 1080; c.height = 1350; const g = c.getContext("2d");
-    await document.fonts.load("40px 'Abril Fatface'"); await document.fonts.load("700 30px 'Courier Prime'"); await document.fonts.load("600 30px 'Source Serif 4'");
-    const P = "#f3ead6", I = "#1f1b16", RD = "#b3281b", M = "#6e624f";
-    g.fillStyle = P; g.fillRect(0, 0, 1080, 1350); g.fillStyle = I; g.fillRect(60, 60, 960, 6); g.fillRect(60, 74, 960, 2);
-    g.textAlign = "center"; g.font = "88px 'Abril Fatface'"; g.fillText(MODE === "gut" ? "My Gut Check" : "My Blind Test", 540, 185);
-    g.fillStyle = M; g.font = "italic 600 32px 'Source Serif 4'"; g.fillText(`What I really look for in an NFL team, ${season}`, 540, 240); g.textAlign = "left";
-    g.fillStyle = I; g.fillRect(60, 280, 960, 2);
+    await Promise.all(["italic 900 80px Archivo", "900 80px Archivo", "700 30px Inter", "500 30px Inter", "600 30px 'IBM Plex Mono'"].map((f) => document.fonts.load(f)));
+    const dark = isDark(), BG = dark ? "#0e1116" : "#ffffff", I = dark ? "#eef1f4" : "#0e1116", GR = dark ? "#3fd08f" : "#0d7f48", M = dark ? "#9aa4b0" : "#5f6773", TR = dark ? "#222934" : "#eef0f2", LN = dark ? "#2a313b" : "#e3e6ea";
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+    g.fillStyle = BG; g.fillRect(0, 0, 1080, 1350); g.fillStyle = GR; g.fillRect(0, 0, 1080, 14);
+    g.fillStyle = GR; g.font = "900 26px Archivo"; g.letterSpacing = "3px"; g.fillText(MODE === "gut" ? "GUT CHECK" : "BLIND TEST", 72, 112); g.letterSpacing = "0px";
+    g.fillStyle = I; g.font = "900 84px Archivo"; g.fillText("What I really look for", 72, 200);
+    g.fillStyle = M; g.font = "500 32px Inter"; g.fillText(`in an NFL team, ${season} season`, 72, 252);
     const top = FEATURES.map((f, i) => [f[1], shares[i]]).sort((a, b) => b[1] - a[1]).slice(0, 5);
     top.forEach(([n, s], i) => {
-      const y = 350 + i * 80; g.fillStyle = I; g.font = "700 34px 'Source Serif 4'"; g.fillText(n, 72, y);
-      g.lineWidth = 2; g.strokeStyle = I; g.strokeRect(470, y - 28, 420, 30); const wd = Math.max(4, 420 * Math.min(1, s / 0.5));
-      g.save(); g.beginPath(); g.rect(470, y - 28, wd, 30); g.clip(); g.lineWidth = 2.5; for (let k = -40; k < wd + 40; k += 9) { g.beginPath(); g.moveTo(470 + k, y + 2); g.lineTo(470 + k + 30, y - 28); g.stroke(); } g.restore();
-      g.font = "700 36px 'Courier Prime'"; g.textAlign = "right"; g.fillText(Math.round(s * 100) + "%", 1010, y); g.textAlign = "left";
+      const y = 350 + i * 78; g.fillStyle = I; g.font = "700 32px Inter"; g.fillText(n, 72, y);
+      g.fillStyle = TR; rr(470, y - 26, 400, 26, 13); g.fillStyle = GR; rr(470, y - 26, Math.max(26, 400 * Math.min(1, s / 0.5)), 26, 13);
+      g.fillStyle = I; g.font = "600 32px 'IBM Plex Mono'"; g.textAlign = "right"; g.fillText(Math.round(s * 100) + "%", 1008, y); g.textAlign = "left";
     });
-    g.fillStyle = I; g.fillRect(60, 760, 960, 2); g.font = "52px 'Abril Fatface'"; g.fillText("My Top Five", 72, 840);
+    g.fillStyle = LN; g.fillRect(72, 770, 936, 2);
+    g.fillStyle = I; g.font = "900 54px Archivo"; g.fillText("My top five", 72, 850);
     Object.entries(mine).sort((a, b) => a[1] - b[1]).slice(0, 5).forEach(([t], i) => {
-      const y = 910 + i * 74, [, , c1, c2] = TEAMS[t];
-      g.fillStyle = RD; g.font = "46px 'Abril Fatface'"; g.fillText(String(i + 1), 72, y + 16);
-      g.beginPath(); g.arc(160, y, 30, 0, 7); g.fillStyle = I; g.fill(); g.beginPath(); g.arc(160, y, 29, 0, 7); g.fillStyle = c2; g.fill(); g.beginPath(); g.arc(160, y, 26, 0, 7); g.fillStyle = P; g.fill(); g.beginPath(); g.arc(160, y, 23, 0, 7); g.fillStyle = c1; g.fill();
-      g.fillStyle = "#fff"; g.font = "700 20px 'Courier Prime'"; g.textAlign = "center"; g.fillText(t, 160, y + 7); g.textAlign = "left";
-      g.fillStyle = I; g.font = "700 36px 'Source Serif 4'"; g.fillText(fullName(t, season), 214, y + 12);
+      const y = 920 + i * 70, [, , c0, c2] = TEAMS[t], c1 = tileColor(c0);
+      g.fillStyle = M; g.font = "900 40px Archivo"; g.fillText(String(i + 1), 72, y + 14);
+      g.fillStyle = c2; rr(130, y - 26, 56, 56, 13); g.fillStyle = c1; rr(130, y - 26, 56, 49, 13); g.fillRect(130, y - 10, 56, 33);
+      g.fillStyle = onColor(c1); g.font = "900 19px Archivo"; g.textAlign = "center"; g.fillText(t, 158, y + 6); g.textAlign = "left";
+      g.fillStyle = I; g.font = "700 34px Inter"; g.fillText(fullName(t, season), 210, y + 12);
     });
-    g.fillStyle = I; g.fillRect(60, 1260, 960, 2); g.fillRect(60, 1268, 960, 6);
-    g.font = "40px 'Abril Fatface'"; g.fillText("The Sunday ", 72, 1322); const gw = g.measureText("The Sunday ").width; g.fillStyle = RD; g.fillText("Ledger", 72 + gw, 1322);
-    g.fillStyle = M; g.font = "italic 26px 'Source Serif 4'"; g.textAlign = "right"; g.fillText(`Take it yourself at ${location.host || "the site"}/${MODE}.html`, 1010, 1318); g.textAlign = "left";
+    g.fillStyle = LN; g.fillRect(72, 1250, 936, 2);
+    const logo = new Image(); logo.src = "favicon.svg"; await logo.decode().catch(() => {}); try { g.drawImage(logo, 72, 1270, 52, 52); } catch (e) { /* skip the logo if it didn't load */ }
+    g.fillStyle = I; g.font = "italic 900 34px Archivo"; g.fillText("SUNDAY LEDGER", 138, 1308);
+    g.fillStyle = M; g.font = "500 24px Inter"; g.textAlign = "right"; g.fillText(`Take it at ${location.host || "sundayledger.org"}/${MODE}.html`, 1008, 1305); g.textAlign = "left";
     const blob = await new Promise((r) => c.toBlob(r, "image/png")), file = new File([blob], `sunday-ledger-${MODE}.png`, { type: "image/png" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "My NFL rankings" }); return; } catch (e) { if (e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
