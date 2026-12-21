@@ -130,6 +130,7 @@ async def main():
             for tab, sel, n in (("week", "#ptabs button", 4), ("log", "#kpis .card", 4), ("record", "#bt .bar", 4), ("dante", "#vkpis .card", 4)):
                 await pg.click(f"#ptabs button[data-v={tab}]"); await pg.wait_for_timeout(200); await check(f"picks {tab}", sel, n)
             # Play tabs link the three games
+            await pg.goto(BASE + "customize.html"); await pg.wait_for_timeout(1500)
             for href in ("gut.html", "blind.html", "customize.html"):
                 await pg.click(f"nav.pagetabs a[href='{href}']"); await pg.wait_for_timeout(1500); await check(f"play tab {href}", "nav.pagetabs a.on", 1)
             # theme switch: flips, survives a reload, and team charts redraw without errors
