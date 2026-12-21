@@ -63,15 +63,15 @@ nav("how.html");
   const pre = home ? x.pre_h : x.pre_a, preO = home ? x.pre_a : x.pre_h, post = home ? x.post_h : x.post_a;
   const E = home ? x.E : 1 - x.E, s = home ? x.s : 1 - x.s, dl = home ? x.delta : -x.delta, qb = home ? x.qb : -x.qb, hf = home ? x.hfa : -x.hfa;
   const pf = home ? x.hs : x.as_, pa = home ? x.as_ : x.hs, won = pf > pa;
-  const N = (t) => shortName(t, y), gap = pre - preO + hf + qb;
-  $("#ex1").textContent = `The ${N(me)} are No. 1 right now. In week ${x.week}, they ${won ? "beat" : "lost to"} the ${N(opp)} ${pf}-${pa}${x.neutral ? " on a neutral field" : home ? " at home" : " on the road"}.`;
+  const N = (t) => tl(t, y), gap = pre - preO + hf + qb;
+  $("#ex1").innerHTML = `The ${N(me)} are No. 1 right now. In week ${x.week}, they ${won ? "beat" : "lost to"} the ${N(opp)} ${pf}-${pa}${x.neutral ? " on a neutral field" : home ? " at home" : " on the road"}.`;
   const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
   $("#work1").innerHTML = row(`${N(me)} rating before the game`, pre.toFixed(0)) + row(`${N(opp)} rating before the game`, preO.toFixed(0)) +
     row(x.neutral ? "Home field (neutral site)" : home ? "Home field" : "Home field (theirs)", fmt(hf, 0, true)) + row("Quarterback adjustment", fmt(qb, 0, true)) +
     row("Gap", fmt(gap, 0, true)) + row(`Expected score for the ${N(me)}`, E.toFixed(3)) + row(`Game score for a ${pf - pa > 0 ? pf - pa + "-point win" : pa - pf + "-point loss"}`, s.toFixed(3)) +
     row(`Change: ${P.K.toFixed(0)} &times; (${s.toFixed(3)} &minus; ${E.toFixed(3)})`, fmt(dl, 1, true)) + row("Rating after the game", post.toFixed(0));
   const g = (k) => x[k], gr = g("g_grade");
-  $("#ex2").textContent = `Same game, graded for the ${N(me)}. ${Math.abs(dl) < 3 ? "The power rating barely moved because a win like this was expected, but the grade still gives credit for it." : ""}`;
+  $("#ex2").innerHTML = `Same game, graded for the ${N(me)}. ${Math.abs(dl) < 3 ? "The power rating barely moved because a win like this was expected, but the grade still gives credit for it." : ""}`;
   $("#work2").innerHTML = row("Won", g("g_S").toFixed(0)) + row("Margin score", g("g_m").toFixed(3)) + row("Play score", g("g_q").toFixed(3)) +
     row("Average of the three", ((g("g_S") + g("g_m") + g("g_q")) / 3).toFixed(3)) + row(`Average team's expected score ${x.neutral ? "on a neutral field" : home ? "at home" : "on the road"} vs. the ${N(opp)}`, g("g_e").toFixed(3)) + row("Grade", fmt(gr, 2, true));
 })();

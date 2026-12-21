@@ -21,7 +21,7 @@ nav("columns.html"); subscribeBox($("#sub3"));
   const cols = await getJSON("columns");
   $("#none").classList.toggle("hide", cols.length > 0);
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
-  $("#list").innerHTML = cols.map((c) => `<li><a href="col-${c.slug}.html"><div class="kick">${c.season} &middot; Week ${c.week}</div><h3>${strip(c.title)}</h3><p>${c.dek ? strip(c.dek) : strip(c.excerpt)}</p></a></li>`).join("");
+  $("#list").innerHTML = cols.map((c) => `<li><div class="kick">${c.season} &middot; Week ${c.week}</div><h3><a href="col-${c.slug}.html">${strip(c.title)}</a></h3><p>${linkTeams(c.dek ? strip(c.dek) : strip(c.excerpt), c.season)}</p></li>`).join("");
 })();
 </script>
 </body></html>

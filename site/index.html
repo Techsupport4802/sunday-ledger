@@ -91,26 +91,26 @@ async function story() {
     .filter((x) => x.p < 0.45).sort((x, y) => x.p - y.p)[0];
   const side = [best && card("Game of the week", best.t, gameLine(best.t, best.g), `Game grade <span class="num">${fmt(best.g[4], 2, true)}</span>, the best of week ${wk}.`),
     ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Game grade <span class="num">${fmt(ugly.g[4], 2, true)}</span>. A win is a win, but the model wasn't impressed.`),
-    upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave the ${nick(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
+    upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave the ${L(upset.win)} ${pc(upset.p)} before kickoff, the longest odds of any winner this week.`),
     swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${L(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago, the biggest swing in the league.`)].filter(Boolean).join("");
   const col = cols.find((c) => c.season === meta.current && c.week >= done.w);
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a><div id="np"></div>`;
+    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a><div id="np"></div>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
     const up = T.slice().sort((a, b) => b.d - a.d || b.dr - a.dr)[0], dn = T.slice().sort((a, b) => a.d - b.d || a.dr - b.dr)[0];
     const gap = T[0].r - T[1].r;
     let h;
-    if (pTop && pTop !== top.t) h = `The ${nick(top.t)} take over at No. 1`;
-    else if (up.d >= 4) h = `The ${nick(up.t)} climb ${up.d} spots. The ${nick(top.t)} are still on top.`;
-    else if (gap >= 30) h = `The ${nick(top.t)} are still the team to beat, by a lot`;
-    else h = `The ${nick(top.t)} hold No. 1${streak > 1 ? ` for a ${ord(streak)} straight week` : ""}`;
+    if (pTop && pTop !== top.t) h = `The ${L(top.t)} take over at No. 1`;
+    else if (up.d >= 4) h = `The ${L(up.t)} climb ${up.d} spots. The ${L(top.t)} are still on top.`;
+    else if (gap >= 30) h = `The ${L(top.t)} are still the team to beat, by a lot`;
+    else h = `The ${L(top.t)} hold No. 1${streak > 1 ? ` for a ${ord(streak)} straight week` : ""}`;
     const bits = [];
     bits.push(pTop && pTop !== top.t ? `${L(top.t)} moved past ${L(pTop)} with a rating of ${top.r}.` : `${L(top.t)} sit at ${top.r}, ${gap} points clear of the ${L(T[1].t)}.`);
-    if (up.d > 0 && !(up.d >= 4 && h.includes(nick(up.t)))) bits.push(`${L(up.t)} rose ${up.d} spot${up.d > 1 ? "s" : ""} to ${ord(up.k)}.`);
+    if (up.d > 0 && !(up.d >= 4 && h.includes(`t=${up.t}&`))) bits.push(`${L(up.t)} rose ${up.d} spot${up.d > 1 ? "s" : ""} to ${ord(up.k)}.`);
     else if (up.d >= 4) bits.push(`That's the biggest jump of the week, up to ${ord(up.k)}.`);
     if (dn.d < 0) bits.push(`${L(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;

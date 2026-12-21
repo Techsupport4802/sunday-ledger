@@ -122,7 +122,7 @@ footer { color: var(--mut); font-size: 14px; border-top: 1px solid var(--line); 
 .sitefoot .teams { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; padding-bottom: 0; justify-items: center; }
 .sitefoot .teams a { display: block; border-radius: 8px; } .sitefoot .teams a:hover { transform: translateY(-1px); }
 .sitefoot .in + .in { padding-top: 8px; }
-a.tl { color: inherit; text-decoration: none; } a.tl:hover { text-decoration: underline; text-decoration-color: var(--acc); }
+a.tl { color: inherit; text-decoration: none; }
 .prose a.tl, .tnote a.tl, .notes .note a.tl { text-decoration: underline; text-decoration-color: var(--line); } .prose a.tl:hover { text-decoration-color: var(--acc); }
 /* loading placeholders: empty data areas shimmer until the numbers arrive */
 #tbl:empty, #odds:empty, #rounds:empty, #seeds:empty, #cmp:empty, #kpis:empty, #vkpis:empty, #bt:empty, #best_games:empty, #games:empty, #chart:empty, #picks:empty, #list:empty, .side:empty, #wc:empty, #stakes:empty { min-height: 220px; border-radius: 10px; background: linear-gradient(90deg, var(--soft) 25%, var(--hover) 50%, var(--soft) 75%); background-size: 300% 100%; animation: skel 1.4s ease infinite; }
@@ -205,14 +205,14 @@ ul.plain { list-style: none; padding: 0; margin: 6px 0 16px; } ul.plain li { dis
 .col .prose blockquote { margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 3px solid var(--acc); color: var(--txt2); }
 .arch { list-style: none; padding: 0; margin: 0; }
 .arch li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.arch a { text-decoration: none; } .arch a:hover h3 { text-decoration: underline; text-decoration-color: var(--acc); }
+.arch h3 a { text-decoration: none; } .arch h3 a:hover { text-decoration: underline; text-decoration-color: var(--acc); }
 .arch h3 { font-size: 22px; margin: 4px 0; }
 .arch p { margin: 0; color: var(--mut); font-size: 15px; }
 
 /* playoff picture */
 .seeds { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
 .seed { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: inherit; }
-.seed:hover { border-color: var(--mut); color: inherit; }
+
 .seed > b { font: 900 26px/1 var(--display); font-stretch: 80%; width: 22px; text-align: center; color: var(--mut); }
 .seed .nm { font-weight: 700; } .seed .nm small { display: block; font: 500 12.5px var(--mono); color: var(--mut); }
 .wc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
@@ -234,8 +234,9 @@ tr.mine td { background: color-mix(in srgb, var(--acc) 9%, transparent); }
 .fold[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 .fold summary:hover { border-color: var(--mut); }
 .stakes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
-.stake { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; text-decoration: none; color: inherit; }
-.stake:hover { border-color: var(--mut); color: inherit; }
+.stake { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.stake .pv { margin-left: 4px; }
+
 .stake .sw { display: flex; gap: 14px; text-align: right; }
 .stake .sw b { display: block; font: 700 18px var(--mono); }
 .stake .sw small { font-size: 12px; color: var(--mut); }
@@ -249,13 +250,13 @@ tr.mine td { background: color-mix(in srgb, var(--acc) 9%, transparent); }
 .mu-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 14px; gap: 2px; } .mu-bar i { display: block; height: 100%; }
 table.mu td, table.mu td.num { font: 500 15.5px var(--sans); } table.mu td.lbl { text-align: center; color: var(--mut); font-size: 13.5px; }
 table.mu td small { color: var(--mut); font-size: 12.5px; } table.mu td.best { color: var(--good); font-weight: 700; }
-/* team links take the team's color on hover */
-a[data-hc] { transition: color .12s, text-decoration-color .12s, box-shadow .12s; }
-a[data-hc]:hover { color: var(--hl); text-decoration-color: var(--hl); }
-[data-theme="dark"] a[data-hc]:hover { color: var(--hd); text-decoration-color: var(--hd); }
-a[data-hc].card:hover, a[data-hc].seed:hover, .arch a[data-hc]:hover { border-color: var(--hl); color: inherit; }
+/* team links take the team's color on hover, with an underline (overrides any inline "no underline") */
+a[data-hc] { transition: color .12s, text-decoration-color .12s, box-shadow .12s, border-color .12s; }
+a[data-hc]:hover { color: var(--hl) !important; text-decoration: underline !important; text-decoration-color: var(--hl) !important; text-decoration-thickness: 2px !important; text-underline-offset: 3px; }
+[data-theme="dark"] a[data-hc]:hover { color: var(--hd) !important; text-decoration-color: var(--hd) !important; }
+a[data-hc].card:hover, a[data-hc].seed:hover { border-color: var(--hl); }
 [data-theme="dark"] a[data-hc].card:hover, [data-theme="dark"] a[data-hc].seed:hover { border-color: var(--hd); }
-.sitefoot .teams a[data-hc]:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hl); color: inherit; }
+.sitefoot .teams a[data-hc]:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hl); }
 [data-theme="dark"] .sitefoot .teams a[data-hc]:hover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--hd); }
 a[data-hc] .badge { transition: transform .12s; } a[data-hc]:hover .badge { transform: scale(1.06); }
 /* preview button */

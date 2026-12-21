@@ -92,13 +92,28 @@ function nav(active) {
 }
 // links to a team page light up in that team's colors on hover: one color that reads on the light page and one for dark
 function hoverColors(t) {
-  const [, , c1, c2] = TEAMS[t], pick = (bg, toward) => {
-    for (const c of [c1, c2]) if (contrast(c, bg) >= 3) return c;
-    let [r, g, b] = [1, 3, 5].map((i) => parseInt(c1.slice(i, i + 2), 16));
-    for (let k = 0; k < 40; k++) { [r, g, b] = [r, g, b].map((v) => Math.round(v + (toward - v) * 0.08)); const h = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""); if (contrast(h, bg) >= 3) return h; }
-    return toward ? "#eef1f4" : "#0e1116";
+  // A hover color has to (1) read on the page (3:1) and (2) look clearly different from the normal text color, by
+  // brightness or by color, so the change is obvious. Try the team's main color, its second color, then lighter and
+  // darker shades of each. Teams whose colors are all black, white or gray (the Raiders) get their gray.
+  const [, , c1, c2] = TEAMS[t];
+  const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), hex = (a) => "#" + a.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+  const sat = (h) => { const v = rgb(h).map((x) => x / 255), mx = Math.max(...v), mn = Math.min(...v), l = (mx + mn) / 2; return mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); };
+  const dist = (a, b) => Math.hypot(...rgb(a).map((x, i) => x - rgb(b)[i]));
+  const pick = (bg, text, toward) => {
+    const reads = (c) => contrast(c, bg) >= 3, differs = (c) => contrast(c, text) >= 1.7 || (sat(c) >= 0.35 && dist(c, text) >= 110);
+    const shades = (base) => { const out = [base]; for (const goal of [toward, 255 - toward]) { let v = rgb(base); for (let k = 0; k < 30; k++) { v = v.map((x) => x + (goal - x) * 0.07); out.push(hex(v)); } } return out; };
+    // among everything that reads and differs, take the most distinct from normal text, preferring the teams' real colors
+    let best = null, bestScore = -Infinity;
+    for (const [base, bonus] of [[c1, 120], [c2, 80]]) shades(base).forEach((c, k) => {
+      if (!reads(c) || !differs(c)) return;
+      const steps = k <= 30 ? k : k - 30;
+      const score = 0.6 * dist(c, text) + 100 * sat(c) + (k === 0 ? bonus : 0) - 7 * steps - (sat(c) < 0.25 ? 150 : 0);   // grays only if nothing else works
+      if (score > bestScore) { best = c; bestScore = score; }
+    });
+    if (best) return best;
+    return bg === "#ffffff" ? "#0d7f48" : "#3fd08f";
   };
-  return [pick("#ffffff", 0), pick("#0e1116", 255)];
+  return [pick("#ffffff", "#0e1116", 0), pick("#0e1116", "#eef1f4", 255)];
 }
 function paintTeamLinks() {
   document.querySelectorAll('a[href*="team.html?t="]:not([data-hc])').forEach((a) => {
@@ -120,7 +135,7 @@ function md(src, link = false, y = null) {
   const inline = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (/^(https?:|\/|[\w-]+\.html)/.test(u) ? `<a href="${u.replace(/"/g, "%22")}">${t}</a>` : t));
   return src.trim().split(/\n\s*\n/).map((b) => { b = b.trim();
-    if (b.startsWith("## ")) return `<h2>${inline(b.slice(3))}</h2>`;
+    if (b.startsWith("## ")) return `<h2>${link ? linkTeams(inline(b.slice(3)), y) : inline(b.slice(3))}</h2>`;
     const L = (h) => (link ? linkTeams(h, y) : h);
     if (b.startsWith(">")) return `<blockquote>${L(inline(b.replace(/^>\s?/gm, "")))}</blockquote>`;
     return `<p>${L(inline(b).replace(/\n/g, "<br>"))}</p>`; }).join("");
@@ -139,7 +154,7 @@ function followButton(el, t) {
 // ---------- team links ----------
 // a team's name as a link to its page (y = season, optional)
 const tl = (t, y, label) => `<a class="tl" href="team.html?t=${t}${y ? "&y=" + y : ""}">${label || shortName(t, y)}</a>`;
-// links the first mention of each team in a block of prose (nicknames plus a few common short forms), skipping text already inside a link
+// links every mention of a team in a block of prose (nicknames plus a few common short forms), skipping text already inside a link
 const ALIAS = { Niners: "SF", Bucs: "TB", Jags: "JAX", Pats: "NE", Commies: "WAS", Commanders: "WAS", Rams: "LA", Chargers: "LAC", Raiders: "LV" };
 const NICK = Object.fromEntries([...Object.entries(TEAMS).map(([t, v]) => [v[1], t]), ...Object.entries(ALIAS)]);
 const NICK_RE = new RegExp(`\\b(${Object.keys(NICK).sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
@@ -147,8 +162,8 @@ function linkTeams(html, y) {
   const seen = new Set(); let inA = 0;
   return html.split(/(<[^>]+>)/).map((part) => {
     if (part.startsWith("<")) { if (/^<a[\s>]/i.test(part)) inA++; else if (/^<\/a>/i.test(part)) inA = Math.max(0, inA - 1); return part; }
-    if (inA) { part.replace(NICK_RE, (m) => seen.add(NICK[m])); return part; }
-    return part.replace(NICK_RE, (m) => { const t = NICK[m]; if (seen.has(t)) return m; seen.add(t); return tl(t, y, m); });
+    if (inA) return part;
+    return part.replace(NICK_RE, (m) => tl(NICK[m], y, m));
   }).join("");
 }
 // kickoff times, shown in the reader's own time zone
@@ -181,7 +196,7 @@ function notePicker(el, col, snap) {
   const sel = $("select", el), out = $(".note", el);
   const show = () => {
     const t = sel.value, v = snap?.teams[t], n = col.notes?.[t];
-    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${shortName(t, col.season)} this week.</span>`}</p>`;
+    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${tl(t, col.season)} this week.</span>`}</p>`;
   };
   sel.addEventListener("change", () => { store.set("sl_team", sel.value); show(); }); show();
 }

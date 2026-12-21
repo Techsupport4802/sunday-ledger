@@ -60,7 +60,7 @@ function drawProj() {
   const snap = W.weeks[wi], teams = DIVS[conf].flatMap((d) => Object.keys(TEAMS).filter((t) => TEAM_DIV[t] === d)), ns = snap.seeds[teams[0]].length;
   $$("#conf button").forEach((b) => b.classList.toggle("on", b.dataset.c === conf)); $("#ns").textContent = ns;
   const sd = seeding(snap, teams), R = (t) => snap.teams[t][0];
-  const tile = (x, i) => `<a class="seed${isFollowed(x.t) ? " mine" : ""}" href="team.html?t=${x.t}&y=${season}"><b>${i + 1}</b>${badge(x.t, 34)}<span class="nm">${shortName(x.t, season)}<small>${rec(snap.teams[x.t])} &middot; ${P(x.p)} at this seed</small></span></a>`;
+  const tile = (x, i) => `<div class="seed${isFollowed(x.t) ? " mine" : ""}"><b>${i + 1}</b>${badge(x.t, 34)}<span class="nm">${tl(x.t, season)}<small>${rec(snap.teams[x.t])} &middot; ${P(x.p)} at this seed</small></span></div>`;
   $("#seeds").innerHTML = sd.map(tile).join("");
   const hfa = meta.params.hfa, games = ns === 7 ? [[1, 6], [2, 5], [3, 4]] : [[2, 5], [3, 4]];
   $("#wc").innerHTML = (ns === 7 ? `<div class="card wcg"><span class="small">Bye</span><div class="team">${badge(sd[0].t, 28)}${tl(sd[0].t, season)}</div></div>` : "") + games.map(([a, b]) => {
@@ -72,8 +72,8 @@ function drawProj() {
   const st = teams.filter((t) => iw[t] && iw[t][0] - iw[t][1] >= 0.05).sort((a, b) => (iw[b][0] - iw[b][1]) - (iw[a][0] - iw[a][1]));
   $("#stakesSec").classList.toggle("hide", !st.length);
   $("#stakes").innerHTML = st.map((t) => { const [w, l, o, home] = iw[t], [a, h] = home ? [o, t] : [t, o];
-    return `<a class="card stake${isFollowed(t) ? " mine" : ""}" href="matchup.html?a=${a}&h=${h}"><div class="team">${badge(t, 30)}<span>${shortName(t, season)}<small>${home ? "vs" : "at"} ${shortName(o, season)}</small></span></div>
-      <div class="sw"><span><b class="up">${P(w)}</b><small>with a win</small></span><span><b class="down">${P(l)}</b><small>with a loss</small></span></div></a>`; }).join("");
+    return `<div class="card stake${isFollowed(t) ? " mine" : ""}"><div class="team">${badge(t, 30)}<span>${tl(t, season)}<small>${home ? "vs" : "at"} ${tl(o, season)} <a class="pv" href="matchup.html?a=${a}&h=${h}">Preview</a></small></span></div>
+      <div class="sw"><span><b class="up">${P(w)}</b><small>with a win</small></span><span><b class="down">${P(l)}</b><small>with a loss</small></span></div></div>`; }).join("");
   const strip = (t) => `<span class="strip" role="img" aria-label="${snap.seeds[t].map((p, i) => `seed ${i + 1}: ${P(p)}`).join(", ")}">${snap.seeds[t].map((p, i) => `<i style="--p:${Math.round(Math.min(1, p) * 100)}%" title="Seed ${i + 1}: ${P(p)}"></i>`).join("")}</span>`;
   $("#odds").innerHTML = `<tr><th>Team</th><th class="num">Playoffs</th><th class="num hide-sm">With a win / loss</th><th class="hide-sm">Seed 1 to ${ns}</th><th class="num hide-sm">Division</th><th class="num">Conf. game</th><th class="num">Super Bowl</th><th class="num">Win it all</th></tr>` +
     rows.map((t) => { const r = snap.rounds[t], o = snap.odds[t];
@@ -91,14 +91,14 @@ function drawBracket() {
       const pick = E >= 0.5 ? h : a, hw = played && hs > as;
       if (played && hs !== as) { done++; if ((E >= 0.5) === hw) right++; }
       const line = (t, s, p, won) => `<div class="team${played && !won ? " lost" : ""}">${badge(t, 26)}<span>${tl(t, season)}</span><span class="pct">${played ? s : P(p)}</span></div>`;
-      const verdict = played ? ((E >= 0.5) === hw ? `<span class="small up">Model picked ${shortName(pick, season)}, ${P(Math.max(E, 1 - E))}: right</span>` : `<span class="small down">Model picked ${shortName(pick, season)}, ${P(Math.max(E, 1 - E))}: wrong</span>`) : `<span class="small">Model's pick: ${shortName(pick, season)}</span>`;
+      const verdict = played ? ((E >= 0.5) === hw ? `<span class="small up">Model picked ${tl(pick, season)}, ${P(Math.max(E, 1 - E))}: right</span>` : `<span class="small down">Model picked ${tl(pick, season)}, ${P(Math.max(E, 1 - E))}: wrong</span>`) : `<span class="small">Model's pick: ${tl(pick, season)}</span>`;
       return `<div class="card game">${line(a, as, 1 - E, played && !hw)}${line(h, hs, E, hw)}${verdict}</div>`;
     }).join("") : `<p class="small">Not set yet.</p>`}</div>`;
   }).join("");
   const last = [...W.weeks].reverse().find((x) => x.odds), fav = last && Object.entries(last.odds).sort((a, b) => b[1][4] - a[1][4])[0];
   const champ = rows.find((r) => r.w === first + 3 && r.hs !== null);
   const winner = champ && (champ.hs > champ.as ? champ.h : champ.a);
-  $("#pre").innerHTML = [fav && `Going into the playoffs, the model's favorite was the ${shortName(fav[0], season)} at ${P(fav[1][4])} to win it all.`, winner && `The ${shortName(winner, season)} won it.`, done && `The model picked ${right} of ${done} playoff games right.`].filter(Boolean).join(" ");
+  $("#pre").innerHTML = [fav && `Going into the playoffs, the model's favorite was the ${tl(fav[0], season)} at ${P(fav[1][4])} to win it all.`, winner && `The ${tl(winner, season)} won it.`, done && `The model picked ${right} of ${done} playoff games right.`].filter(Boolean).join(" ");
 }
 async function load(y) {
   season = y; W = await getJSON(`weeks_${y}`);

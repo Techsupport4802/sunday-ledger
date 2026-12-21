@@ -85,7 +85,7 @@ async def main():
             await check("front page story", "#story .side .card", 1)
             # columns: the archive, and the newest column if there is one
             await pg.goto(BASE + "columns.html"); await pg.wait_for_timeout(600); await check("columns page")
-            first = await pg.query_selector(".arch a")
+            first = await pg.query_selector(".arch h3 a")
             if first:
                 await first.click(); await pg.wait_for_timeout(800); await check("column page", ".prose p", 1)
             # team notes, if the newest column has them
@@ -113,7 +113,7 @@ async def main():
                 await pg.select_option("#season", yy); await pg.wait_for_timeout(1200); await check(f"bracket {yy}", "#rounds .game", 11)
             # What's at stake and a matchup page
             await pg.goto(BASE + "playoffs.html"); await pg.wait_for_timeout(1500)
-            first = await pg.query_selector("#stakes a.stake")
+            first = await pg.query_selector("#stakes a.pv")
             if first:
                 await first.click(); await pg.wait_for_timeout(1500); await check("matchup from stakes", "#cmp tr", 8)
             await pg.goto(BASE + "matchup.html?g=2025_01_DAL_PHI"); await pg.wait_for_timeout(1200); await check("matchup past game", "#cmp tr", 8)

@@ -48,7 +48,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   }
   document.title = `${shortName(a, y)} at ${shortName(h, y)} | The Sunday Ledger`;
   $("#kick").textContent = [wk && (wk > 18 ? "Playoffs" : `Week ${wk}`), kick && kick.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })].filter(Boolean).join(" \u00b7 ");
-  $("#title").textContent = `${shortName(a, y)} at ${shortName(h, y)}`;
+  $("#title").innerHTML = `${tl(a, y)} at ${tl(h, y)}`;
   const ca = teamLine(a); let ch = teamLine(h);
   if (contrast(ca, ch) < 1.6) { const alt = TEAMS[h][3]; ch = contrast(alt, ca) >= 1.6 && contrast(alt, pageBg()) >= 1.5 ? alt : isDark() ? "#c9ced6" : "#8a939e"; }
   const side = (t, x, right) => `<div class="mu-side${right ? " r" : ""}">${badge(t, 44)}<div><div class="mu-nm">${tl(t, y)}</div><div class="mu-p">${P(x)}</div></div></div>`;
@@ -83,7 +83,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   $("#notes").innerHTML = [a, h].map((t) => { const T = info[t];
     return `<div class="card"><a class="team" href="team.html?t=${t}&y=${y}" style="text-decoration:none">${badge(t, 30)}<span>${fullName(t, y)}<small>${T.div}</small></span></a>
       <p class="small" style="margin:10px 0 4px">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
-      ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t])}</div>` : ""}</div>`; }).join("");
+      ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t], true, y)}</div>` : ""}</div>`; }).join("");
   $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${tl(a, y)} ${g[2].slice(0, 2)} ${tl(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number. <a href="picks.html">All of this week's picks</a>.`;
 })().catch(showError);
 </script>
