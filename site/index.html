@@ -73,7 +73,7 @@ async function story() {
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<article class="lead-art"><div class="kick">The column &middot; Week ${col.week}</div><h1><a href="col-${col.slug}.html">${md(col.title).replace(/^<p>|<\/p>$/g, "")}</a></h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a></article>`;
+    main = `<article class="lead-art">${col.photo ? '<div id="leadphoto"></div>' : ""}<div class="kick">The column &middot; Week ${col.week}</div><h1><a href="col-${col.slug}.html">${md(col.title).replace(/^<p>|<\/p>$/g, "")}</a></h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a></article>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
@@ -91,7 +91,7 @@ async function story() {
     if (dn.d < 0) bits.push(`${L(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
-  $("#story").innerHTML = main; $("#latest").innerHTML = side ? `<div class="kick" style="margin-bottom:4px">Also this week</div>${side}` : "";
+  $("#story").innerHTML = main; if (col?.photo) photoEmbed($("#leadphoto"), col.photo); $("#latest").innerHTML = side ? `<div class="kick" style="margin-bottom:4px">Also this week</div>${side}` : "";
 
   const K = await kickoffs();
   const yours = () => {

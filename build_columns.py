@@ -45,6 +45,13 @@ def split_notes(text, name):
                 notes[cur] = (notes[cur] + " " + line.strip()).strip()
     return body, {k: v for k, v in notes.items() if v}
 
+def photo_code(code, name):
+    """The photo line holds a Getty Images embed code, pasted as one line. Anything else is rejected so a bad paste can't break the page."""
+    code = code.strip()
+    if not code: return ""
+    if "gettyimages.com" not in code: raise ValueError(f"{name}: 'photo:' should be the embed code from Getty Images (the </> Embed button), pasted on one line")
+    return code
+
 def parse(path):
     text = open(path, encoding="utf-8").read().replace("\r\n", "\n")
     m = re.match(r"---\n(.*?)\n---\n?(.*)", text, re.S)
@@ -58,7 +65,7 @@ def parse(path):
     body, notes = split_notes(m.group(2).strip(), os.path.basename(path))
     first = next((p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.lstrip().startswith(("#", ">"))), "")
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"\*+", "", first)).strip()
-    return {"slug": os.path.basename(path)[:-3], "title": head["title"], "dek": head.get("dek", ""), "season": int(head["season"]),
+    return {"slug": os.path.basename(path)[:-3], "title": head["title"], "dek": head.get("dek", ""), "photo": photo_code(head.get("photo", ""), os.path.basename(path)), "season": int(head["season"]),
             "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "lede": first.strip(), "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
             "notes": notes, "missing": sorted(TEAMS - set(notes))}
 

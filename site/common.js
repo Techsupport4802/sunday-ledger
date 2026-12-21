@@ -137,6 +137,13 @@ function pageTabs(items, active, where = $("main")) {
   where.insertAdjacentHTML("afterbegin", `<nav class="tabs pagetabs" data-side aria-label="Sections">${items.map(([h, n]) => `<a href="${h}"${h === active ? ' class="on" aria-current="page"' : ""}>${n}</a>`).join("")}</nav>`);
   sideTabs();
 }
+// a Getty Images embed from a column's photo line; scripts in the code are re-created so they run, and the frame scales to the column width
+function photoEmbed(el, code) {
+  if (!el || !code) return;
+  const w = +(code.match(/w:\s*'(\d+)px'/) || code.match(/width="(\d+)"/) || [])[1] || 594, h = +(code.match(/h:\s*'(\d+)px'/) || code.match(/height="(\d+)"/) || [])[1] || 396;
+  el.classList.add("photo"); el.style.setProperty("--ar", `${w} / ${h}`); el.innerHTML = code;
+  el.querySelectorAll("script").forEach((s) => { const n = document.createElement("script"); [...s.attributes].forEach((a) => n.setAttribute(a.name, a.value)); n.textContent = s.textContent; s.replaceWith(n); });
+}
 // copies the page's main tab bar into the sidebar and keeps the two in step; on desktop the original bar is hidden
 function sideTabs() {
   const sub = $("#sidesub"), bar = $("main [data-side]"); if (!sub || !bar || bar.dataset.mirrored) return;

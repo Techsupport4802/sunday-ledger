@@ -519,3 +519,7 @@ table.mini .rk { width: 22px; font: 700 14px var(--mono); color: var(--mut); } t
 @media (max-width: 900px) { .front { grid-template-columns: 1fr; gap: 26px; } .front-rail { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 18px; } .ticker { margin: -6px -16px 20px; border-radius: 0; border-left: 0; border-right: 0; } .glance { grid-template-columns: 1fr; } .glance .tag { grid-row: auto; } }
 .front .lead-art .by { border-bottom: 0; padding-bottom: 0; margin-bottom: 10px; }
 aside.side .about { font-size: 12.5px; line-height: 1.45; color: var(--mut); margin: -2px 8px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+/* column photos (Getty embeds) */
+.photo { margin: 6px 0 18px; max-width: 760px; }
+.photo iframe, .photo .gie-single { width: 100% !important; max-width: 100%; height: auto !important; aspect-ratio: var(--ar); border: 0; display: block; }
+.lead-art .photo { margin: 0 0 16px; }
