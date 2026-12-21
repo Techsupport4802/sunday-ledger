@@ -9,21 +9,22 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <p class="tagline">An NFL model that shows its work, plus a weekly column. <a href="how.html">How it works</a></p>
-  <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
-  <section class="yours hide" id="yours"></section>
-  <section class="home2">
-    <div>
-      <div class="hrow"><h2>This week's games</h2><a class="more" id="gmore" href="picks.html">All games &rarr;</a></div>
-      <div class="hgames" id="hgames"></div>
+  <nav class="ticker" id="ticker" aria-label="This week's games"></nav>
+  <section class="front">
+    <div class="front-main">
+      <section class="story" id="story" aria-live="polite"><div class="kick">&nbsp;</div><h1>&nbsp;</h1></section>
+      <div class="latest" id="latest"></div>
     </div>
-    <div>
-      <div class="hrow"><h2>Top 10</h2><a class="more" href="rankings.html">Full rankings &rarr;</a></div>
-      <div class="card" style="padding:4px 10px"><table id="top10"></table></div>
+    <aside class="front-rail">
+      <div class="rail-h"><span class="kick">Power rankings</span><a class="more" href="rankings.html">All 32 &rarr;</a></div>
+      <table id="top10" class="mini"></table>
       <p class="small">Points better than an average team on a neutral field.</p>
-    </div>
+      <div class="rail-h" style="margin-top:22px"><span class="kick">Super Bowl odds</span><a class="more" href="playoffs.html?tab=br">Bracket &rarr;</a></div>
+      <table id="sbodds" class="mini"></table>
+    </aside>
   </section>
-  <h2 class="hsm">More from the site</h2>
+  <section class="yours hide" id="yours"></section>
+  <h2 class="hsm">Around the site</h2>
   <div class="tiles" id="tiles">
     <a class="card tile" href="playoffs.html"><b>Playoff picture</b></a>
     <a class="card tile" href="playoffs.html?tab=race"><b>The race</b></a>
@@ -47,7 +48,7 @@ const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Ma
 const nick = (t) => shortName(t, meta.current);
 const L = (t) => tl(t, meta.current, nick(t));
 const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${L(t)} beat the ${L(o)} ${sc}` : r === "L" ? `${L(t)} lost to the ${L(o)} ${sc}` : `${L(t)} tied the ${L(o)} ${sc}`; };
-const card = (k, t, h, p) => `<div class="glance"><div class="kick">${k}</div><p>${h}<span class="small"> ${p}</span></p></div>`;
+const card = (k, t, h, p) => `<div class="glance"><span class="tag">${k}</span><span class="gl-h">${h}</span><span class="small">${p}</span></div>`;
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
   const cols = await getColumns();
@@ -72,7 +73,7 @@ async function story() {
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<article class="lead-art"><div class="kick">The column &middot; Week ${col.week}</div><h1><a href="col-${col.slug}.html">${md(col.title).replace(/^<p>|<\/p>$/g, "")}</a></h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div>${col.lede ? `<div class="body">${md(col.lede, true, col.season)}</div>` : ""}<a class="more" href="col-${col.slug}.html">Keep reading &rarr;</a></article>`;
+    main = `<article class="lead-art"><div class="kick">The column &middot; Week ${col.week}</div><h1><a href="col-${col.slug}.html">${md(col.title).replace(/^<p>|<\/p>$/g, "")}</a></h1>${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a></article>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
@@ -90,7 +91,7 @@ async function story() {
     if (dn.d < 0) bits.push(`${L(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
-  $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
+  $("#story").innerHTML = main; $("#latest").innerHTML = side ? `<div class="kick" style="margin-bottom:4px">Also this week</div>${side}` : "";
 
   const K = await kickoffs();
   const yours = () => {
@@ -112,18 +113,17 @@ async function glance() {
   const wk = weeks.find((w) => ids.some((k) => +k.split("_")[1] === w && !BD.games[k])) ?? weeks.at(-1);
   const showW = wk;
   const G = ids.filter((k) => +k.split("_")[1] === showW);
-  $("#gmore").href = `picks.html?w=${showW}`; $("#gmore").innerHTML = `All Week ${showW} games &rarr;`;
-  $("#hgames").innerHTML = G.map((id) => {
-    const [, , a, h] = id.split("_"), b = BD.games[id], lg = live[id], p = lg ? lg.p : b ? b.E : lean[`${showW}_${h}`];
-    const pick = p === undefined ? null : p >= 0.5 ? h : a, ch = p === undefined ? null : Math.round(Math.max(p, 1 - p) * 100);
-    const row = (t, sc, won) => `<div class="hg-t${b && !won ? " lost" : ""}">${badge(t, 20)}<span class="nm">${shortName(t, y)}</span>${b ? `<b>${sc}</b>` : ""}</div>`;
-    const foot = b ? (pick ? `<span class="${(b.hs > b.as_ ? h : a) === pick ? "up" : b.hs === b.as_ ? "" : "down"}">Pick: ${shortName(pick, y)} ${(b.hs > b.as_ ? h : a) === pick ? "\u2713" : b.hs === b.as_ ? "" : "\u2717"}</span>` : "") : `${fmtKick(K[id]).replace(/:00/, "")}${pick ? ` &middot; ${shortName(pick, y)} ${ch}%` : ""}`;
-    return `<a class="card hg" href="matchup.html?g=${id}">${row(a, b?.as_, b && b.as_ >= b.hs)}${row(h, b?.hs, b && b.hs >= b.as_)}<div class="small hg-f">${foot}</div></a>`;
-  }).join("");
+  $("#ticker").innerHTML = `<a class="tk-wk" href="picks.html?w=${showW}">Week ${showW}</a>` + G.map((id) => {
+    const [, , a, h] = id.split("_"), b = BD.games[id];
+    const row = (t, sc, won) => `<span class="tk-t${b && !won ? " lost" : ""}"><b>${t}</b>${b ? `<span>${sc}</span>` : ""}</span>`;
+    return `<a class="tk" href="matchup.html?g=${id}">${row(a, b?.as_, b && b.as_ >= b.hs)}${row(h, b?.hs, b && b.hs >= b.as_)}<span class="tk-f">${b ? "Final" : fmtKick(K[id]).replace(/^\w+, /, "").replace(/:00/, "")}</span></a>`;
+  }).join("") + `<a class="tk-all" href="picks.html?w=${showW}">All games &rarr;</a>`;
   const now = W0.weeks.at(-1), prev = W0.weeks.at(-2);
-  const T = Object.entries(now.teams).sort((a, b) => a[1][1] - b[1][1]).slice(0, 10);
+  const T = Object.entries(now.teams).sort((a, b) => a[1][1] - b[1][1]).slice(0, 5);
   $("#top10").innerHTML = T.map(([t, v]) => { const d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0;
-    return `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 26)}${tl(t, y)}<small style="margin-left:6px">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</small></div></td><td class="num"><b>${fmt(ptsVsAvg(v[0]), 1, true)}</b></td><td class="num" style="width:44px">${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("");
+    return `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 22)}${tl(t, y)}<small style="margin-left:6px">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</small></div></td><td class="num"><b>${fmt(ptsVsAvg(v[0]), 1, true)}</b></td><td class="num" style="width:44px">${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("");
+  const snap = [...W0.weeks].reverse().find((w) => w.odds);
+  if (snap) $("#sbodds").innerHTML = Object.entries(snap.odds).sort((a, b) => b[1][4] - a[1][4]).slice(0, 5).map(([t, o]) => `<tr><td><div class="team">${badge(t, 22)}${tl(t, y)}</div></td><td class="num"><b>${Math.round(o[4] * 100)}%</b></td></tr>`).join("");
 }
 (async () => {
   meta = await getJSON("meta");
