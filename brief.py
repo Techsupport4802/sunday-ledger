@@ -119,6 +119,25 @@ if season == meta["current"] and meta.get("picks"):
     for p in gaps[:4]:
         P(f"- {p['game']}: model {p['model']}% on the {p['pick']}, Vegas {p['market']}% ({p['line']})")
 
+# every team, in power order: the facts for its note
+P("\n## Every team (for the team notes)")
+mine = {}
+for tm in S["teams"]:
+    for g in tm["games"]:
+        if g[0] == wk and not g[1]: mine[tm["t"]] = g
+odds_now = now.get("odds") or {}
+po_ = None
+for w in reversed(weeks[:wi]):
+    if w.get("odds"): po_ = w["odds"]; break
+for t, v in T:
+    d = mv(t); bits = [f"{v[1]}. {nm(t)} ({t}), {rec(v)}, rating {v[0]}" + (f" ({'up' if d > 0 else 'down'} {abs(d)})" if d else "")]
+    g = mine.get(t)
+    bits.append(f"this week {g[2]} {g[3]}, grade {g[4]:+.2f}" if g else "no game yet this week")
+    if t in odds_now:
+        o = odds_now[t][0]; bits.append(f"playoffs {o:.0%}" + (f" (was {po_[t][0]:.0%})" if po_ and abs(o - po_[t][0]) >= 0.03 else ""))
+    P("- " + "; ".join(bits))
+P("\nTeam codes for the notes: " + " ".join(sorted(now["teams"])))
+
 text = "\n".join(out) + "\n"
 os.makedirs("out", exist_ok=True)
 fn = os.path.join("out", f"brief_{season}_w{wk}.md"); open(fn, "w").write(text)

@@ -12,6 +12,12 @@ Each column is a markdown file named like 2026-w15.md that starts with a few set
     ---
     The column, in plain paragraphs. **bold**, *italic*, [links](team.html?t=SF), ## subheads and > quotes work.
 
+    ## Teams
+    ARI: A sentence or two on Arizona.
+    ATL: ...one line per team, all 32. A note can run onto the next line until the next team code.
+
+The team notes show on each team's News tab, under each team in the rankings, and in a dropdown on the column page.
+
 Files starting with an underscore (like _template.md) are skipped. Netlify runs this on every deploy,
 so a column edited or added on GitHub shows up on its own. Standard library only.
 """
@@ -19,6 +25,25 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "site", "columns"), os.path.join(ROOT, "site", "data", "columns.json")
+
+TEAMS = set("ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS".split())
+
+def split_notes(text, name):
+    """Splits off the '## Teams' section: returns (column body, {team: note})."""
+    parts = re.split(r"(?im)^##\s*teams\s*$", text, maxsplit=1)
+    body, notes, cur = parts[0].strip(), {}, None
+    if len(parts) > 1:
+        for line in parts[1].splitlines():
+            m = re.match(r"\s*([A-Za-z]{2,3})\s*[:\-\u2013\u2014]\s*(.*)$", line)
+            if m and m.group(1).upper() in TEAMS:
+                cur = m.group(1).upper()
+                if cur in notes and notes[cur]: raise ValueError(f"{name}: {cur} has two notes")
+                notes[cur] = m.group(2).strip()
+            elif m and len(m.group(1)) <= 3 and m.group(1).isupper():
+                raise ValueError(f"{name}: '{m.group(1)}' isn't a team code (use ARI, ATL, ... LA for the Rams, LAC, LV, WAS)")
+            elif line.strip() and cur:
+                notes[cur] = (notes[cur] + " " + line.strip()).strip()
+    return body, {k: v for k, v in notes.items() if v}
 
 def parse(path):
     text = open(path, encoding="utf-8").read().replace("\r\n", "\n")
@@ -30,11 +55,12 @@ def parse(path):
             k, v = line.split(":", 1); head[k.strip().lower()] = v.strip()
     for k in ("title", "season", "week"):
         if not head.get(k): raise ValueError(f"{os.path.basename(path)}: missing '{k}:'")
-    body = m.group(2).strip()
+    body, notes = split_notes(m.group(2).strip(), os.path.basename(path))
     first = next((p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.lstrip().startswith(("#", ">"))), "")
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"\*+", "", first)).strip()
     return {"slug": os.path.basename(path)[:-3], "title": head["title"], "dek": head.get("dek", ""), "season": int(head["season"]),
-            "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "words": len(body.split())}
+            "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
+            "notes": notes, "missing": sorted(TEAMS - set(notes))}
 
 def main():
     cols, bad = [], []
@@ -46,6 +72,8 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(cols, open(OUT, "w"), indent=1, ensure_ascii=False)
     print(f"{len(cols)} column(s) indexed")
+    for c in cols:
+        if c["missing"]: print(f"  {c['slug']}: no note yet for {', '.join(c['missing'])}")
     for b in bad: print("SKIPPED", b)
     if bad: sys.exit(1)
 

@@ -94,6 +94,21 @@ function md(src) {
     if (b.startsWith(">")) return `<blockquote>${inline(b.replace(/^>\s?/gm, ""))}</blockquote>`;
     return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`; }).join("");
 }
+// ---------- team notes from the weekly column ----------
+const mdi = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
+async function getColumns() { try { return await getJSON("columns"); } catch (e) { return []; } }
+// a dropdown of all 32 teams (in that week's power order) that shows the chosen team's note
+function notePicker(el, col, snap) {
+  const order = Object.keys(TEAMS).sort((a, b) => (snap?.teams[a] && snap?.teams[b] ? snap.teams[a][1] - snap.teams[b][1] : TEAMS[a][1].localeCompare(TEAMS[b][1])));
+  const saved = store.get("sl_team"), first = TEAMS[saved] ? saved : order[0];
+  el.innerHTML = `<div class="notes"><div class="row" style="gap:10px"><label class="kick" for="np_${col.slug}">Team by team</label><select id="np_${col.slug}" aria-label="Pick a team">${order.map((t) => `<option value="${t}"${t === first ? " selected" : ""}>${snap?.teams[t] ? snap.teams[t][1] + ". " : ""}${shortName(t, col.season)}</option>`).join("")}</select></div><div class="note"></div></div>`;
+  const sel = $("select", el), out = $(".note", el);
+  const show = () => {
+    const t = sel.value, v = snap?.teams[t], n = col.notes?.[t];
+    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n) : `<span class="small">No note for the ${shortName(t, col.season)} this week.</span>`}</p>`;
+  };
+  sel.addEventListener("change", () => { store.set("sl_team", sel.value); show(); }); show();
+}
 async function seasonPicker(el, onChange, initial) {
   const meta = await getJSON("meta");
   el.innerHTML = meta.seasons.slice().reverse().map((y) => `<option value="${y}">${y}${y === meta.current ? " (this season)" : ""}</option>`).join("");

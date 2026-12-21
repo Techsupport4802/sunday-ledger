@@ -193,6 +193,19 @@ ul.plain { list-style: none; padding: 0; margin: 6px 0 16px; } ul.plain li { dis
 .arch h3 { font-size: 22px; margin: 4px 0; }
 .arch p { margin: 0; color: var(--mut); font-size: 15px; }
 
+/* team notes */
+.notes { margin-top: 18px; }
+.notes .note { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--acc); border-radius: 8px; padding: 12px 14px; }
+.notes .note .team { text-decoration: none; margin-bottom: 6px; }
+.notes .note p { margin: 0; font-size: 15.5px; color: var(--txt2); }
+.tnote { margin: 4px 0 8px; padding: 10px 12px; border-left: 3px solid var(--acc); background: var(--card); border-radius: 6px; font-size: 15px; color: var(--txt2); }
+.tnote .kick { display: block; margin-bottom: 2px; }
+.newsl { list-style: none; padding: 0; margin: 0; }
+.newsl li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.newsl li:last-child { border-bottom: 0; }
+.newsl p { margin: 4px 0 6px; font-size: 16.5px; }
+.newsl .small a { color: var(--acc); }
+.ttabs { margin: 6px 0 4px; }
 @media (max-width: 700px) {
   header.top .in { gap: 10px; padding: 8px 14px; }
   .brand span { font-size: 18px; }

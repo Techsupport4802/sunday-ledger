@@ -34,7 +34,7 @@
 <script>
 nav("index.html");
 const q = new URLSearchParams(location.search);
-let view = q.get("view") || "power", season, meta, W, S, wi, open = new Set();
+let view = q.get("view") || "power", season, meta, W, S, wi, open = new Set(), COLS = [];
 const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Math.round(x * 100)) + "%";
 const move = (now, before) => { if (!before) return ""; const d = before - now; return d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""; };
 async function loadSeason(y) {
@@ -77,7 +77,8 @@ function draw() {
       const main = pw ? `<td class="num"><b>${t.power}</b>${move(t.prank, t.pp)}</td>` : `<td class="num">${stamp(t.grade, true)}${move(t.grank, t.gp)}</td>`;
       const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
       const row = `<tr class="click${open.has(t.t) ? " open" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
-      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px"><div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
+      const col = COLS.find((c) => c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
+      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="column.html?c=${col.slug}" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
       return row + gl;
     }).join("");
   }
@@ -93,7 +94,7 @@ const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" ");
 const card = (k, t, h, p) => `<a class="card" href="team.html?t=${t}&y=${meta.current}"><div class="kick">${k}</div><h3>${h}</h3><p>${p}</p></a>`;
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
-  let cols = []; try { cols = await getJSON("columns"); } catch (e) { /* no columns yet */ }
+  const cols = await getColumns();
   const ws = W0.weeks, i = ws.length - 1, now = ws[i], prev = ws[i - 1], wk = now.w;
   const done = [...ws].reverse().find((w) => !w.partial) || now;
   const T = Object.entries(now.teams).map(([t, v]) => ({ t, r: v[0], k: v[1], d: prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, dr: prev?.teams[t] ? v[0] - prev.teams[t][0] : 0 })).sort((a, b) => a.k - b.k);
@@ -110,7 +111,7 @@ async function story() {
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="column.html?c=${encodeURIComponent(col.slug)}">Read the column &rarr;</a>`;
+    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="column.html?c=${encodeURIComponent(col.slug)}">Read the column &rarr;</a><div id="np"></div>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
@@ -129,9 +130,10 @@ async function story() {
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
   $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
+  if (col && Object.keys(col.notes || {}).length) notePicker($("#np"), col, ws.find((w) => w.w === col.week) || now);
 }
 (async () => {
-  meta = await getJSON("meta");
+  [meta, COLS] = await Promise.all([getJSON("meta"), getColumns()]);
   $("#season").innerHTML = meta.seasons.slice().reverse().map((y) => `<option value="${y}">${y}${y === meta.current ? " season" : ""}</option>`).join("");
   const y0 = meta.seasons.includes(+q.get("season")) ? +q.get("season") : meta.current; $("#season").value = y0;
   $("#season").addEventListener("change", () => { q.delete("week"); loadSeason(+$("#season").value); });

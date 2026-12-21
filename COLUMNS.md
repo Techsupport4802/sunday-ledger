@@ -24,6 +24,20 @@ by: Your byline, or leave it blank
 
 `title`, `season` and `week` are required. If one is missing, Netlify's build fails and the site keeps the last good version, so nothing breaks in public.
 
+## Team notes
+
+Under the column, add a `## Teams` line, then one note per team, starting with its code:
+
+```
+## Teams
+ARI: A sentence or two.
+ATL: ...
+```
+
+The template already lists all 32 codes. A note can wrap onto a second line; it runs until the next team code. The Rams are `LA`, the Chargers `LAC`, the Raiders `LV`, Washington `WAS`. A code the site doesn't know stops the build, and the old version stays up until it's fixed. A missing team is fine: the build lists who's missing, and that team's spot says there's no note this week.
+
+The notes show in three places: a team dropdown under the column (on the front page and the column page), the News tab on each team page, and inside each team's row when you tap it in the rankings.
+
 ## Formatting
 
 A blank line between paragraphs. `**bold**`, `*italic*`, `[link text](team.html?t=SF)`, `## Subhead` and `> quote` all work.

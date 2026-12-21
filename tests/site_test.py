@@ -88,6 +88,20 @@ async def main():
             first = await pg.query_selector(".arch a")
             if first:
                 await first.click(); await pg.wait_for_timeout(800); await check("column page", ".prose p", 1)
+            # team notes, if the newest column has them
+            import json, urllib.request
+            try: cols = json.loads(urllib.request.urlopen(BASE + "data/columns.json").read())
+            except Exception: cols = []
+            noted = next((c for c in cols if c.get("notes")), None)
+            if noted:
+                tm = sorted(noted["notes"])[0]
+                await pg.goto(BASE + f"column.html?c={noted['slug']}"); await pg.wait_for_timeout(900)
+                await pg.select_option("#np select", tm); await check("column team dropdown", "#np .note p", 1)
+                await pg.goto(BASE + f"team.html?t={tm}&y={noted['season']}&tab=news"); await pg.wait_for_timeout(900); await check("team news tab", "#newsl li", 1)
+                await pg.click("#ttabs button[data-v=ov]"); await check("team overview tab", "#games tr", 10)
+                if noted["season"] == cols[0]["season"]:
+                    await pg.goto(BASE + f"index.html?season={noted['season']}&week={noted['week']}"); await pg.wait_for_selector("#tbl tr.click", timeout=8000)
+                    await pg.click(f"#tbl tr.click[data-t={tm}]"); await check("rankings note", ".tnote", 1)
             # theme switch: flips, survives a reload, and team charts redraw without errors
             for page in ("index.html", "team.html?t=SEA"):
                 await pg.goto(BASE + page); await pg.wait_for_timeout(700)
