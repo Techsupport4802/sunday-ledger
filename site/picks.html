@@ -118,7 +118,7 @@ async function versus(meta) {
     $("#tbl").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + G.map((g) => {
       const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
       const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
-      return `<tr><td>${tl(g.away, g.season)} at ${tl(g.home, g.season)} <a class="pv" href="matchup.html?g=${g.id}">Preview</a><br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${tl(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
+      return `<tr><td>${tl(g.away, g.season)} at ${tl(g.home, g.season)} <a class="pv" href="matchup.html?g=${g.id}">${g.S !== null && g.season === meta.current ? "Breakdown" : g.S !== null ? "Recap" : "Preview"}</a><br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${tl(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
     }).join("");
   };
   $("#wk").addEventListener("change", drawLog); drawLog();

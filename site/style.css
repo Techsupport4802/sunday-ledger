@@ -374,3 +374,8 @@ i.tick { display: inline-block; width: 3px; height: 13px; background: var(--mut)
 #race .rb text { font: 800 11px var(--sans); letter-spacing: .02em; pointer-events: none; }
 #race .rb.dim { opacity: .3; }
 #race .rb:focus { outline: none; } #race .rb:focus-visible rect:first-of-type { stroke: var(--ink); stroke-width: 2; }
+
+/* game breakdowns */
+#bd h2:first-child { margin-top: 30px; }
+table.mu tr.tot td { border-top: 2px solid var(--line); font-weight: 700; }
+a.rs { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } a.rs:hover { text-decoration-color: var(--acc); }

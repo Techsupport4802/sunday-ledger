@@ -20,7 +20,7 @@
   <section id="oddsSec"><h2>Playoff chances, week by week</h2><div class="card chart" id="odds"></div><p class="small" id="oddsnote"></p></section>
   <section id="upSec"><h2>What's left</h2><p class="small">Chance of winning each game, from the current ratings.</p><div class="card" style="padding:4px 10px"><table id="up"></table></div></section>
   <h2>Every game, graded</h2>
-  <p class="small">-1 to 1, where 0 is what an average team would have done in the same game. <a href="how.html#grade">How grades work</a>.</p>
+  <p class="small">-1 to 1, where 0 is what an average team would have done in the same game. <a href="how.html#grade">How grades work</a>. <span id="tapnote">Tap a result for that game's full breakdown.</span></p>
   <div class="card" style="padding:4px 10px"><table id="games"></table></div>
   </div>
 </main>
@@ -75,8 +75,9 @@ async function draw() {
     return `<tr><td class="small">Wk ${w}</td><td><div class="team">${badge(op, 26)}<span>${o.slice(0, 3)}${tl(op, season)} <a class="pv" href="matchup.html?a=${A}&h=${H}">Preview</a></span></div></td><td class="small hide-sm">${k ? fmtKick(k.at) : date}</td><td class="num"><b>${Math.round(p * 100)}%</b></td></tr>`; }).join("");
   $("#games").innerHTML = `<tr><th>Week</th><th>Opponent</th><th class="num">Result</th><th class="num">Grade</th></tr>` + me.games.map((g) => {
     const o = g[2].replace(/^(vs|at) /, "");
-    return `<tr><td class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</td><td><div class="team">${badge(o, 26)}<span>${g[2].slice(0, 3)}${tl(o, season)}</span></div></td><td class="num" style="white-space:nowrap">${g[3]}</td><td class="num">${stamp(g[4], true)}</td></tr>`;
+    return `<tr><td class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</td><td><div class="team">${badge(o, 26)}<span>${g[2].slice(0, 3)}${tl(o, season)}</span></div></td><td class="num" style="white-space:nowrap">${season === meta.current ? `<a class="rs" href="matchup.html?g=${season}_${String(g[0]).padStart(2, "0")}_${g[2].startsWith("at") ? t + "_" + o : o + "_" + t}">${g[3]}</a>` : g[3]}</td><td class="num">${stamp(g[4], true)}</td></tr>`;
   }).join("");
+  $("#tapnote").classList.toggle("hide", season !== meta.current);
   history.replaceState(null, "", `?t=${t}&y=${season}${$("#news").classList.contains("hide") ? "" : "&tab=news"}`);
 }
 (async () => {

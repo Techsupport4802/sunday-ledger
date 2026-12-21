@@ -111,3 +111,22 @@ dump("kickoffs", {g: pd.Timestamp(f"{day} {tm}").tz_localize(ZoneInfo("America/N
 dump("meta", dict(generated=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%dT%H:%M:%SZ"), backtest=bt, live=live, picks=picks, updated=str(d[d.S.notna()].gameday.max()), current=Y, week=int(cw.max()) if len(cw) else 0,
                   seasons=list(range(2006, Y + 1)), names=NAMES, example=ex, params=params))
 print(pd.DataFrame(bt).to_string()); print(ex)
+# breakdowns for every played game this season: the game's stats and each step of the model's math
+def offense(y):
+    """Each side's offense in each game, counted the same way as build_features.py: plays, success rate, EPA per play with turnover plays removed, turnovers."""
+    p = pd.read_parquet(os.path.join(HERE, "data", f"pbp_{y}.parquet"), columns=["game_id", "posteam_type", "pass", "rush", "epa", "success", "interception", "fumble_lost"])
+    p = p[((p["pass"] == 1) | (p["rush"] == 1)) & p.epa.notna() & p.posteam_type.notna()].copy()
+    p["to"] = ((p.interception == 1) | (p.fumble_lost == 1)).astype(int); p["epa_nt"] = p.epa.where(p.to == 0)
+    return p.groupby(["game_id", "posteam_type"]).agg(n=("epa", "size"), sr=("success", "mean"), epa=("epa_nt", "mean"), to=("to", "sum"))
+OFF = offense(Y); BD = {}
+for i in np.where(((d.season == Y) & d.S.notna()).values)[0]:
+    g = d.loc[i]; res = float(g.result); pm_ = float(g.pm); blend = (1 - share) * res + share * pm_; s = float(w_ * g.S + (1 - w_) * norm.cdf(blend / sd_))
+    side = lambda t: (lambda r: dict(S=r.S, m=round(r.m, 3), q=round(r.q, 3), e=round(r.e, 3), grade=round(r.grade, 3)))(Lg[(Lg.gid == g.game_id) & (Lg.team == t)].iloc[0])
+    off = lambda k: (lambda r: dict(n=int(r.n), sr=round(float(r.sr), 3), epa=round(float(r.epa), 3), to=int(r.to)))(OFF.loc[(g.game_id, k)])
+    BD[g.game_id] = dict(week=int(g.week), playoff=g.game_type != "REG", neutral=bool(g.neutral), hs=int(g.home_score), as_=int(g.away_score), line=nn(g.spread_line, 1),
+        E=round(float(b["E"][i]), 3), hfa=round(float(0 if g.neutral else g.hh), 1), qb=round(float(cq_ * g.dq), 1),
+        pre=[round(float(b["pre"][i, 0]), 1), round(float(b["pre"][i, 1]), 1)], post=[round(float(b["post"][i, 0]), 1), round(float(b["post"][i, 1]), 1)],
+        pm=round(pm_, 1), blend=round(blend, 1), s=round(s, 3), delta=round(float(b["post"][i, 0] - b["pre"][i, 0]), 1),
+        home=dict(off=off("home"), **side(g.home_team)), away=dict(off=off("away"), **side(g.away_team)))
+dump(f"breakdowns_{Y}", dict(season=Y, K=round(K, 1), sd=round(sd_, 2), share=round(share, 3), play=[round(x, 2) for x in PR["play"]], pgwe=V1["pgwe"], stretch=STRETCH, games=BD))
+print("breakdowns", len(BD))
