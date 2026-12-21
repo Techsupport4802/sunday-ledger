@@ -97,7 +97,7 @@ params = dict(K=round(K, 1), carry=round(carry, 3), w=w_, share=round(share, 3),
 pl = d.S.notna() & (d.S != .5); bt = []
 for y in range(TUNE_LAST + 1, Y + 1):
     m = (pl & (d.season == y)).values; sp = m & (d.spread_line != 0).values
-    bt.append(dict(season=y, games=int(m.sum()), model=round(float(((b["E"][m] > .5) == (d.S.values[m] > .5)).mean()), 3), vegas=round(float(((d.spread_line.values[sp] > 0) == (d.S.values[sp] > .5)).mean()), 3)))
+    bt.append(dict(season=y, games=int(m.sum()), model=round(float(((b["E"][m] > .5) == (d.S.values[m] > .5)).mean()), 3), vegas=round(float(((d.spread_line.values[sp] > 0) == (d.S.values[sp] > .5)).mean()), 3), home=round(float((d.S.values[m] > .5).mean()), 4)))
 lg = log.merge(d[["game_id", "S", "home_score", "away_score", "week", "season"]], on="game_id", how="left")
 live = [dict(id=r.game_id, season=int(r.season), week=int(r.week), date=r.gameday, away=r.away_team, home=r.home_team, aqb=r.away_qb_name, hqb=r.home_qb_name, p=round(float(r.home_win_prob), 3),
              line=None if r.spread_line != r.spread_line else float(r.spread_line), logged=r.logged_at,

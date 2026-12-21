@@ -35,25 +35,30 @@ function breakdown(g, B, a, h, y) {
     const bx = nx !== undefined && nx > nz ? " best" : "", bz = nz !== undefined && nz > nx ? " best" : "";
     return `<tr${cls ? ` class="${cls}"` : ""}><td class="num${bx}">${x}</td><td class="lbl">${k}</td><td class="${bz.trim()}">${z}</td></tr>`; }).join("") + `</table></div>`;
   const W = g.hs > g.as_ ? h : g.as_ > g.hs ? a : null, qW = g.home.q >= 0.5 ? h : a, qP = Math.max(g.home.q, g.away.q);
-  const statLine = W && qW !== W ? `By these numbers the ${tl(qW, y)} win this game ${pct(qP).replace(".0", "")} of the time. They lost anyway, which is why the model doesn't grade on the score alone.`
-    : `By these numbers the ${tl(qW, y)} win this game ${Math.round(qP * 100)}% of the time${W ? (qP < 0.6 ? ", so the stats call it close to a coin flip" : qP > 0.9 ? ", so the result matched how it was played" : "") : ""}.`;
+  const statLine = W && qW !== W ? `Going by how it was played, the ${tl(qW, y)} win this game ${Math.round(qP * 100)}% of the time. They lost anyway, which is why the grade doesn't go by the score alone.`
+    : `Going by how it was played, the ${tl(qW, y)} win this game ${Math.round(qP * 100)}% of the time${W ? (qP < 0.6 ? ", so the stats call it close to a coin flip" : qP > 0.9 ? ", so the result matched how it was played" : "") : ""}.`;
   const pmT = g.pm > 0 ? h : a, Ea = 1 - g.E, dA = -g.delta;
+  const verdict = [a, h].map((t) => { const x = t === a ? A : H, d = t === a ? dA : g.delta;
+    return `<div class="vd">${badge(t, 34)}<div class="vd-n">${tl(t, y)}<small>${t === a ? g.as_ : g.hs} points</small></div><div class="vd-g">${stamp(x.grade, true)}<small>game grade</small></div><div class="vd-r"><b class="${d >= 0 ? "up" : "down"}">${sg(d)}</b><small>power rating</small></div></div>`; }).join("");
   $("#bd").innerHTML = `
+    <h2>The verdict</h2>
+    <div class="card verdict">${verdict}</div>
+    <p class="small">${statLine}</p>
     <h2>How the game was played</h2>
     <p class="small"><a href="how.html#breakdown">How breakdowns work</a>. The stats the model reads from every snap. EPA per play is how much each play changed the expected points on that drive, with turnover plays left out since they get their own row. Success rate is the share of plays with positive EPA, meaning the offense was better off after the snap.</p>
     ${tbl([["Plays", A.off.n, H.off.n], ["Success rate", pct(A.off.sr), pct(H.off.sr), A.off.sr, H.off.sr], ["EPA per play", sg(A.off.epa, 3), sg(H.off.epa, 3), A.off.epa, H.off.epa], ["Turnovers", A.off.to, H.off.to, -A.off.to, -H.off.to],
-      ["Stats-based win chance", pct(A.q), pct(H.q), A.q, H.q]])}
-    <p class="small">${statLine}</p>
-    <h2>The game grade</h2>
+      ["Stats score", pct(A.q), pct(H.q), A.q, H.q]])}
+    <p class="small">The stats score is how often a team that played like this wins, going by success rate, EPA per play and turnovers.</p>
+    <h2>How the grade adds up</h2>
     <p class="small">Each team's grade for this game, from −1 to 1. It averages three scores between 0 and 1 (the result, the margin and the stats) and then subtracts what an average team would have been expected to do against this opponent, in this spot.</p>
     ${tbl([["Result", A.S === 0.5 ? "½" : A.S, H.S === 0.5 ? "½" : H.S], ["Margin score", n3(A.m), n3(H.m), A.m, H.m], ["Stats score", n3(A.q), n3(H.q), A.q, H.q],
-      ["Average of the three", n3((A.S + A.m + A.q) / 3), n3((H.S + H.m + H.q) / 3), A.S + A.m + A.q, H.S + H.m + H.q], ["Minus: an average team's chance here", n3(A.e), n3(H.e)],
+      ["Average of the three", n3((A.S + A.m + A.q) / 3), n3((H.S + H.m + H.q) / 3), A.S + A.m + A.q, H.S + H.m + H.q], ["Minus: an average team's win chance", n3(A.e), n3(H.e)],
       ["Game grade", stamp(A.grade, true), stamp(H.grade, true), A.grade, H.grade, "tot"]])}
     <p class="small">The margin score turns the final margin into a 0 to 1 number (${g.as_ === g.hs ? "a tie is 0.50" : `winning by ${Math.abs(g.hs - g.as_)} is ${n3(Math.max(A.m, H.m))}`}). The expected number is higher against a weaker opponent and at home.</p>
     <h2>The power ratings</h2>
-    <p class="small">The ratings move by how much better or worse the game went than the model expected: change = ${B.K} × (game score − pregame chance). The game score is the final margin as a 0 to 1 number, nudged ${Math.round(B.share * 100)}% toward what the play-by-play says the margin should have been.</p>
-    ${tbl([["Rating before", g.pre[1].toFixed(1), g.pre[0].toFixed(1)], ["Pregame chance", pct(Ea), pct(g.E)],
-      ["Game score", n3(1 - g.s), n3(g.s), 1 - g.s, g.s], ["Change", sg(dA), sg(g.delta), dA, g.delta], ["Rating after", g.post[1].toFixed(1), g.post[0].toFixed(1), g.post[1], g.post[0], "tot"]])}
+    <p class="small">The ratings move by how much better or worse the game went than the model expected: change = ${B.K} × (margin score − win chance before kickoff). Here the margin score is nudged ${Math.round(B.share * 100)}% toward what the play-by-play says the margin should have been.</p>
+    ${tbl([["Rating before", g.pre[1].toFixed(1), g.pre[0].toFixed(1)], ["Win chance before kickoff", pct(Ea), pct(g.E)],
+      ["Margin score", n3(1 - g.s), n3(g.s), 1 - g.s, g.s], ["Change", sg(dA), sg(g.delta), dA, g.delta], ["Rating after", g.post[1].toFixed(1), g.post[0].toFixed(1), g.post[1], g.post[0], "tot"]])}
     <p class="small">${g.neutral ? "Neutral site, so no home edge." : `The ${tl(h, y)} got ${g.hfa} rating points for home field.`}${Math.abs(g.qb) >= 1 ? ` The quarterback matchup was worth ${Math.abs(g.qb).toFixed(0)} more to the ${tl(g.qb > 0 ? h : a, y)}.` : ""} The final margin was ${g.hs === g.as_ ? "zero" : `${tl(g.hs > g.as_ ? h : a, y)} by ${Math.abs(g.hs - g.as_)}`}; the play-by-play says ${Math.abs(g.pm) < 0.5 ? "dead even" : `${tl(pmT, y)} by ${Math.abs(g.pm).toFixed(1)}`}, which makes the blended margin ${Math.abs(g.blend) < 0.05 ? "even" : `${tl(g.blend > 0 ? h : a, y)} by ${Math.abs(g.blend).toFixed(1)}`}. The ${tl(dA > 0 ? a : h, y)} gain ${Math.abs(g.delta).toFixed(1)} points, and the ${tl(dA > 0 ? h : a, y)} lose the same.</p>`;
   $("#bd").classList.remove("hide");
 }
@@ -63,7 +68,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   let id = q.get("g"), a = (q.get("a") || "").toUpperCase(), h = (q.get("h") || "").toUpperCase();
   if (id && !K[id]) { const [yy, ww, x, z] = id.split("_"), sw = [yy, ww, z, x].join("_"); if (K[sw]) id = sw; }   // a neutral-site game listed from the other side
   if (id) [, , a, h] = id.split("_");
-  if (!TEAMS[a] || !TEAMS[h]) { $("#title").textContent = "Matchup not found"; return; }
+  if (!TEAMS[a] || !TEAMS[h] || a === h) { $("#title").textContent = "Matchup not found"; $("#odds").classList.add("hide"); return; }
   if (!id) {   // the next meeting of these two, or the most recent one
     const ids = Object.keys(K).filter((k) => k.endsWith(`_${a}_${h}`)).sort((x, y) => K[x].localeCompare(K[y]));
     id = ids.find((k) => new Date(K[k]) > Date.now()) || ids.at(-1) || null;
@@ -75,7 +80,9 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   let p = live ? live.p : 1 / (1 + 10 ** (-(rh[0] - ra[0] + meta.params.hfa) / 400));
   const kick = id && K[id] ? new Date(K[id]) : null;
   let played = live && live.S !== null, finalScore = live?.score, past = played || (kick && kick < Date.now()) || y < meta.current;
-  if (past && !live && id) {   // an older game: look up the model's pregame chance and the score
+  const BD0 = y === meta.current && id ? await getJSON(`breakdowns_${y}`).catch(() => null) : null, bg0 = BD0?.games[id];
+  if (bg0 && !live) { p = bg0.E; played = true; finalScore = `${bg0.as_}-${bg0.hs}`; }
+  else if (past && !live && id) {   // an older game: look up the model's pregame chance and the score
     const G = await getJSON("games"), c = Object.fromEntries(G.cols.map((k, i) => [k, i]));
     const i = G.games.findIndex((g) => g[c.season] === y && g[c.week] === wk && g[c.home_team] === h && g[c.away_team] === a);
     if (i >= 0) { p = G.E[i]; const g = G.games[i]; if (g[c.home_score] !== null) { played = true; finalScore = `${g[c.away_score]}-${g[c.home_score]}`; } }
@@ -94,7 +101,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
       (Math.abs(gap) >= 5 ? `<b>The model is ${Math.abs(gap)} points higher on the ${tl(gap > 0 ? h : a, y)} than Vegas.</b>` : "The model and Vegas are close on this one.");
   } else $("#vegas").textContent = live || past ? "" : "The model's official pick for this game is logged Tuesday morning; this is its current lean.";
   const iw = past ? {} : snap.ifwin || {}, od = past ? {} : snap.odds || {};
-  const BD = played && y === meta.current && id ? (await getJSON(`breakdowns_${y}`).catch(() => null)) : null, bg = BD?.games[id];
+  const BD = played ? BD0 : null, bg = BD?.games[id];
   if (bg) breakdown(bg, BD, a, h, y);
   if (wk && y === meta.current) { $("#back").href = `picks.html?w=${wk}`; $("#back").innerHTML = `&larr; All ${wk > 18 ? "playoff" : "Week " + wk} games`; }
   if (bg) { const w = $("#nowwrap"); w.outerHTML = `<details class="fold" id="nowfold" style="margin-top:30px"><summary>The two teams now: ratings, records and the week's column notes</summary>${w.innerHTML}</details>`; }

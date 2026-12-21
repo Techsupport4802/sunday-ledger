@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sundayledger.org/sitemap.xml

@@ -84,6 +84,14 @@ def static_pages(cols):
     for f in os.listdir(site):
         if f.startswith("col-") and f.endswith(".html") and f not in keep: os.remove(os.path.join(site, f))
 
+def sitemap(cols):
+    """site/sitemap.xml: the main pages, all 32 team pages and every column, so search engines find them."""
+    teams = "ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS".split()
+    pages = ["", "rankings.html", "playoffs.html", "picks.html", "columns.html", "records.html", "how.html", "customize.html", "gut.html", "blind.html"]
+    urls = [f"https://sundayledger.org/{p}" for p in pages] + [f"https://sundayledger.org/team.html?t={t}" for t in teams] + [f"https://sundayledger.org/col-{c['slug']}.html" for c in cols]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u.replace('&', '&amp;')}</loc></url>\n" for u in urls) + "</urlset>\n"
+    open(os.path.join(ROOT, "site", "sitemap.xml"), "w").write(xml)
+
 def main():
     cols, bad = [], []
     for f in sorted(os.listdir(SRC)) if os.path.isdir(SRC) else []:
@@ -94,6 +102,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(cols, open(OUT, "w"), indent=1, ensure_ascii=False)
     static_pages(cols)
+    sitemap(cols)
     print(f"{len(cols)} column(s) indexed")
     for c in cols:
         if c["missing"]: print(f"  {c['slug']}: no note yet for {', '.join(c['missing'])}")

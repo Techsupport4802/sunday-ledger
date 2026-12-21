@@ -103,7 +103,7 @@ function drawProj() {
 // ---------- a real bracket: AFC flows right, NFC flows left, Super Bowl in the middle ----------
 // conf = { wc: [G], div: [G], conf: G|null, byes: [{t, s}] }, G = { a: {t, s, v}, h: {t, s, v}, win: team|null, mark: "right"|"wrong"|"", tip }
 function bracketView(A, N, SB, y) {
-  const line = (x, g) => x ? `<div class="bl${g && g.win && g.win !== x.t ? " lost" : ""}${g && g.win === x.t ? " won" : ""}" style="--tc:${teamLine(x.t)}"><span class="sd">${x.s || ""}</span>${badge(x.t, 20)}<span class="nm">${tl(x.t, y)}</span><span class="v">${x.v ?? ""}</span></div>` : `<div class="bl tbd"><span class="sd"></span><span class="nm">TBD</span></div>`;
+  const line = (x, g) => x ? `<div class="bl${g && g.win && g.win !== x.t ? " lost" : ""}${g && g.win === x.t ? " won" : ""}${g && g.pick === x.t ? " pk" : ""}" style="--tc:${teamLine(x.t)}"><span class="sd">${x.s || ""}</span>${badge(x.t, 20)}<span class="nm">${tl(x.t, y)}</span><span class="v">${x.v ?? ""}</span></div>` : `<div class="bl tbd"><span class="sd"></span><span class="nm">TBD</span></div>`;
   const card = (g) => g ? `<div class="bk-g ${g.mark || ""}"${g.tip ? ` title="${g.tip}"` : ""}>${line(g.a, g)}${line(g.h, g)}</div>` : `<div class="bk-g">${line(null)}${line(null)}</div>`;
   const bye = (b) => `<div class="bk-g bye">${line(b)}<div class="bl byel">First-round bye</div></div>`;
   const side = (C, name, mirror) => {
@@ -153,7 +153,7 @@ function drawBracket() {
   const cf = (t) => TEAM_DIV[t].slice(0, 3);
   const G = ({ h, a, hs, as, E }) => { const played = hs !== null, win = played ? (hs > as ? h : as > hs ? a : null) : null, ok = (E >= 0.5) === (hs > as);
     if (played && win) { done++; if (ok) right++; }
-    return { a: { t: a, v: played ? as : P(1 - E) }, h: { t: h, v: played ? hs : P(E) }, win, mark: played && win ? (ok ? "right" : "wrong") : "", tip: `Model picked the ${shortName(E >= 0.5 ? h : a, season)}, ${P(Math.max(E, 1 - E))}` }; };
+    return { a: { t: a, v: played ? as : P(1 - E) }, h: { t: h, v: played ? hs : P(E) }, win, pick: E >= 0.5 ? h : a, mark: played && win ? (ok ? "right" : "wrong") : "", tip: `Model picked the ${shortName(E >= 0.5 ? h : a, season)}, ${P(Math.max(E, 1 - E))}` }; };
   const side = (c) => {
     const in_ = (w) => rows.filter((r) => r.w === w && cf(r.h) === c), wc = in_(first), dv = in_(first + 1), cg = in_(first + 2);
     const wcT = new Set(wc.flatMap((r) => [r.h, r.a])), byes = [...new Set(dv.flatMap((r) => [r.h, r.a]))].filter((t) => !wcT.has(t)).map((t) => ({ t }));
@@ -162,7 +162,7 @@ function drawBracket() {
   const sbr = rows.find((r) => r.w === first + 3);
   let sb = null;
   if (sbr) { sb = G(sbr); sb.a.s = cf(sbr.a); sb.h.s = cf(sbr.h); sb.done = sbr.hs !== null; }
-  $("#rounds").innerHTML = bracketView(side("AFC"), side("NFC"), sb, season) + `<p class="small" style="margin-top:10px">A green edge means the model picked that game right, red means it missed. Hover or long-press a game for the model's pick.</p>`;
+  $("#rounds").innerHTML = bracketView(side("AFC"), side("NFC"), sb, season) + `<p class="small" style="margin-top:10px">The dot marks the model's pick. A green edge means it got that game right, red means it missed.</p>`;
   const last = [...W.weeks].reverse().find((x) => x.odds), fav = last && Object.entries(last.odds).sort((a, b) => b[1][4] - a[1][4])[0];
   const champ = rows.find((r) => r.w === first + 3 && r.hs !== null);
   const winner = champ && (champ.hs > champ.as ? champ.h : champ.a);
@@ -191,8 +191,8 @@ function drawRace() {
   const path = (x) => { let v = 0; return [0, ...x.games.filter((g) => !g[1]).map((g) => (v += step1(g)))]; };
   const res = (x) => ["", ...x.games.filter((g) => !g[1]).map((g) => g[3][0])];
   const L = tms.map((x) => ({ t: x.t, div: x.div, rec: `${x.w}-${x.l}${x.ti ? "-" + x.ti : ""}`, v: path(x), r: res(x) }));
-  $("#rexp").textContent = G ? "Every team's game grades added up, game by game. A great win (+0.6) pushes the line up a lot, a lucky win (+0.05) barely moves it, and a close loss to a good team can still nudge it up. Hollow dots are losses. Hover or tap a team to pick it out."
-    : "Every team's record game by game, counted as games over .500: up one for a win, down one for a loss. Hover or tap a team to pick it out.";
+  $("#rexp").textContent = G ? "Every team's game grades added up, game by game. A great win (+0.6) pushes the line up a lot, a lucky win (+0.05) barely moves it, and a close loss to a good team can still nudge it up. Hollow dots are losses. Your teams, or the top three, stand out until you tap another team."
+    : "Every team's record game by game, counted as games over .500: up one for a win, down one for a loss. Your teams, or the top three, stand out until you tap another team.";
   const cw = svg.parentNode.clientWidth - 12, Wd = Math.max(330, Math.min(900, cw)), H = Wd < 560 ? 440 : 470, ml = 32, mr = 70, mt = 12, mb = 44;
   const pad = G ? 0.4 : 1, gx = Math.max(...L.map((d) => d.v.length - 1), 1), lo = Math.min(G ? -1 : -2, ...L.flatMap((d) => d.v)) - pad, hi = Math.max(G ? 1 : 2, ...L.flatMap((d) => d.v)) + pad;
   const X = (i) => ml + (i / gx) * (Wd - ml - mr), Y = (v) => mt + ((hi - v) / (hi - lo)) * (H - mt - mb);
@@ -202,10 +202,13 @@ function drawRace() {
   for (let i = 0; i <= gx; i += gx > 10 ? 2 : 1) g += `<text x="${X(i)}" y="${H - mb + 20}" class="ax" text-anchor="middle">${i}</text>`;
   g += `<text x="${(ml + Wd - mr) / 2}" y="${H - 4}" class="ax" text-anchor="middle">Games played</text>`;
   const C = raceColors(L.filter(lit).sort((a, b) => b.v.at(-1) - a.v.at(-1)).map((d) => d.t));
-  const order = [...L].sort((a, b) => lit(a) - lit(b));
+  // with nothing picked out, the followed teams (or the top three) stand out and the rest step back
+  const hl = new Set(rfocus || rdiv ? [] : (() => { const f = L.filter((d) => isFollowed(d.t)).map((d) => d.t); return f.length ? f : [...L].sort((x, z) => z.v.at(-1) - x.v.at(-1)).slice(0, 3).map((d) => d.t); })());
+  const soft = (d) => hl.size && !hl.has(d.t);
+  const order = [...L].sort((a, b) => lit(a) - lit(b) || soft(b) - soft(a));
   for (const d of order) {
     const c = C[d.t] || teamLine(d.t), on = lit(d), pts = d.v.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
-    g += `<g class="rl${on ? "" : " dim"}" data-t="${d.t}" style="--c:${c}"><polyline points="${pts}"/>${d.v.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${on && (rfocus || rdiv) ? 2.8 : 2}"${G && d.r[i] === "L" ? ' class="lo"' : ""}/>`).join("")}<polyline class="hit" points="${pts}"/></g>`;
+    g += `<g class="rl${on ? "" : " dim"}${soft(d) ? " soft" : hl.has(d.t) ? " hl" : ""}" data-t="${d.t}" style="--c:${c}"><polyline points="${pts}"/>${d.v.map((v, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${on && (rfocus || rdiv) ? 2.8 : 2}"${G && d.r[i] === "L" ? ' class="lo"' : ""}/>`).join("")}<polyline class="hit" points="${pts}"/></g>`;
   }
   // labels: one per team at the right edge, nudged apart so none overlap, with a short leader back to the line
   const lab = L.map((d) => ({ d, y0: Y(d.v.at(-1)), x0: X(d.v.length - 1) })).sort((a, b) => a.y0 - b.y0 || a.d.t.localeCompare(b.d.t)), gap = 21;
@@ -214,7 +217,7 @@ function drawRace() {
   const lx = Wd - mr + 14;
   for (const a of lab) {
     const t = a.d.t, c1 = tileColor(TEAMS[t][2]), on = lit(a.d);
-    g += `<g class="rb${on ? "" : " dim"}" data-t="${t}" tabindex="0"><path d="M${a.x0 + 3},${a.y0} L${lx - 6},${a.y}" style="stroke:${C[t] || teamLine(t)}"/><rect x="${lx}" y="${a.y - 9.5}" width="40" height="19" rx="4" style="fill:${c1}"/><rect x="${lx}" y="${a.y + 7.5}" width="40" height="2" style="fill:${TEAMS[t][3]}"/><text x="${lx + 20}" y="${a.y + 4}" text-anchor="middle" style="fill:${onColor(c1)}">${t}</text></g>`;
+    g += `<g class="rb${on ? "" : " dim"}${soft(a.d) ? " soft" : ""}" data-t="${t}" tabindex="0"><path d="M${a.x0 + 3},${a.y0} L${lx - 6},${a.y}" style="stroke:${C[t] || teamLine(t)}"/><rect x="${lx}" y="${a.y - 9.5}" width="40" height="19" rx="4" style="fill:${c1}"/><rect x="${lx}" y="${a.y + 7.5}" width="40" height="2" style="fill:${TEAMS[t][3]}"/><text x="${lx + 20}" y="${a.y + 4}" text-anchor="middle" style="fill:${onColor(c1)}">${t}</text></g>`;
   }
   svg.setAttribute("viewBox", `0 0 ${Wd} ${H}`); svg.innerHTML = g;
   const f = L.find((d) => d.t === rfocus);
@@ -256,7 +259,7 @@ async function load(y) {
 }
 (async () => {
   [meta, window.PO] = await Promise.all([getJSON("meta"), getJSON("postseason")]);
-  await seasonPicker($("#season"), (y) => load(y).catch(showError), +q.get("season") || meta.current);
+  await seasonPicker($("#season"), (y) => load(y).catch(showError), meta.seasons.includes(+q.get("season")) ? +q.get("season") : meta.current);
   $("#week").addEventListener("change", () => { wi = +$("#week").value; drawProj(); url(); });
   $$("#conf button").forEach((b) => b.addEventListener("click", () => { conf = b.dataset.c; drawProj(); url(); }));
   raceEvents();

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: how it works</title><meta name="theme-color" content="#ffffff">
+<title>The Sunday Ledger: how it works</title><meta name="description" content="How The Sunday Ledger's NFL model works: power ratings, game grades, playoff odds, and what didn't make the cut."><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
@@ -13,11 +13,11 @@
 
   <h2 id="power">The power rating</h2>
   <p>Every team has a rating, and 1500 is average. Before each game, the gap between the two ratings turns into a win chance. After the game, each team moves up or down depending on how much better or worse it did than that chance said it would.</p>
-  <div class="formula">expected = 1 / (1 + 10^(&minus;gap / 400))</div>
+  <div class="formula">win chance = 1 / (1 + 10^(&minus;gap / 400))</div>
   <p>The gap is the difference in ratings, plus home field, plus a quarterback adjustment (more on those below). A 100-point edge works out to about a 64% chance to win.</p>
-  <div class="formula">game score = Normal(margin / <span class="p-sd"></span>)</div>
-  <p>The game score runs from 0 to 1. A tie is 0.5, a 7-point win is about 0.76, and a 20-point win is about 0.98, so running up the score barely helps. <span class="p-share"></span></p>
-  <div class="formula">new rating = old rating + <span class="p-K"></span> &times; (game score &minus; expected)</div>
+  <div class="formula">margin score = Normal(margin / <span class="p-sd"></span>)</div>
+  <p>The margin score runs from 0 to 1. A tie is 0.5, a 7-point win is about 0.76, and a 20-point win is about 0.98, so running up the score barely helps. <span class="p-share"></span></p>
+  <div class="formula">new rating = old rating + <span class="p-K"></span> &times; (margin score &minus; win chance before kickoff)</div>
   <p>That's it. If you were supposed to win 80% of the time and you scored 0.95, you go up. If you won by a field goal when you were supposed to roll, you go down a little, even though you won.</p>
   <h3>Worked example</h3>
   <p id="ex1"></p>
@@ -30,8 +30,8 @@
 
   <h2 id="grade">The season grade</h2>
   <p>The power rating asks who's better now. The grade asks who has had the better season, game by game, adjusted for who they played and where.</p>
-  <div class="formula">grade = (won + margin score + play score) / 3 &minus; average team's expected score</div>
-  <p><b>Won</b> is 1 for a win and 0 for a loss. <b>Margin score</b> is the same 0 to 1 game score from above. <b>Play score</b> is how often a team that played like that wins, based on success rate, EPA per play without turnovers, and the turnover margin. Then I subtract what an average team would be expected to score against the same opponent in the same stadium, using the opponent's strength over the whole season. 0 means you did what an average team would have done. A season grade is the average of every game.</p>
+  <div class="formula">grade = (won + margin score + stats score) / 3 &minus; an average team's win chance</div>
+  <p><b>Won</b> is 1 for a win and 0 for a loss. <b>Margin score</b> is the same 0 to 1 number from above. <b>Stats score</b> is how often a team that played like that wins, based on success rate, EPA per play without turnovers, and the turnover margin. Then I subtract what an average team would be expected to score against the same opponent in the same stadium, using the opponent's strength over the whole season. 0 means you did what an average team would have done. A season grade is the average of every game.</p>
   <p>One detail: better teams beat worse teams a little more often than raw ratings say, so the gap in that last step is stretched by <span class="p-stretch"></span>. That number was fitted on older seasons and checked on newer ones.</p>
   <h3>Worked example</h3>
   <p id="ex2"></p>
@@ -42,9 +42,9 @@
 
   <h2 id="breakdown">Game breakdowns</h2>
   <p>Every game this season has a breakdown page with the exact numbers the model used for it. You can get there from the Games page or by tapping a result on a team page. It has three parts.</p>
-  <p><b>How the game was played.</b> Each offense's plays, success rate, EPA per play and turnovers. EPA per play is how much each snap moved the expected points for that drive, and a play counts as a success when its EPA is above zero, meaning the offense was better off after the snap than before it. Turnover plays are left out of it because turnovers get their own row. Those three numbers go into the stats-based win chance, which is how often a team that played like that wins. Turnovers count a lot there, which is why a team can lose the success rate and still be the favorite on paper.</p>
+  <p><b>How the game was played.</b> Each offense's plays, success rate, EPA per play and turnovers. EPA per play is how much each snap moved the expected points for that drive, and a play counts as a success when its EPA is above zero, meaning the offense was better off after the snap than before it. Turnover plays are left out of it because turnovers get their own row. Those three numbers make up the stats score: how often a team that played like that wins. Turnovers count a lot there, which is why a team can lose the success rate and still be the favorite on paper.</p>
   <p><b>The game grade.</b> The formula from the section above, one line at a time.</p>
-  <p><b>The power ratings.</b> Both teams' ratings before the game, the pregame chance with home field and the quarterback matchup included, the game score, and how much each rating moved. Whatever one team gains, the other loses.</p>
+  <p><b>The power ratings.</b> Both teams' ratings before the game, the win chance before kickoff with home field and the quarterback matchup included, the margin score, and how much each rating moved. Whatever one team gains, the other loses.</p>
 
   <h2 id="race">The race</h2>
   <p>The chart at the bottom of the Playoffs page. In record mode a line goes up one for every win and down one for every loss, so its height is games over .500. In game grades mode each game moves the line by that game's grade instead, so a blowout win pushes it up a lot and a lucky one barely moves it. When the two views disagree about a team, the record is probably flattering it or underselling it.</p>
@@ -77,12 +77,12 @@ nav("how.html");
   const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
   $("#work1").innerHTML = row(`${N(me)} rating before the game`, pre.toFixed(0)) + row(`${N(opp)} rating before the game`, preO.toFixed(0)) +
     row(x.neutral ? "Home field (neutral site)" : home ? "Home field" : "Home field (theirs)", fmt(hf, 0, true)) + row("Quarterback adjustment", fmt(qb, 0, true)) +
-    row("Gap", fmt(gap, 0, true)) + row(`Expected score for the ${N(me)}`, E.toFixed(3)) + row(`Game score for a ${pf - pa > 0 ? pf - pa + "-point win" : pa - pf + "-point loss"}`, s.toFixed(3)) +
+    row("Gap", fmt(gap, 0, true)) + row(`Win chance before kickoff for the ${N(me)}`, E.toFixed(3)) + row(`Margin score for a ${pf - pa > 0 ? pf - pa + "-point win" : pa - pf + "-point loss"}`, s.toFixed(3)) +
     row(`Change: ${P.K.toFixed(0)} &times; (${s.toFixed(3)} &minus; ${E.toFixed(3)})`, fmt(dl, 1, true)) + row("Rating after the game", post.toFixed(0));
   const g = (k) => x[k], gr = g("g_grade");
   $("#ex2").innerHTML = `Same game, graded for the ${N(me)}. ${Math.abs(dl) < 3 ? "The power rating barely moved because a win like this was expected, but the grade still gives credit for it." : ""}`;
-  $("#work2").innerHTML = row("Won", g("g_S").toFixed(0)) + row("Margin score", g("g_m").toFixed(3)) + row("Play score", g("g_q").toFixed(3)) +
-    row("Average of the three", ((g("g_S") + g("g_m") + g("g_q")) / 3).toFixed(3)) + row(`Average team's expected score ${x.neutral ? "on a neutral field" : home ? "at home" : "on the road"} vs. the ${N(opp)}`, g("g_e").toFixed(3)) + row("Grade", fmt(gr, 2, true));
+  $("#work2").innerHTML = row("Won", g("g_S").toFixed(0)) + row("Margin score", g("g_m").toFixed(3)) + row("Stats score", g("g_q").toFixed(3)) +
+    row("Average of the three", ((g("g_S") + g("g_m") + g("g_q")) / 3).toFixed(3)) + row(`Average team's win chance ${x.neutral ? "on a neutral field" : home ? "at home" : "on the road"} vs. the ${N(opp)}`, g("g_e").toFixed(3)) + row("Grade", fmt(gr, 2, true));
 })();
 </script>
 </body></html>

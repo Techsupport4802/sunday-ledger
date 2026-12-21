@@ -127,8 +127,9 @@ async function versus(meta) {
   const K = await kickoffs();
   // track record: dots on a common scale, with the simple baselines for context (bars that start at 50% exaggerate small gaps)
   const bt = meta.backtest, n = bt.reduce((s, r) => s + r.games, 0), tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / n;
-  const G = await getJSON("games"), gc = Object.fromEntries(G.cols.map((k, i) => [k, i]));
-  const homeRate = (ys) => { let w = 0, m = 0; for (const g of G.games) { if (!ys.includes(g[gc.season]) || g[gc.home_score] === null || g[gc.home_score] === g[gc.away_score]) continue; m++; if (g[gc.home_score] > g[gc.away_score]) w++; } return w / m; };
+  // home teams' win rate comes with the data now; older data files fall back to working it out from every game
+  const G = bt.every((r) => r.home !== undefined) ? null : await getJSON("games"), gc = G ? Object.fromEntries(G.cols.map((k, i) => [k, i])) : {};
+  const homeRate = (ys) => { if (!G) { const R = bt.filter((r) => ys.includes(r.season)), n = R.reduce((s, r) => s + r.games, 0); return R.reduce((s, r) => s + r.home * r.games, 0) / n; } let w = 0, m = 0; for (const g of G.games) { if (!ys.includes(g[gc.season]) || g[gc.home_score] === null || g[gc.home_score] === g[gc.away_score]) continue; m++; if (g[gc.home_score] > g[gc.away_score]) w++; } return w / m; };
   const H = homeRate(bt.map((r) => r.season)), M = tot("model"), V = tot("vegas");
   const share = Math.round(((M - H) / (V - H)) * 100), perWeek = (V - M) * (n / bt.length / 18), every = Math.round(1 / perWeek);
   const pc1 = (x) => (Math.round(x * 1000) / 10).toFixed(1) + "%", X = (x) => Math.max(0, Math.min(100, ((x - 0.5) / 0.22) * 100));   // scale runs 50% to 72%

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
+  <p class="tagline">An NFL model that shows its work, plus a weekly column. <a href="how.html">How it works</a></p>
   <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
   <section class="yours hide" id="yours"></section>
   <section class="home2">
@@ -19,6 +20,7 @@
     <div>
       <div class="hrow"><h2>Top 10</h2><a class="more" href="rankings.html">Full rankings &rarr;</a></div>
       <div class="card" style="padding:4px 10px"><table id="top10"></table></div>
+      <p class="small">Points better than an average team on a neutral field.</p>
     </div>
   </section>
   <h2>Around the site</h2>
@@ -121,7 +123,7 @@ async function glance() {
   const now = W0.weeks.at(-1), prev = W0.weeks.at(-2);
   const T = Object.entries(now.teams).sort((a, b) => a[1][1] - b[1][1]).slice(0, 10);
   $("#top10").innerHTML = T.map(([t, v]) => { const d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0;
-    return `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 26)}${tl(t, y)}<small style="margin-left:6px">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</small></div></td><td class="num"><b>${v[0]}</b></td><td class="num" style="width:44px">${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("");
+    return `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 26)}${tl(t, y)}<small style="margin-left:6px">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</small></div></td><td class="num"><b>${fmt(ptsVsAvg(v[0]), 1, true)}</b></td><td class="num" style="width:44px">${d ? `<span class="mv ${d > 0 ? "up" : "down"}">${d > 0 ? "\u25B2" : "\u25BC"}${Math.abs(d)}</span>` : ""}</td></tr>`; }).join("");
 }
 (async () => {
   meta = await getJSON("meta");

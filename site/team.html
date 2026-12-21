@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: team</title><meta name="theme-color" content="#ffffff">
+<title>The Sunday Ledger: team</title><meta name="description" content="An NFL team's power rating, game grades, playoff chances and schedule, week by week."><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
@@ -28,7 +28,8 @@
 <script>
 nav("");
 const q = new URLSearchParams(location.search);
-let t = TEAMS[q.get("t")] ? q.get("t") : "SF", season, meta;
+const qt = (q.get("t") || "").toUpperCase(), ALIAS_T = { JAC: "JAX", LAR: "LA", OAK: "LV", SD: "LAC", STL: "LA", WSH: "WAS" };
+let t = TEAMS[qt] ? qt : TEAMS[ALIAS_T[qt]] ? ALIAS_T[qt] : (follows()[0] || "SF"), season, meta;
 const pct = (x) => (x >= 0.995 && x < 1 ? ">99" : x > 0 && x < 0.005 ? "<1" : Math.round(x * 100)) + "%";
 function line(points, { lo, hi, fmtY, color, band }) { // points: [label, value]
   const small = innerWidth < 640, W = small ? 360 : 640, H = small ? 220 : 220, L = small ? 40 : 44, R = 10, T = 12, B = 26, n = points.length;

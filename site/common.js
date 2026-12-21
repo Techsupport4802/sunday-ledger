@@ -234,6 +234,8 @@ const erf = (x) => { // Abramowitz and Stegun 7.1.26 is too loose; use a series/
   if (x < 3) { let sum = x, term = x, n = 0; while (Math.abs(term) > 1e-16 * Math.abs(sum)) { n++; term *= -x * x / n; sum += term / (2 * n + 1); } return s * 2 / Math.sqrt(Math.PI) * sum; }
   let f = 0; for (let k = 60; k >= 1; k--) f = (k / 2) / (x + f); return s * (1 - Math.exp(-x * x) / Math.sqrt(Math.PI) / (x + f));
 };
+// a power rating as points against an average team on a neutral field (the spread an average team would get)
+function ptsVsAvg(r) { const p = 1 / (1 + 10 ** (-(r - 1500) / 400)); let lo = -6, hi = 6; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (ncdf(m) < p) lo = m; else hi = m; } return 13.5 * (lo + hi) / 2; }
 const ncdf = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
 // a game or season grade as an inked letter-grade stamp. 0 is an average team's game, so 0 sits in the middle of a C.
 function letter(g) { return g >= 0.45 ? "A+" : g >= 0.3 ? "A" : g >= 0.15 ? "B" : g >= -0.15 ? "C" : g >= -0.3 ? "D" : "F"; }
