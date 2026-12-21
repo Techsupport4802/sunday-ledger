@@ -521,7 +521,7 @@ table.mini .rk { width: 22px; font: 700 14px var(--mono); color: var(--mut); } t
 aside.side .about { font-size: 12.5px; line-height: 1.45; color: var(--mut); margin: -2px 8px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 /* column photos (Getty embeds) */
 .photo { margin: 6px 0 18px; }
-.photo .getty { display: block !important; width: 100% !important; max-width: none !important; background: transparent !important; }
+.photo { position: relative; } .photo .getty { display: block !important; background: transparent !important; }
 .lead-art .photo { margin: 0 0 16px; }
 /* lead photo with the headline on it */
 .photo { border-radius: 12px; overflow: hidden; }

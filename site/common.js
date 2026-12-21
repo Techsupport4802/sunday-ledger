@@ -143,6 +143,13 @@ function photoEmbed(el, code) {
   const w = +(code.match(/w:\s*'(\d+)px'/) || code.match(/width="(\d+)"/) || [])[1] || 594, h = +(code.match(/h:\s*'(\d+)px'/) || code.match(/height="(\d+)"/) || [])[1] || 396;
   el.classList.add("photo"); el.style.setProperty("--ar", `${w} / ${h}`); el.innerHTML = code;
   el.querySelectorAll("script").forEach((s) => { const n = document.createElement("script"); [...s.attributes].forEach((a) => n.setAttribute(a.name, a.value)); n.textContent = s.textContent; s.replaceWith(n); });
+  // Getty won't serve the photo wider than its embed size, so keep its frame at that size and scale the whole frame to the slot
+  let lastW = 0;
+  const fit = () => { const g = el.querySelector(".getty"); if (!g) return; const W = el.clientWidth; if (!W) return; lastW = W; const k = W / w;
+    g.style.setProperty("width", w + "px", "important"); g.style.setProperty("max-width", "none", "important"); g.style.transform = `scale(${k})`; g.style.transformOrigin = "0 0";
+    el.style.height = g.offsetHeight * k + "px"; };
+  new MutationObserver(fit).observe(el, { childList: true, subtree: true });
+  new ResizeObserver(() => { if (el.clientWidth !== lastW) fit(); }).observe(el);
 }
 // copies the page's main tab bar into the sidebar and keeps the two in step; on desktop the original bar is hidden
 function sideTabs() {
