@@ -213,6 +213,11 @@ ul.plain { list-style: none; padding: 0; margin: 6px 0 16px; } ul.plain li { dis
 tr.mine td { background: color-mix(in srgb, var(--acc) 9%, transparent); }
 .seed.mine { border-color: var(--acc); box-shadow: inset 4px 0 0 var(--acc); }
 .chip { display: inline-block; font: 700 10.5px var(--sans); text-transform: uppercase; letter-spacing: .8px; color: var(--acc); border: 1px solid var(--acc); border-radius: 4px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+.fold summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font: 700 15px var(--sans); background: var(--card); }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg); margin: -4px 0 0 4px; transition: transform .15s; }
+.fold[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.fold summary:hover { border-color: var(--mut); }
 /* follow */
 .followbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 7px 12px; font: 700 14.5px var(--sans); cursor: pointer; }
 .followbtn[aria-pressed="true"] { background: currentColor; } .followbtn[aria-pressed="true"] span, .followbtn[aria-pressed="true"] svg { color: var(--tc1, var(--bg)); }

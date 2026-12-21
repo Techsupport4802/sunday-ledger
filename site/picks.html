@@ -12,14 +12,20 @@
   <p class="lead">Every pick the model has made since the site started, saved before kickoff and never edited. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
   <div class="kpis" id="kpis"></div>
   <p class="small" id="note"></p>
+  <details class="fold"><summary>Show the games</summary>
+  <div class="row" style="margin:12px 0"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
   <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
+  </details>
   <p class="small">Want the longer track record? The <a href="index.html#acc">rankings page</a> has every season since 2019, picked as if each week were live.</p>
   <section id="vs">
     <h2>Dante vs. the model</h2>
     <p class="lead">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
     <div class="kpis" id="vkpis"></div>
     <p class="small" id="vnote"></p>
+    <details class="fold" id="vfold"><summary>Show my picks</summary>
+    <div class="row" style="margin:12px 0"><select id="vwk" aria-label="Week"></select></div>
     <div class="card" style="padding:4px 10px"><table id="vtbl"></table></div>
+    </details>
   </section>
 </main>
 <script src="common.js"></script>
@@ -38,13 +44,19 @@ async function versus(meta) {
   $("#vkpis").innerHTML = [[rec(me, done.length), PICKER], [rec(mod, done.length), "The model"], [rec(vr, veg.length), "Vegas favorites"], [rows.length - done.length, "Picks still to play"]]
     .map(([v, l], i) => `<div class="card"${i === 0 ? ' style="border-color:var(--acc)"' : ""}><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");
   $("#vnote").textContent = !rows.length ? "First picks are coming for Week 16." : done.length ? "Records count the same games for everyone." : "";
-  if (!rows.length) { $("#vtbl").closest(".card").classList.add("hide"); return; }
+  if (!rows.length) { $("#vfold").classList.add("hide"); return; }
   const nm = (t, y) => shortName(t, y);
-  $("#vtbl").innerHTML = `<tr><th>Week</th><th>Game</th><th>${PICKER}</th><th class="hide-sm">Model</th><th class="hide-sm">Vegas</th><th class="num">Result</th></tr>` + rows.map((r) => {
-    const win = res(r), g = r.g, mp = g ? (g.p >= 0.5 ? r.h : r.a) : null, vp = g?.line ? (g.line > 0 ? r.h : r.a) : null;
-    const mark = (t) => (win ? (t === win ? ' class="up"' : ' class="down"') : "");
-    return `<tr><td>${r.w}</td><td>${nm(r.a, r.y)} at ${nm(r.h, r.y)}${r.note ? `<small class="small" style="display:block">${mdi(r.note)}</small>` : ""}</td><td><b${mark(r.pick)}>${nm(r.pick, r.y)}</b>${mp ? `<small class="small show-sm" style="display:block">Model: ${nm(mp, r.y)}</small>` : ""}</td><td class="hide-sm">${mp ? `<span${mark(mp)}>${nm(mp, r.y)}</span> <span class="pct small">${Math.round(100 * Math.max(g.p, 1 - g.p))}%</span>` : '<span class="small">not logged yet</span>'}</td><td class="hide-sm">${vp ? `<span${mark(vp)}>${nm(vp, r.y)}</span>` : "-"}</td><td class="num">${g?.score ?? (win ? "" : "&ndash;")}</td></tr>`;
-  }).join("");
+  const vweeks = [...new Set(rows.map((r) => `${r.y}-${r.w}`))];
+  $("#vwk").innerHTML = vweeks.map((k) => { const [y, w] = k.split("-").map(Number); return `<option value="${k}">Week ${w}${y !== meta.current ? ", " + y : ""}</option>`; }).join("");
+  const drawMine = () => {
+    const R = rows.filter((r) => `${r.y}-${r.w}` === $("#vwk").value);
+    $("#vtbl").innerHTML = `<tr><th>Game</th><th>${PICKER}</th><th class="hide-sm">Model</th><th class="hide-sm">Vegas</th><th class="num">Result</th></tr>` + R.map((r) => {
+      const win = res(r), g = r.g, mp = g ? (g.p >= 0.5 ? r.h : r.a) : null, vp = g?.line ? (g.line > 0 ? r.h : r.a) : null;
+      const mark = (t) => (win ? (t === win ? ' class="up"' : ' class="down"') : "");
+      return `<tr><td>${nm(r.a, r.y)} at ${nm(r.h, r.y)}${r.note ? `<small class="small" style="display:block">${mdi(r.note)}</small>` : ""}</td><td><b${mark(r.pick)}>${nm(r.pick, r.y)}</b>${mp ? `<small class="small show-sm" style="display:block">Model: ${nm(mp, r.y)}</small>` : ""}</td><td class="hide-sm">${mp ? `<span${mark(mp)}>${nm(mp, r.y)}</span> <span class="pct small">${Math.round(100 * Math.max(g.p, 1 - g.p))}%</span>` : '<span class="small">not logged yet</span>'}</td><td class="hide-sm">${vp ? `<span${mark(vp)}>${nm(vp, r.y)}</span>` : "-"}</td><td class="num">${g?.score ?? (win ? "" : "&ndash;")}</td></tr>`;
+    }).join("");
+  };
+  $("#vwk").addEventListener("change", drawMine); drawMine();
 }
 (async () => {
   const meta = await getJSON("meta"), L = meta.live.slice().reverse();
@@ -55,11 +67,19 @@ async function versus(meta) {
   $("#kpis").innerHTML = [[`${right}-${done.length - right}`, "Model's record"], [done.length ? Math.round((100 * right) / done.length) + "%" : "-", "Picked right"], [vg.length ? `${vr}-${vg.length - vr}` : "-", "Vegas favorites, same games"], [L.filter((g) => g.S === null).length, "Waiting to be played"]]
     .map(([v, l]) => `<div class="card"><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");
   $("#note").textContent = done.length < 50 ? `${done.length} games is a small sample. Even a model that's right 65% of the time will have stretches where it looks like a coin flip.` : "";
-  $("#tbl").innerHTML = `<tr><th>Week</th><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + L.map((g) => {
-    const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
-    const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
-    return `<tr><td class="small" style="white-space:nowrap">Wk ${g.week}${g.season !== meta.current ? `<br>${g.season}` : ""}</td><td>${shortName(g.away, g.season)} at ${shortName(g.home, g.season)}<br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${shortName(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
-  }).join("");
+  const key = (g) => `${g.season}-${g.week}`, weeks = [...new Set(L.map(key))];
+  const wname = (k) => { const [y, w] = k.split("-").map(Number); return `Week ${w}${y !== meta.current ? ", " + y : ""}`; };
+  $("#wk").innerHTML = weeks.map((k) => `<option value="${k}">${wname(k)}</option>`).join("");
+  const drawLog = () => {
+    const G = L.filter((g) => key(g) === $("#wk").value), d = G.filter((g) => g.S !== null && g.S !== 0.5), r = d.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
+    $("#wkrec").textContent = d.length ? `Model went ${r}-${d.length - r} this week` : "No results yet this week";
+    $("#tbl").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Chance</th><th class="num">Result</th></tr>` + G.map((g) => {
+      const pick = g.p >= 0.5 ? g.home : g.away, ch = Math.round(100 * Math.max(g.p, 1 - g.p));
+      const res = g.S === null ? `<span class="small">Not played</span>` : g.S === 0.5 ? "Tie" : (g.p >= 0.5) === (g.S === 1) ? `<b class="up">Right</b>` : `<b class="down">Wrong</b>`;
+      return `<tr><td>${shortName(g.away, g.season)} at ${shortName(g.home, g.season)}<br><span class="small">${g.aqb || "?"} / ${g.hqb || "?"}${g.score ? ` &middot; ${g.score}` : ""}</span></td><td><div class="team">${badge(pick, 24)}<span class="hide-sm">${shortName(pick, g.season)}</span></div></td><td class="num">${ch}%</td><td class="num">${res}</td></tr>`;
+    }).join("");
+  };
+  $("#wk").addEventListener("change", drawLog); drawLog();
 })();
 </script>
 </body></html>

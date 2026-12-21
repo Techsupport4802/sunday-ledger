@@ -59,7 +59,7 @@ async def main():
             await pg.click("#lock"); await check("lock and test", "#testafter:not(.hide)", 1)
             await pg.fill("#c_K", "90"); await pg.dispatch_event("#c_K", "input"); await pg.wait_for_timeout(400); await check("slider"); await check("test hides after slider", "#testbefore:not(.hide)", 1)
             await pg.select_option("#season", "2010"); await pg.wait_for_timeout(300); await check("customize season", "#tbl tr", 33)
-            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(800); await check("picks", "#tbl tr", 2)
+            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(800); await pg.click(".fold summary"); await pg.wait_for_timeout(200); await check("picks", "#tbl tr", 2)
             await pg.goto(BASE + "how.html"); await pg.wait_for_timeout(800); await check("how", "#work1 tr", 5)
             for mode in ("gut", "blind"):
                 for y in (seasons[0], "2012"):
