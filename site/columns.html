@@ -10,17 +10,18 @@
 <main>
   <h1>Columns</h1>
   <p class="lead">A weekly look at the NFL season, written from the model's numbers.</p>
+  <div id="sub3"></div>
   <ul class="arch" id="list"></ul>
   <p class="small hide" id="none">No columns yet. The first one is coming soon. Until then, the front page has the model's own take on the week.</p>
 </main>
 <script src="common.js"></script>
 <script>
-nav("columns.html");
+nav("columns.html"); subscribeBox($("#sub3"));
 (async () => {
   const cols = await getJSON("columns");
   $("#none").classList.toggle("hide", cols.length > 0);
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
-  $("#list").innerHTML = cols.map((c) => `<li><a href="column.html?c=${encodeURIComponent(c.slug)}"><div class="kick">${c.season} &middot; Week ${c.week}</div><h3>${strip(c.title)}</h3><p>${c.dek ? strip(c.dek) : strip(c.excerpt)}</p></a></li>`).join("");
+  $("#list").innerHTML = cols.map((c) => `<li><a href="col-${c.slug}.html"><div class="kick">${c.season} &middot; Week ${c.week}</div><h3>${strip(c.title)}</h3><p>${c.dek ? strip(c.dek) : strip(c.excerpt)}</p></a></li>`).join("");
 })();
 </script>
 </body></html>

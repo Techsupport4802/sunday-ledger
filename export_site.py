@@ -72,7 +72,7 @@ def season_file(y):
 for y in range(2006, Y + 1):
     if y == Y or ALL or not os.path.exists(os.path.join(OUT, f"season_{y}.json")): L = season_file(y)
     if y == Y or ALL or not os.path.exists(os.path.join(OUT, f"weeks_{y}.json")):
-        dump(f"weeks_{y}", dict(season=y, weeks=season_weeks(d, b, cq_, y, grades_upto, np.random.default_rng(y)))); print("weeks", y, flush=True)
+        dump(f"weeks_{y}", dict(season=y, weeks=season_weeks(d, b, cq_, y, grades_upto, np.random.default_rng(y), detail=(y == Y)))); print("weeks", y, flush=True)
 gpath = os.path.join(HERE, "out", "grades.json")
 if os.path.exists(gpath):
     G = L.groupby("team").grade.mean(); gg = json.load(open(gpath))["rows"]; nm = {v: k for k, v in NAMES.items()}
@@ -103,6 +103,11 @@ live = [dict(id=r.game_id, season=int(r.season), week=int(r.week), date=r.gameda
              line=None if r.spread_line != r.spread_line else float(r.spread_line), logged=r.logged_at,
              score=None if r.S != r.S else f"{int(r.away_score)}-{int(r.home_score)}", S=None if r.S != r.S else float(r.S)) for r in lg.itertuples()]
 cw = d[(d.season == Y) & d.S.notna() & (d.game_type == "REG")].week
+# kickoff times (UTC) for every game from 2026 on, so the reader's picks can be checked against kickoff
+from zoneinfo import ZoneInfo
+_s = pd.read_csv(os.path.join(HERE if "HERE" in globals() else os.path.dirname(os.path.abspath(__file__)), "data", "games.csv"), usecols=["game_id", "season", "gameday", "gametime"])
+_s = _s[(_s.season >= 2026) & _s.gametime.notna()]
+dump("kickoffs", {g: pd.Timestamp(f"{day} {tm}").tz_localize(ZoneInfo("America/New_York")).tz_convert("UTC").strftime("%Y-%m-%dT%H:%M:%SZ") for g, day, tm in zip(_s.game_id, _s.gameday, _s.gametime)})
 dump("meta", dict(backtest=bt, live=live, picks=picks, updated=str(d[d.S.notna()].gameday.max()), current=Y, week=int(cw.max()) if len(cw) else 0,
                   seasons=list(range(2006, Y + 1)), names=NAMES, example=ex, params=params))
 print(pd.DataFrame(bt).to_string()); print(ex)

@@ -10,6 +10,8 @@
 <body>
 <main>
   <section class="story" id="story" aria-live="polite"><div><div class="kick">&nbsp;</div><h1>&nbsp;</h1></div><div class="side"></div></section>
+  <section class="yours hide" id="yours"></section>
+  <div id="sub1"></div>
   <h2 id="rankings">NFL rankings</h2>
   <p class="lead">The power rating is who I'd pick on a neutral field next week. The season grade is who has had the best year. Playoff odds come from playing out the rest of the season 10,000 times.</p>
   <div class="tabs" id="tabs" style="margin-bottom:12px"><button data-v="power" class="on">Power</button><button data-v="grade">Season grade</button><button data-v="odds">Playoff odds</button></div>
@@ -76,9 +78,9 @@ function draw() {
       const games = (info[t.t]?.games || []).filter((g) => g[0] <= snap.w), best = games.reduce((a, g) => (!a || g[4] > a[4] ? g : a), null);
       const main = pw ? `<td class="num"><b>${t.power}</b>${move(t.prank, t.pp)}</td>` : `<td class="num">${stamp(t.grade, true)}${move(t.grank, t.gp)}</td>`;
       const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
-      const row = `<tr class="click${open.has(t.t) ? " open" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
+      const row = `<tr class="click${open.has(t.t) ? " open" : ""}${isFollowed(t.t) ? " mine" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
       const col = COLS.find((c) => c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
-      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="column.html?c=${col.slug}" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
+      const gl = open.has(t.t) ? `<tr><td colspan="6" class="open" style="padding:4px 6px 12px">${note ? `<div class="tnote"><a class="kick" href="col-${col.slug}.html" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${shortName(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small" style="margin:8px 0 0"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
       return row + gl;
     }).join("");
   }
@@ -111,7 +113,7 @@ async function story() {
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
-    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="column.html?c=${encodeURIComponent(col.slug)}">Read the column &rarr;</a><div id="np"></div>`;
+    main = `<div class="kick">The column &middot; Week ${col.week}</div><h1>${md(col.title).replace(/^<p>|<\/p>$/g, "")}</h1>${col.dek ? `<p class="dek">${md(col.dek).replace(/^<p>|<\/p>$/g, "")}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="col-${col.slug}.html">Read the column &rarr;</a><div id="np"></div>`;
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }
@@ -131,6 +133,14 @@ async function story() {
   }
   $("#story").innerHTML = `<div>${main}</div><div class="side">${side}</div>`;
   if (col && Object.keys(col.notes || {}).length) notePicker($("#np"), col, ws.find((w) => w.w === col.week) || now);
+  const yours = () => {
+    const f = follows(); $("#yours").classList.toggle("hide", !f.length); if (!f.length) return;
+    $("#yours").innerHTML = `<h2 style="border:0;margin:0 0 10px;padding:0">Your teams</h2><div class="grid">${f.map((t) => {
+      const v = now.teams[t], d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, tm = S0.teams.find((x) => x.t === t), nx = tm?.upcoming?.[0], o = now.odds?.[t], note = col?.notes?.[t];
+      return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note)}</p>` : ""}${nx ? `<div class="small">Next: ${nx[1].slice(0, 2)} ${shortName(nx[1].slice(3), meta.current)}, ${new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
+    }).join("")}</div>`;
+  };
+  yours(); addEventListener("followchange", yours);
 }
 (async () => {
   [meta, COLS] = await Promise.all([getJSON("meta"), getColumns()]);
@@ -140,7 +150,7 @@ async function story() {
   $("#week").addEventListener("change", () => { wi = +$("#week").value; open.clear(); draw(); });
   $$("#tabs button").forEach((b) => b.addEventListener("click", () => { view = b.dataset.v; draw(); }));
   await loadSeason(y0);
-  story().catch(showError);
+  story().catch(showError); subscribeBox($("#sub1"));
   const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
   $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => `<tr><td>${p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`).join("");
   const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);

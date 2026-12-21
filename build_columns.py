@@ -62,6 +62,28 @@ def parse(path):
             "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
             "notes": notes, "missing": sorted(TEAMS - set(notes))}
 
+def esc(x):
+    return x.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;").replace("*", "")
+
+def static_pages(cols):
+    """One plain page per column (site/col-<slug>.html) so link previews show its headline and image.
+    Link-preview bots don't run scripts, so the title and image have to be in the HTML itself."""
+    site = os.path.join(ROOT, "site"); tpl = open(os.path.join(site, "column.html"), encoding="utf-8").read()
+    keep = set()
+    for c in cols:
+        img = f"share/{c['slug']}.png" if os.path.exists(os.path.join(site, "share", c["slug"] + ".png")) else "og.png"
+        desc = esc(c["dek"] or c["excerpt"])[:300]; url = f"https://sundayledger.org/col-{c['slug']}.html"
+        h = re.sub(r"<title>.*?</title>", f"<title>{esc(c['title'])} | The Sunday Ledger</title>", tpl, count=1, flags=re.S)
+        h = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{desc}">', h, count=1)
+        h = h.replace('<meta property="og:image" content="https://sundayledger.org/og.png">',
+                      f'<meta property="og:image" content="https://sundayledger.org/{img}"><meta property="og:title" content="{esc(c["title"])}">'
+                      f'<meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><link rel="canonical" href="{url}">')
+        h = h.replace('<script src="common.js"></script>', f'<script>window.SLUG = "{c["slug"]}";</script>\n<script src="common.js"></script>', 1)
+        name = f"col-{c['slug']}.html"; keep.add(name)
+        open(os.path.join(site, name), "w", encoding="utf-8").write(h)
+    for f in os.listdir(site):
+        if f.startswith("col-") and f.endswith(".html") and f not in keep: os.remove(os.path.join(site, f))
+
 def main():
     cols, bad = [], []
     for f in sorted(os.listdir(SRC)) if os.path.isdir(SRC) else []:
@@ -71,6 +93,7 @@ def main():
     cols.sort(key=lambda c: (c["season"], c["week"], c["date"]), reverse=True)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(cols, open(OUT, "w"), indent=1, ensure_ascii=False)
+    static_pages(cols)
     print(f"{len(cols)} column(s) indexed")
     for c in cols:
         if c["missing"]: print(f"  {c['slug']}: no note yet for {', '.join(c['missing'])}")

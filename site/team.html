@@ -47,10 +47,11 @@ async function draw() {
   const me = S.teams.find((x) => x.t === t); if (!me) return;
   document.title = `The Sunday Ledger: ${fullName(t, season)} ${season}`;
   const [, , c0, c2] = TEAMS[t], c1 = tileColor(c0); document.body.style.setProperty("--tc1", c1); document.body.style.setProperty("--tc2", c2); document.body.style.setProperty("--tct", onColor(c1));
-  $("#head").innerHTML = `${badge(t, 64)}<div><h1 style="margin:0">${fullName(t, season)}</h1><div class="small">${season} &middot; ${me.div} &middot; ${me.w}-${me.l}${me.ti ? "-" + me.ti : ""}</div></div>`;
+  $("#head").innerHTML = `${badge(t, 64)}<div><h1 style="margin:0">${fullName(t, season)}</h1><div class="small">${season} &middot; ${me.div} &middot; ${me.w}-${me.l}${me.ti ? "-" + me.ti : ""}</div></div><button id="fol" style="margin-left:auto;flex:none"></button>`;
+  followButton($("#fol"), t);
   const cols = (await getColumns()).filter((c) => c.season === season && c.notes?.[t]);
   $("#newsl").innerHTML = cols.map((c) => { const v = W.weeks.find((w) => w.w === c.week)?.teams[t];
-    return `<li><div class="kick">Week ${c.week}${v ? ` &middot; ${ord(v[1])}, ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}` : ""}</div><p>${mdi(c.notes[t])}</p><div class="small">From the column: <a href="column.html?c=${c.slug}">${mdi(c.title)}</a></div></li>`; }).join("");
+    return `<li><div class="kick">Week ${c.week}${v ? ` &middot; ${ord(v[1])}, ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}` : ""}</div><p>${mdi(c.notes[t])}</p><div class="small">From the column: <a href="col-${c.slug}.html">${mdi(c.title)}</a></div></li>`; }).join("");
   $("#newsnote").textContent = cols.length ? `What the weekly column said about the ${shortName(t, season)}, newest first.` : `No notes on the ${shortName(t, season)} for ${season} yet. They come with each week's column.`;
   $("#ttabs button[data-v=news]").textContent = cols.length ? `News (${cols.length})` : "News";
   const lastW = W.weeks[W.weeks.length - 1], lastOdds = [...W.weeks].reverse().find((w) => w.odds);

@@ -138,6 +138,24 @@ for t, v in T:
     P("- " + "; ".join(bits))
 P("\nTeam codes for the notes: " + " ".join(sorted(now["teams"])))
 
+# record book: anything from this week, or this season, that made a list
+try:
+    R = load("records"); hits = []
+    for k, label in (("best_games", "best games ever"), ("worst_games", "worst games ever")):
+        for i, x in enumerate(R[k]):
+            if x["y"] == season and x["w"] == wk: hits.append(f"{nm(x['t'])} {x['where']} {x['opp']} {x['res']} is No. {i + 1} on the {label} list ({x['g']:+.2f})")
+    for k, label in (("best_seasons", "best seasons"), ("worst_seasons", "worst seasons"), ("peaks", "highest ratings"), ("streaks", "longest runs at No. 1")):
+        for i, x in enumerate(R[k]):
+            if x["y"] == season: hits.append(f"{nm(x['t'])} are No. {i + 1} on the {label} list since 2006")
+    for k, label in (("called", "upsets the model saw coming"), ("missed", "upsets the model missed")):
+        for i, x in enumerate(R[k]):
+            if x["y"] == season and x["w"] == wk: hits.append(f"{nm(x['win'])} over {nm(x['lose'])} is No. {i + 1} on {label}")
+    if hits:
+        P("\n## Record book")
+        for h in hits: P("- " + h)
+except FileNotFoundError:
+    pass
+
 text = "\n".join(out) + "\n"
 os.makedirs("out", exist_ok=True)
 fn = os.path.join("out", f"brief_{season}_w{wk}.md"); open(fn, "w").write(text)

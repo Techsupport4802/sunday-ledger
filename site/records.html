@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: record book</title>
+<meta name="description" content="The best and worst NFL games and seasons since 2006 by game grade, the highest power ratings, the longest runs at No. 1, and the biggest upsets the model did and didn't see coming.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Record book</h1>
+  <p class="lead">The best, the worst and the strangest since 2006, by the model's numbers. Every list updates with each week's games, and anything from this season is marked.</p>
+  <div class="tabs" id="rtabs" style="margin-bottom:6px"><button data-v="games" class="on">Games</button><button data-v="seasons">Seasons</button><button data-v="upsets">Upsets</button></div>
+  <section data-v="games">
+    <h2>Best games</h2><p class="small">The highest single-game grades. A grade measures how much better a team played than an average team would have against the same opponent.</p>
+    <div class="card" style="padding:4px 10px"><table id="best_games"></table></div>
+    <h2>Worst games</h2><p class="small">The lowest single-game grades.</p>
+    <div class="card" style="padding:4px 10px"><table id="worst_games"></table></div>
+  </section>
+  <section data-v="seasons" class="hide">
+    <h2>Best seasons</h2><p class="small">Average game grade across a season (8 games or more). Seasons still being played are marked.</p>
+    <div class="card" style="padding:4px 10px"><table id="best_seasons"></table></div>
+    <h2>Worst seasons</h2>
+    <div class="card" style="padding:4px 10px"><table id="worst_seasons"></table></div>
+    <h2>Highest power ratings</h2><p class="small">Each team-season's peak rating. 1500 is average.</p>
+    <div class="card" style="padding:4px 10px"><table id="peaks"></table></div>
+    <h2>Longest runs at No. 1</h2><p class="small">Straight weeks on top of the power ratings within one season, playoffs included.</p>
+    <div class="card" style="padding:4px 10px"><table id="streaks"></table></div>
+  </section>
+  <section data-v="upsets" class="hide">
+    <h2>Upsets the model saw coming</h2><p class="small">Games where Vegas favored one team, the model favored the other, and the model was right, sorted by how far apart they were. Final weeks of the regular season are left out, because Vegas knows who's resting starters and the model doesn't.</p>
+    <div class="card" style="padding:4px 10px"><table id="called"></table></div>
+    <h2>Upsets the model missed</h2><p class="small">Winners the model gave the smallest chance before kickoff.</p>
+    <div class="card" style="padding:4px 10px"><table id="missed"></table></div>
+  </section>
+</main>
+<script src="common.js"></script>
+<script>
+nav("");
+const P = (x) => Math.round(x * 100) + "%";
+const wk = (x) => x.when || "Week " + x.w;
+const now = (y, cur) => (y === cur ? ' <span class="chip">This season</span>' : "");
+const team = (t, y, sub) => `<div class="team">${badge(t, 30)}<span><a href="team.html?t=${t}&y=${y}">${y} ${shortName(t, y)}</a>${sub ? `<small>${sub}</small>` : ""}</span></div>`;
+(async () => {
+  const R = await getJSON("records"), C = R.current;
+  const tbl = (id, head, rows) => { $("#" + id).innerHTML = `<tr><th></th>${head.map((h, i) => `<th${i ? ' class="num"' : ""}>${h}</th>`).join("")}</tr>` + rows.map((r, i) => `<tr${r.mine ? ' class="mine"' : ""}><td class="rk">${i + 1}</td>${r.cells.map((c, j) => `<td${j ? ' class="num"' : ""}>${c}</td>`).join("")}</tr>`).join(""); };
+  const gameRow = (x) => ({ cells: [team(x.t, x.y, `${wk(x)} &middot; ${x.where} ${shortName(x.opp, x.y)} &middot; ${x.res}` + now(x.y, C)), stamp(x.g)] });
+  tbl("best_games", ["Game", "Grade"], R.best_games.map(gameRow)); tbl("worst_games", ["Game", "Grade"], R.worst_games.map(gameRow));
+  const seasonRow = (x) => ({ cells: [team(x.t, x.y, x.rec + (x.done ? "" : " so far") + now(x.y, C)), stamp(x.g)] });
+  tbl("best_seasons", ["Season", "Avg. grade"], R.best_seasons.map(seasonRow)); tbl("worst_seasons", ["Season", "Avg. grade"], R.worst_seasons.map(seasonRow));
+  tbl("peaks", ["Team", "Rating"], R.peaks.map((x) => ({ cells: [team(x.t, x.y, "after " + x.after + now(x.y, C)), `<b>${x.r}</b>`] })));
+  tbl("streaks", ["Team", "Weeks"], R.streaks.map((x) => ({ cells: [team(x.t, x.y, `${x.frm} to ${x.to}` + (x.live ? " &middot; still going" : "") + now(x.y, C)), `<b>${x.n}</b>`] })));
+  const up = (x, extra) => team(x.win, x.y, `beat the ${shortName(x.lose, x.y)} ${x.score} &middot; ${wk(x)}` + now(x.y, C));
+  tbl("called", ["Game", "Model", "Vegas"], R.called.map((x) => ({ cells: [up(x), `<b>${P(x.model)}</b>`, P(x.vegas)] })));
+  tbl("missed", ["Game", "Model gave them"], R.missed.map((x) => ({ cells: [up(x), `<b>${P(x.model)}</b>`] })));
+  const show = (v) => { $$("#rtabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$("section[data-v]").forEach((s) => s.classList.toggle("hide", s.dataset.v !== v)); const u = new URL(location.href); u.searchParams.set("tab", v); history.replaceState(null, "", u); };
+  $$("#rtabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));
+  show(["games", "seasons", "upsets"].includes(new URLSearchParams(location.search).get("tab")) ? new URLSearchParams(location.search).get("tab") : "games");
+})();
+</script>
+</body></html>

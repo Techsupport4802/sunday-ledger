@@ -102,6 +102,25 @@ async def main():
                 if noted["season"] == cols[0]["season"]:
                     await pg.goto(BASE + f"index.html?season={noted['season']}&week={noted['week']}"); await pg.wait_for_selector("#tbl tr.click", timeout=8000)
                     await pg.click(f"#tbl tr.click[data-t={tm}]"); await check("rankings note", ".tnote", 1)
+            # playoff picture: this season's projection, both conferences, and a past season's bracket
+            await pg.goto(BASE + "playoffs.html"); await pg.wait_for_timeout(1500)
+            if await pg.is_visible("#proj"):
+                await check("playoff projection", "#seeds .seed", 6)
+                await pg.click("#conf button[data-c=NFC]"); await pg.wait_for_timeout(300); await check("playoff NFC", "#odds tr", 17)
+                opts = await pg.eval_on_selector_all("#week option", "o => o.map(x => x.value)")
+                if len(opts) > 1: await pg.select_option("#week", opts[0]); await pg.wait_for_timeout(300); await check("playoff earlier week", "#seeds .seed", 6)
+            for yy in ("2024", "2007"):
+                await pg.select_option("#season", yy); await pg.wait_for_timeout(1200); await check(f"bracket {yy}", "#rounds .game", 11)
+            # record book tabs
+            await pg.goto(BASE + "records.html"); await pg.wait_for_timeout(1200)
+            for tab, sel in (("games", "#best_games tr"), ("seasons", "#streaks tr"), ("upsets", "#missed tr")):
+                await pg.click(f"#rtabs button[data-v={tab}]"); await pg.wait_for_timeout(200); await check(f"records {tab}", sel, 10)
+            # follow a team: star on its page, then it shows on the front page; unfollow again
+            await pg.goto(BASE + "team.html?t=DET"); await pg.wait_for_timeout(900); await pg.click("#fol"); await pg.wait_for_timeout(200)
+            await pg.goto(BASE + "index.html"); await pg.wait_for_selector("#tbl tr.click", timeout=8000); await pg.wait_for_timeout(600); await check("your teams", "#yours .card", 1)
+            await pg.goto(BASE + "team.html?t=DET"); await pg.wait_for_timeout(900); await pg.click("#fol"); await pg.wait_for_timeout(200)
+            # picks scoreboard renders (with or without picks yet)
+            await pg.goto(BASE + "picks.html"); await pg.wait_for_timeout(1200); await check("picks scoreboard", "#vkpis .card", 4)
             # theme switch: flips, survives a reload, and team charts redraw without errors
             for page in ("index.html", "team.html?t=SEA"):
                 await pg.goto(BASE + page); await pg.wait_for_timeout(700)
@@ -114,7 +133,7 @@ async def main():
             # contrast: every bit of text on every page, in both themes, against what's actually behind it
             for th in ("light", "dark"):
                 await pg.evaluate(f"localStorage.setItem('sl_theme', '{th}')")
-                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "columns.html"):
+                for page in ("index.html", "index.html?view=grade", "index.html?view=odds", "team.html?t=SF", "team.html?t=PIT", "team.html?t=NYJ", "customize.html", "gut.html", "blind.html", "how.html", "picks.html", "columns.html", "playoffs.html", "playoffs.html?season=2024", "records.html", "records.html?tab=upsets"):
                     await pg.goto(BASE + page); await pg.wait_for_timeout(900)
                     if "index" in page: await pg.click("#tbl tr.click")
                     bad = await pg.evaluate(CONTRAST)

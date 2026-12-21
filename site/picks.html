@@ -8,7 +8,14 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>Pick log</h1>
+  <section id="vs">
+    <h1>Dante vs. the model</h1>
+    <p class="lead">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
+    <div class="kpis" id="vkpis"></div>
+    <p class="small" id="vnote"></p>
+    <div class="card" style="padding:4px 10px"><table id="vtbl"></table></div>
+  </section>
+  <h2>Pick log</h2>
   <p class="lead">Every pick the model has made since the site started, saved before kickoff and never edited. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
   <div class="kpis" id="kpis"></div>
   <p class="small" id="note"></p>
@@ -18,8 +25,30 @@
 <script src="common.js"></script>
 <script>
 nav("");
+const PICKER = "Dante"; // the name shown for the reader's picks
+async function versus(meta) {
+  let mine = []; try { mine = await getJSON("dante"); } catch (e) { /* no picks yet */ }
+  const live = Object.fromEntries(meta.live.map((g) => [g.id, g]));
+  const rows = mine.map((m) => { const [y, w, a, h] = m.id.split("_"); return { ...m, y: +y, w: +w, a, h, g: live[m.id] }; }).sort((x, z) => z.w - x.w || z.made.localeCompare(x.made));
+  const res = (r) => (r.g && r.g.S !== null && r.g.S !== 0.5 ? (r.g.S === 1 ? r.h : r.a) : null);
+  const done = rows.filter(res), me = done.filter((r) => r.pick === res(r)).length;
+  const mod = done.filter((r) => r.g).filter((r) => (r.g.p >= 0.5 ? r.h : r.a) === res(r)).length;
+  const veg = done.filter((r) => r.g?.line), vr = veg.filter((r) => (r.g.line > 0 ? r.h : r.a) === res(r)).length;
+  const rec = (x, n) => (n ? `${x}-${n - x}` : "-");
+  $("#vkpis").innerHTML = [[rec(me, done.length), PICKER], [rec(mod, done.length), "The model"], [rec(vr, veg.length), "Vegas favorites"], [rows.length - done.length, "Picks still to play"]]
+    .map(([v, l], i) => `<div class="card"${i === 0 ? ' style="border-color:var(--acc)"' : ""}><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");
+  $("#vnote").textContent = !rows.length ? "First picks are coming for Week 16." : done.length ? "Records count the same games for everyone." : "";
+  if (!rows.length) { $("#vtbl").closest(".card").classList.add("hide"); return; }
+  const nm = (t, y) => shortName(t, y);
+  $("#vtbl").innerHTML = `<tr><th>Week</th><th>Game</th><th>${PICKER}</th><th class="hide-sm">Model</th><th class="hide-sm">Vegas</th><th class="num">Result</th></tr>` + rows.map((r) => {
+    const win = res(r), g = r.g, mp = g ? (g.p >= 0.5 ? r.h : r.a) : null, vp = g?.line ? (g.line > 0 ? r.h : r.a) : null;
+    const mark = (t) => (win ? (t === win ? ' class="up"' : ' class="down"') : "");
+    return `<tr><td>${r.w}</td><td>${nm(r.a, r.y)} at ${nm(r.h, r.y)}${r.note ? `<small class="small" style="display:block">${mdi(r.note)}</small>` : ""}</td><td><b${mark(r.pick)}>${nm(r.pick, r.y)}</b>${mp ? `<small class="small show-sm" style="display:block">Model: ${nm(mp, r.y)}</small>` : ""}</td><td class="hide-sm">${mp ? `<span${mark(mp)}>${nm(mp, r.y)}</span> <span class="pct small">${Math.round(100 * Math.max(g.p, 1 - g.p))}%</span>` : '<span class="small">not logged yet</span>'}</td><td class="hide-sm">${vp ? `<span${mark(vp)}>${nm(vp, r.y)}</span>` : "-"}</td><td class="num">${g?.score ?? (win ? "" : "&ndash;")}</td></tr>`;
+  }).join("");
+}
 (async () => {
   const meta = await getJSON("meta"), L = meta.live.slice().reverse();
+  versus(meta).catch(showError);
   const done = L.filter((g) => g.S !== null && g.S !== 0.5), right = done.filter((g) => (g.p >= 0.5) === (g.S === 1)).length;
   const vg = done.filter((g) => g.line), vr = vg.filter((g) => (g.line > 0) === (g.S === 1)).length;
   const ll = done.reduce((s, g) => s - (g.S ? Math.log(g.p) : Math.log(1 - g.p)), 0) / Math.max(1, done.length);

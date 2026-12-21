@@ -77,10 +77,10 @@ function setTheme(t) {
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
 function nav(active) {
-  const pages = [["index.html", "Rankings", "Rankings"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
+  const pages = [["index.html", "Rankings", "Rankings"], ["playoffs.html", "Playoffs", "Playoffs"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${pages
     .map(([h, n, s, w]) => `<a href="${h}" class="${[h === active && "on", w].filter(Boolean).join(" ")}"><span class="long">${n}</span><span class="short">${s}</span></a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="picks.html">Pick log</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="playoffs.html">Playoffs</a><a href="picks.html">Dante vs. the model</a><a href="records.html">Record book</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
   $("#tog").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
   const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
 }
@@ -94,13 +94,32 @@ function md(src) {
     if (b.startsWith(">")) return `<blockquote>${inline(b.replace(/^>\s?/gm, ""))}</blockquote>`;
     return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`; }).join("");
 }
+const TEAM_DIV = Object.fromEntries(Object.entries({ "AFC East": "BUF MIA NE NYJ", "AFC North": "BAL CIN CLE PIT", "AFC South": "HOU IND JAX TEN", "AFC West": "DEN KC LV LAC",
+  "NFC East": "DAL NYG PHI WAS", "NFC North": "CHI DET GB MIN", "NFC South": "ATL CAR NO TB", "NFC West": "ARI LA SF SEA" }).flatMap(([d, ts]) => ts.split(" ").map((t) => [t, d])));
+// ---------- followed teams: saved in this browser only, no account ----------
+function follows() { const v = store.get("sl_follow"); return Array.isArray(v) ? v.filter((t) => TEAMS[t]) : []; }
+const isFollowed = (t) => follows().includes(t);
+function toggleFollow(t) { const f = follows(), i = f.indexOf(t); if (i >= 0) f.splice(i, 1); else f.push(t); store.set("sl_follow", f); dispatchEvent(new Event("followchange")); return i < 0; }
+const STAR = (on) => `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+function followButton(el, t) {
+  const draw = () => { const on = isFollowed(t); el.innerHTML = `${STAR(on)}<span>${on ? "Following" : "Follow"}</span>`; el.setAttribute("aria-pressed", on); el.title = on ? "Stop following" : "Follow this team: it shows up first on the front page"; };
+  el.classList.add("followbtn"); el.addEventListener("click", () => { toggleFollow(t); draw(); }); draw();
+}
+// ---------- newsletter signup (Buttondown, list "sundayledger") ----------
+function subscribeBox(el, line = "The column, in your inbox every week. Free.") {
+  if (!el) return;
+  el.innerHTML = `<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/sundayledger" method="post" target="_blank">
+    <div><div class="kick">The newsletter</div><p>${line}</p></div>
+    <div class="subrow"><label class="vh" for="sub_${el.id}">Email address</label><input type="email" name="email" id="sub_${el.id}" placeholder="you@example.com" required autocomplete="email"><input type="hidden" name="embed" value="1"><button class="btn acc" type="submit">Subscribe</button></div></form>`;
+  $("form", el).addEventListener("submit", (e) => { setTimeout(() => { $("form", el).innerHTML = `<div><div class="kick">The newsletter</div><p>Almost done: check your inbox to confirm.</p></div>`; }, 50); });
+}
 // ---------- team notes from the weekly column ----------
 const mdi = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
 async function getColumns() { try { return await getJSON("columns"); } catch (e) { return []; } }
 // a dropdown of all 32 teams (in that week's power order) that shows the chosen team's note
 function notePicker(el, col, snap) {
   const order = Object.keys(TEAMS).sort((a, b) => (snap?.teams[a] && snap?.teams[b] ? snap.teams[a][1] - snap.teams[b][1] : TEAMS[a][1].localeCompare(TEAMS[b][1])));
-  const saved = store.get("sl_team"), first = TEAMS[saved] ? saved : order[0];
+  const saved = store.get("sl_team"), first = TEAMS[saved] ? saved : follows()[0] || order[0];
   el.innerHTML = `<div class="notes"><div class="row" style="gap:10px"><label class="kick" for="np_${col.slug}">Team by team</label><select id="np_${col.slug}" aria-label="Pick a team">${order.map((t) => `<option value="${t}"${t === first ? " selected" : ""}>${snap?.teams[t] ? snap.teams[t][1] + ". " : ""}${shortName(t, col.season)}</option>`).join("")}</select></div><div class="note"></div></div>`;
   const sel = $("select", el), out = $(".note", el);
   const show = () => {

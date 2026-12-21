@@ -33,6 +33,8 @@ jobs:
         run: |
           python export_site.py
           python build_columns.py
+          python build_picks.py
+          python build_records.py
       - name: Check the data files
         run: python tests/check_data.py
       - name: Click through the whole site before publishing
@@ -46,5 +48,5 @@ jobs:
         run: |
           git config user.name "sunday-ledger-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/data pick_log.csv
+          git add site/data site/col-*.html pick_log.csv
           if git diff --cached --quiet; then echo "Nothing new"; else git commit -m "Update through $(date -u +%Y-%m-%d)" && git push; fi
