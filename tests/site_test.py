@@ -20,7 +20,7 @@ async def main():
             await pg.goto(BASE + "index.html"); await pg.wait_for_selector("#tbl tr.click", timeout=8000); await check("rankings load", "#tbl tr.click", 32)
             seasons = await pg.eval_on_selector_all("#season option", "o => o.map(x => x.value)")
             for y in seasons:
-                await pg.select_option("#season", y); await pg.wait_for_timeout(250)
+                await pg.select_option("#season", y); await pg.wait_for_function(f"location.search.includes('season={y}')", timeout=15000); await pg.wait_for_timeout(100)
                 weeks = await pg.eval_on_selector_all("#week option", "o => o.map(x => x.value)")
                 for wk in (weeks if y in (seasons[0], "2023") else [weeks[0], weeks[len(weeks) // 2], weeks[-1]]):
                     await pg.select_option("#week", wk)
