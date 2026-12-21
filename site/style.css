@@ -535,3 +535,48 @@ aside.side .about { font-size: 12.5px; line-height: 1.45; color: var(--mut); mar
 .hero-h h1 { color: #fff; margin: 6px 0 0; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
 @media (max-width: 560px) { .hero-h { left: 14px; right: 14px; bottom: 26px; } .lead-art .hero-h h1 { font-size: 21px; } .hero-h .kick { font-size: 10.5px; } }
 @media (prefers-reduced-motion: reduce) { .hero-h { transition: none; } .hero-h:hover { transform: none; } }
+
+/* ---------- density pass: tighter, more even spacing everywhere ---------- */
+main { max-width: 1220px; padding: 20px 28px 32px; }
+main.wide { max-width: 1320px; }
+h1 { font-size: 38px; margin-bottom: 8px; }
+h2 { font-size: 23px; margin: 28px 0 8px; padding-top: 12px; }
+h3 { font-size: 16.5px; }
+.lead { font-size: 16.5px; margin: 0 0 14px; }
+.card { padding: 14px; }
+th { padding: 7px 8px; } td { padding: 7px 8px; }
+td.num { font-size: 14.5px; }
+footer { margin-top: 28px; }
+.sitefoot .in { max-width: 1220px; padding: 14px 28px 26px; }
+.tabs { margin-bottom: 4px; }
+/* home */
+.ticker { margin: 0 0 16px; } .tk { padding: 6px 11px; min-width: 84px; }
+.front { gap: 28px; grid-template-columns: minmax(0, 1fr) 290px; }
+.front-rail { padding-left: 22px; }
+.hero { margin-bottom: 10px; }
+.lead-art .dek { font-size: 17px; margin: 0; }
+.front .lead-art .by { margin: 6px 0 4px; }
+.lead-art .more, .story .more { margin-top: 4px; }
+.latest { margin-top: 14px; padding-top: 10px; }
+.glance { padding: 7px 0; grid-template-columns: 150px minmax(0, 1fr); }
+table.mini td { padding: 5px 2px; font-size: 14px; }
+.rail-h { margin-bottom: 2px; } .front-rail .small { margin: 6px 0 0; font-size: 12.5px; }
+.front-rail .rail-h[style] { margin-top: 16px !important; }
+h2.hsm { font-size: 18px; margin-top: 22px; }
+.tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.tiles .tile { padding: 9px 12px; } .tile b { font-size: 15px; }
+#sub1 .card, .subscribe { margin-top: 18px; }
+.yours { margin-top: 18px; }
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { main { padding: 14px 14px 28px; } h1 { font-size: 30px; } h2 { font-size: 21px; margin-top: 24px; } .tiles { grid-template-columns: 1fr 1fr; } .ticker { margin: -4px -14px 14px; } }
+footer.sitefoot { margin-top: 8px; padding-top: 0; }
+.sitefoot .in { padding: 10px 28px; } .sitefoot .in.teams { padding-top: 16px; } .sitefoot .in:last-child { padding-bottom: 22px; }
+.glance .small { margin-top: 0; } .glance .gl-h { line-height: 1.35; }
+.hero .photo > a.gie-single { font-size: 11px; color: #9aa3ad; display: inline-block; padding: 6px 10px; }
+.btn { padding: 8px 14px; font-size: 14.5px; }
+.rk { font-size: 18px; width: 34px; }
+.team .tn { display: flex; align-items: baseline; gap: 8px; } .team .tn small { display: inline; font-size: 12px; }
+.track { height: 8px; }
+.charts2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
+.charts2 > section.hide { display: none; } .charts2:has(> section.hide) { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .charts2 { grid-template-columns: 1fr; } }

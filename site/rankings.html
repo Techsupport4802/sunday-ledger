@@ -42,7 +42,7 @@ function draw() {
   const T = Object.entries(snap.teams).map(([t, v]) => ({ t, power: v[0], prank: v[1], grade: v[2], grank: v[3], w: v[4], l: v[5], ti: v[6], pp: prev?.teams[t]?.[1], gp: prev?.teams[t]?.[3] }));
   const recS = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`;
   const head = (cols) => `<tr><th></th><th>Team</th>${cols}</tr>`;
-  const teamCell = (t) => `<td><div class="team">${badge(t.t, 34)}<div><a href="team.html?t=${t.t}&y=${season}" onclick="event.stopPropagation()" style="text-decoration:none">${shortName(t.t, season)}</a><small>${recS(t)}</small></div></div></td>`;
+  const teamCell = (t) => `<td><div class="team">${badge(t.t, 28)}<div class="tn"><a href="team.html?t=${t.t}&y=${season}" onclick="event.stopPropagation()" style="text-decoration:none">${shortName(t.t, season)}</a><small>${recS(t)}</small></div></div></td>`;
   let html;
   {
     const pw = view === "power", rows = T.slice().sort((a, b) => pw ? a.prank - b.prank : a.grank - b.grank);

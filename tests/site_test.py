@@ -86,7 +86,7 @@ async def click_through(b, nm, kw):
     await pg.goto(BASE + "index.html"); await pg.wait_for_selector("#ticker .tk", timeout=8000); await pg.wait_for_timeout(500)
     await check("front page games", "#ticker .tk", 1); await check("front page top 5", "#top10 tr", 5)
     if len((await pg.inner_text("#story h1")).strip()) < 10: problems.append(f"{nm}: front page headline is empty")
-    await check("front page story", "#story .side .card", 1)
+    await check("front page story", "#latest .glance", 1)
     # columns: the archive, and the newest column if there is one
     await pg.goto(BASE + "columns.html"); await pg.wait_for_timeout(600); await check("columns page")
     first = await pg.query_selector(".arch h3 a")
