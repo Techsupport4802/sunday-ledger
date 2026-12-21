@@ -8,23 +8,23 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <section id="vs">
-    <h1>Dante vs. the model</h1>
-    <p class="lead">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
-    <div class="kpis" id="vkpis"></div>
-    <p class="small" id="vnote"></p>
-    <div class="card" style="padding:4px 10px"><table id="vtbl"></table></div>
-  </section>
-  <h2>Pick log</h2>
+  <h1>Pick log</h1>
   <p class="lead">Every pick the model has made since the site started, saved before kickoff and never edited. If a starting quarterback changes after a pick is logged, the pick stays as it was.</p>
   <div class="kpis" id="kpis"></div>
   <p class="small" id="note"></p>
   <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
   <p class="small">Want the longer track record? The <a href="index.html#acc">rankings page</a> has every season since 2019, picked as if each week were live.</p>
+  <section id="vs">
+    <h2>Dante vs. the model</h2>
+    <p class="lead">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
+    <div class="kpis" id="vkpis"></div>
+    <p class="small" id="vnote"></p>
+    <div class="card" style="padding:4px 10px"><table id="vtbl"></table></div>
+  </section>
 </main>
 <script src="common.js"></script>
 <script>
-nav("");
+nav("picks.html");
 const PICKER = "Dante"; // the name shown for the reader's picks
 async function versus(meta) {
   let mine = []; try { mine = await getJSON("dante"); } catch (e) { /* no picks yet */ }

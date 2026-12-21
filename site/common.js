@@ -77,10 +77,10 @@ function setTheme(t) {
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
 function nav(active) {
-  const pages = [["index.html", "Rankings", "Rankings"], ["playoffs.html", "Playoffs", "Playoffs"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
+  const pages = [["index.html", "Rankings", "Rankings"], ["playoffs.html", "Playoffs", "Playoffs"], ["picks.html", "Pick log", "Picks"], ["customize.html", "Build your model", "Build"], ["gut.html", "Gut check", "Gut"], ["blind.html", "Blind test", "Blind"], ["columns.html", "Columns", "Columns"], ["how.html", "How it works", "How", "wide"]];
   document.body.insertAdjacentHTML("afterbegin", `<header class="top"><div class="in"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a><nav class="menu">${pages
     .map(([h, n, s, w]) => `<a href="${h}" class="${[h === active && "on", w].filter(Boolean).join(" ")}"><span class="long">${n}</span><span class="short">${s}</span></a>`).join("")}</nav><button class="tog" id="tog" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></div></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="playoffs.html">Playoffs</a><a href="picks.html">Dante vs. the model</a><a href="records.html">Record book</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in"><img src="favicon.svg" alt=""><a href="index.html">Rankings</a><a href="columns.html">Columns</a><a href="playoffs.html">Playoffs</a><a href="picks.html">Pick log</a><a href="records.html">Record book</a><a href="how.html">How it works</a><a href="customize.html">Build your model</a></div></footer>`);
   $("#tog").addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
   const hh = () => document.documentElement.style.setProperty("--hh", $("header.top").offsetHeight + "px"); hh(); addEventListener("resize", hh);
 }
