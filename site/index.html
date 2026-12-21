@@ -20,6 +20,7 @@
   <p class="small" id="explain"></p>
   <div class="card" style="padding:4px 10px"><table id="tbl"></table></div>
   <p class="small" id="rebuilt"></p>
+  <p class="small hide" id="shareimg"><a href="share/rankings-latest.png" download="sunday-ledger-top-10.png">Download this week's top 10 as an image</a>, sized for Instagram and X.</p>
   <div id="sub1"></div>
   <footer id="foot"></footer>
 </main>
@@ -64,6 +65,7 @@ function draw() {
   }
   $("#tbl").innerHTML = html;
   $$("#tbl tr.click").forEach((r) => r.addEventListener("click", () => { const t = r.dataset.t; open.has(t) ? open.delete(t) : open.add(t); draw(); }));
+  $("#shareimg").classList.toggle("hide", !cur || view !== "power");
   $("#rebuilt").textContent = cur ? "" : "Past weeks are rebuilt from the data using only games played by then. They weren't saved at the time, except the logged picks.";
   history.replaceState(null, "", `?view=${view}&season=${season}&week=${snap.w}`);
 }
@@ -119,7 +121,7 @@ async function story() {
     const f = follows(); $("#yours").classList.toggle("hide", !f.length); if (!f.length) return;
     $("#yours").innerHTML = `<h2 style="border:0;margin:0 0 10px;padding:0">Your teams</h2><div class="grid">${f.map((t) => {
       const v = now.teams[t], d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, tm = S0.teams.find((x) => x.t === t), nx = tm?.upcoming?.[0], o = now.odds?.[t], note = col?.notes?.[t];
-      return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note)}</p>` : ""}${nx ? `<div class="small">Next: ${nx[1].slice(0, 2)} ${shortName(nx[1].slice(3), meta.current)}, ${new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
+      return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note)}</p>` : ""}${nx ? `<div class="small">Next: <a href="matchup.html?${nx[1].startsWith("at") ? `a=${t}&h=${nx[1].slice(3)}` : `a=${nx[1].slice(3)}&h=${t}`}">${nx[1].slice(0, 2)} ${shortName(nx[1].slice(3), meta.current)}</a>, ${new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
     }).join("")}</div>`;
   };
   yours(); addEventListener("followchange", yours);

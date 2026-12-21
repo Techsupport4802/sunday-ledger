@@ -222,6 +222,22 @@ tr.mine td { background: color-mix(in srgb, var(--acc) 9%, transparent); }
 .fold summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg); margin: -4px 0 0 4px; transition: transform .15s; }
 .fold[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
 .fold summary:hover { border-color: var(--mut); }
+.stakes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.stake { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; text-decoration: none; color: inherit; }
+.stake:hover { border-color: var(--mut); color: inherit; }
+.stake .sw { display: flex; gap: 14px; text-align: right; }
+.stake .sw b { display: block; font: 700 18px var(--mono); }
+.stake .sw small { font-size: 12px; color: var(--mut); }
+.stake.mine { border-color: var(--acc); }
+/* matchup */
+.mu-odds { padding: 16px; margin-top: 8px; }
+.mu-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mu-side { display: flex; align-items: center; gap: 10px; } .mu-side.r { flex-direction: row-reverse; text-align: right; }
+.mu-nm { font: 800 18px var(--display); font-stretch: 88%; } .mu-p { font: 900 34px/1 var(--display); font-stretch: 80%; }
+.mu-mid { text-align: center; }
+.mu-bar { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 14px; gap: 2px; } .mu-bar i { display: block; height: 100%; }
+table.mu td, table.mu td.num { font: 500 15.5px var(--sans); } table.mu td.lbl { text-align: center; color: var(--mut); font-size: 13.5px; }
+table.mu td small { color: var(--mut); font-size: 12.5px; } table.mu td.best { color: var(--good); font-weight: 700; }
 /* follow */
 .followbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 8px; padding: 7px 12px; font: 700 14.5px var(--sans); cursor: pointer; }
 .followbtn[aria-pressed="true"] { background: currentColor; } .followbtn[aria-pressed="true"] span, .followbtn[aria-pressed="true"] svg { color: var(--tc1, var(--bg)); }

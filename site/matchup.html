@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sunday Ledger: matchup</title>
+<meta name="description" content="An NFL matchup side by side: power ratings, season grades, form, playoff stakes, and where the model and Vegas disagree.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <div class="kick" id="kick">&nbsp;</div>
+  <h1 id="title">&nbsp;</h1>
+  <div class="card mu-odds" id="odds"></div>
+  <p class="small" id="vegas"></p>
+  <div class="card" style="padding:4px 10px;margin-top:18px"><table class="mu" id="cmp"></table></div>
+  <div class="grid2" id="notes" style="margin-top:18px"></div>
+  <p class="small" id="foot" style="margin-top:18px"></p>
+</main>
+<script src="common.js"></script>
+<script>
+nav("picks.html");
+const q = new URLSearchParams(location.search);
+const P = (x) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : Math.round(x * 100) + "%");
+const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the spread
+(async () => {
+  const [meta, K] = await Promise.all([getJSON("meta"), getJSON("kickoffs").catch(() => ({}))]);
+  let id = q.get("g"), a = (q.get("a") || "").toUpperCase(), h = (q.get("h") || "").toUpperCase();
+  if (id) [, , a, h] = id.split("_");
+  if (!TEAMS[a] || !TEAMS[h]) { $("#title").textContent = "Matchup not found"; return; }
+  if (!id) {   // the next meeting of these two, or the most recent one
+    const ids = Object.keys(K).filter((k) => k.endsWith(`_${a}_${h}`)).sort((x, y) => K[x].localeCompare(K[y]));
+    id = ids.find((k) => new Date(K[k]) > Date.now()) || ids.at(-1) || null;
+  }
+  const y = id ? +id.split("_")[0] : meta.current, wk = id ? +id.split("_")[1] : null;
+  const [W, S, cols] = await Promise.all([getJSON(`weeks_${y}`), getJSON(`season_${y}`), getColumns()]);
+  const snap = W.weeks.at(-1), info = Object.fromEntries(S.teams.map((t) => [t.t, t])), A = info[a], H = info[h], live = meta.live.find((g) => g.id === id);
+  const ra = snap.teams[a], rh = snap.teams[h];
+  const p = live ? live.p : 1 / (1 + 10 ** (-(rh[0] - ra[0] + meta.params.hfa) / 400));
+  const kick = id && K[id] ? new Date(K[id]) : null, played = live && live.S !== null;
+  document.title = `${shortName(a, y)} at ${shortName(h, y)} | The Sunday Ledger`;
+  $("#kick").textContent = [wk && (wk > 18 ? "Playoffs" : `Week ${wk}`), kick && kick.toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })].filter(Boolean).join(" \u00b7 ");
+  $("#title").textContent = `${shortName(a, y)} at ${shortName(h, y)}`;
+  const side = (t, x, right) => `<div class="mu-side${right ? " r" : ""}">${badge(t, 44)}<div><div class="mu-nm">${shortName(t, y)}</div><div class="mu-p">${P(x)}</div></div></div>`;
+  $("#odds").innerHTML = `<div class="mu-row">${side(a, 1 - p)}<div class="mu-mid small">${played ? `Final: ${live.score}` : "Model's chance"}</div>${side(h, p, true)}</div>
+    <div class="mu-bar"><i style="width:${(1 - p) * 100}%;background:${teamLine(a)}"></i><i style="width:${p * 100}%;background:${teamLine(h)}"></i></div>`;
+  if (live && live.line) {
+    const v = vegasP(live.line), fav = live.line > 0 ? h : a, gap = Math.round((p - v) * 100);
+    $("#vegas").innerHTML = `Vegas has the ${shortName(fav, y)} by ${Math.abs(live.line)}, about ${P(live.line > 0 ? v : 1 - v)} to win. ` +
+      (Math.abs(gap) >= 5 ? `<b>The model is ${Math.abs(gap)} points higher on the ${shortName(gap > 0 ? h : a, y)} than Vegas.</b>` : "The model and Vegas are close on this one.");
+  } else $("#vegas").textContent = live ? "" : "The model's official pick for this game is logged Tuesday morning; this is its current lean.";
+  const iw = snap.ifwin || {}, od = snap.odds || {};
+  const rec = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`, sgn = (x) => fmt(x, 1, true);
+  const rows = [
+    ["Power rating", `${ra[0]} <small>(${ord(ra[1])})</small>`, `${rh[0]} <small>(${ord(rh[1])})</small>`, ra[0], rh[0]],
+    ["Season grade", `${stamp(ra[2], true)} <small>(${ord(ra[3])})</small>`, `${stamp(rh[2], true)} <small>(${ord(rh[3])})</small>`, ra[2], rh[2]],
+    ["Record", rec(A), rec(H)],
+    ["Point margin per game", sgn(A.pd), sgn(H.pd), A.pd, H.pd],
+    ["Last 4 games, margin", sgn(A.last4), sgn(H.last4), A.last4, H.last4],
+    ["Against winning teams", `${A.qw}-${A.qg - A.qw}`, `${H.qw}-${H.qg - H.qw}`],
+    ["One-score games", `${A.ow}-${A.ol}`, `${H.ow}-${H.ol}`],
+    ["Schedule strength", ord(A.sosr) + " hardest", ord(H.sosr) + " hardest"],
+    ["Expected starter", A.qb || "?", H.qb || "?"],
+  ];
+  if (od[a] && od[h]) rows.push(["Playoff chances", P(od[a][0]), P(od[h][0])]);
+  if (iw[a] && iw[h] && iw[a][2] === h) rows.push(["With a win / a loss", `${P(iw[a][0])} / ${P(iw[a][1])}`, `${P(iw[h][0])} / ${P(iw[h][1])}`]);
+  $("#cmp").innerHTML = `<tr><th class="num">${shortName(a, y)}</th><th style="text-align:center"></th><th>${shortName(h, y)}</th></tr>` + rows.map(([k, x, z, nx, nz]) => {
+    const bx = nx !== undefined && nx > nz ? " best" : "", bz = nz !== undefined && nz > nx ? " best" : "";
+    return `<tr><td class="num${bx}">${x}</td><td class="lbl">${k}</td><td class="${bz.trim()}">${z}</td></tr>`; }).join("");
+  const met = A.games.filter((g) => g[2].slice(3) === h);
+  const lastCol = cols.find((c) => c.season === y && (c.notes?.[a] || c.notes?.[h]));
+  $("#notes").innerHTML = [a, h].map((t) => { const T = info[t];
+    return `<div class="card"><a class="team" href="team.html?t=${t}&y=${y}" style="text-decoration:none">${badge(t, 30)}<span>${fullName(t, y)}<small>${T.div}</small></span></a>
+      <p class="small" style="margin:10px 0 4px">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
+      ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t])}</div>` : ""}</div>`; }).join("");
+  $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${shortName(a, y)} ${g[2].slice(0, 2)} ${shortName(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number. <a href="picks.html">All of this week's picks</a>.`;
+})().catch(showError);
+</script>
+</body></html>

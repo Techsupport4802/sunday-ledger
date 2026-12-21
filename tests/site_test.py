@@ -111,6 +111,12 @@ async def main():
                 if len(opts) > 1: await pg.select_option("#week", opts[0]); await pg.wait_for_timeout(300); await check("playoff earlier week", "#seeds .seed", 6)
             for yy in ("2024", "2007"):
                 await pg.select_option("#season", yy); await pg.wait_for_timeout(1200); await check(f"bracket {yy}", "#rounds .game", 11)
+            # What's at stake and a matchup page
+            await pg.goto(BASE + "playoffs.html"); await pg.wait_for_timeout(1500)
+            first = await pg.query_selector("#stakes a.stake")
+            if first:
+                await first.click(); await pg.wait_for_timeout(1500); await check("matchup from stakes", "#cmp tr", 8)
+            await pg.goto(BASE + "matchup.html?g=2025_01_DAL_PHI"); await pg.wait_for_timeout(1200); await check("matchup past game", "#cmp tr", 8)
             # record book tabs
             await pg.goto(BASE + "records.html"); await pg.wait_for_timeout(1200)
             for tab, sel in (("games", "#best_games tr"), ("seasons", "#streaks tr"), ("upsets", "#missed tr")):

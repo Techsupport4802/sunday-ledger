@@ -70,7 +70,7 @@ async function draw() {
     $("#oddsnote").textContent = `Chance to make the playoffs after each week. Latest: ${pct(l[1])} to make it and ${pct(l[2])} to win the Super Bowl.`;
   }
   $("#upSec").classList.toggle("hide", !me.upcoming?.length);
-  $("#up").innerHTML = (me.upcoming || []).map(([w, o, date, p]) => `<tr><td class="small">Wk ${w}</td><td><div class="team">${badge(o.slice(3), 26)}${o.slice(0, 3)}${shortName(o.slice(3), season)}</div></td><td class="small hide-sm">${date}</td><td class="num"><b>${Math.round(p * 100)}%</b></td></tr>`).join("");
+  $("#up").innerHTML = (me.upcoming || []).map(([w, o, date, p]) => `<tr><td class="small">Wk ${w}</td><td><div class="team">${badge(o.slice(3), 26)}<a href="matchup.html?${o.startsWith("at") ? `a=${t}&h=${o.slice(3)}` : `a=${o.slice(3)}&h=${t}`}">${o.slice(0, 3)}${shortName(o.slice(3), season)}</a></div></td><td class="small hide-sm">${date}</td><td class="num"><b>${Math.round(p * 100)}%</b></td></tr>`).join("");
   $("#games").innerHTML = `<tr><th>Week</th><th>Opponent</th><th class="num">Result</th><th class="num">Grade</th></tr>` + me.games.map((g) => {
     const o = g[2].replace(/^(vs|at) /, "");
     return `<tr><td class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</td><td><div class="team">${badge(o, 26)}${g[2].slice(0, 3)}${shortName(o, season)}</div></td><td class="num" style="white-space:nowrap">${g[3]}</td><td class="num">${stamp(g[4], true)}</td></tr>`;

@@ -33,6 +33,7 @@ def sim_odds(teams, rating, hfa, played, remaining, y, rng, detail=False):
         p = 1 / (1 + 10 ** (-(Rn[:, H] - Rn[:, A] + off) / 400)); hw = rng.random(p.shape) < p
         np.add.at(wins.T, H, hw.T); np.add.at(wins.T, A, (~hw).T)
     score = wins + rng.random((N, n)) * 0.01
+    made = np.zeros((N, n), bool)   # who made the playoffs in each simulation
     nseed = 7 if y >= 2020 else 6
     res = {k: np.zeros(n) for k in ("playoffs", "division", "bye", "conf", "title", "divround", "confgame")}
     seedc = np.zeros((n, nseed))   # how often each team lands each seed
@@ -46,6 +47,7 @@ def sim_odds(teams, rating, hfa, played, remaining, y, rng, detail=False):
         wild = np.argsort(-sc, 1)[:, :nseed - 4]; seeds = np.concatenate([winners, wild], 1)   # N x nseed, team index by seed
         for k, arr in (("playoffs", seeds), ("division", winners)): np.add.at(res[k], arr.ravel(), 1)
         for k in range(nseed): np.add.at(seedc[:, k], seeds[:, k], 1)
+        np.put_along_axis(made, seeds, True, 1)
         nb = 1 if nseed == 7 else 2; np.add.at(res["bye"], seeds[:, :nb].ravel(), 1)
         def game(sa, sb, neutral=False):    # sa, sb: seed numbers (0-based); lower seed number hosts
             ta = np.take_along_axis(seeds, sa[:, None], 1)[:, 0]; tb = np.take_along_axis(seeds, sb[:, None], 1)[:, 0]
@@ -63,7 +65,13 @@ def sim_odds(teams, rating, hfa, played, remaining, y, rng, detail=False):
     np.add.at(res["title"], np.where(rng.random(N) < pa, a, c), 1)
     odds = {t: [round(float(res[k][ix[t]] / N), 3) for k in ("playoffs", "division", "bye", "conf", "title")] for t in T}
     if not detail: return odds
-    return odds, dict(seeds={t: [round(float(x / N), 3) for x in seedc[ix[t]]] for t in T},
+    ifwin = {}   # each team's playoff chance if it wins / loses its next game
+    if len(remaining):
+        for j, (h, a, _) in enumerate(remaining):
+            for t, won in ((h, hw[:, j]), (a, ~hw[:, j])):
+                if t in ifwin or not won.any() or won.all(): continue
+                ifwin[t] = [round(float(made[won, ix[t]].mean()), 3), round(float(made[~won, ix[t]].mean()), 3), a if t == h else h, t == h]
+    return odds, dict(ifwin=ifwin, seeds={t: [round(float(x / N), 3) for x in seedc[ix[t]]] for t in T},
                       rounds={t: [round(float(res[k][ix[t]] / N), 3) for k in ("playoffs", "divround", "confgame", "conf", "title")] for t in T})
 
 def season_weeks(d, b, cq, y, grades_fn, rng, odds=True, detail=False):

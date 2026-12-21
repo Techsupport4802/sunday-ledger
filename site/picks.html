@@ -13,7 +13,7 @@
   <div class="tabs" id="ptabs" style="margin-bottom:8px"><button data-v="week"><span class="lg">This week</span><span class="sm">Week</span></button><button data-v="log"><span class="lg">Pick log</span><span class="sm">Log</span></button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
   <section data-v="week">
     <h2 style="border:0;margin-top:14px;padding:0">This week's picks</h2>
-    <p class="small">The model's chance next to what the betting line implies.</p>
+    <p class="small">The model's chance next to what the betting line implies. Tap a game for the full matchup.</p>
     <div class="card" style="padding:4px 10px"><table id="picks"></table></div>
     <p class="small hide" id="nopicks">Next week's picks are logged Tuesday morning, after Monday night's game.</p>
   </section>
@@ -78,7 +78,8 @@ async function versus(meta) {
   versus(meta).catch(showError);
   // this week
   const nm = (n) => { const t = Object.keys(meta.names).find((k) => meta.names[k] === n); return t ? badge(t, 22) + " " + n : n; };
-  $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => `<tr><td>${p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`).join("");
+  $("#picks").innerHTML = `<tr><th>Game</th><th>Pick</th><th class="num">Model</th><th class="num">Vegas</th></tr>` + meta.picks.map((p) => { const code = (n) => Object.keys(meta.names).find((k) => meta.names[k] === n), [an, hn] = p.game.split(" at "), href = code(an) && code(hn) ? `matchup.html?a=${code(an)}&h=${code(hn)}` : null;
+    return `<tr><td>${href ? `<a href="${href}">${p.game}</a>` : p.game}<br><span class="small">${p.quarterbacks}</span></td><td><div class="team" style="font-weight:600">${nm(p.pick)}</div></td><td class="num"><b>${p.model}%</b></td><td class="num">${p.market}%</td></tr>`; }).join("");
   $("#picks").closest(".card").classList.toggle("hide", !meta.picks.length); $("#nopicks").classList.toggle("hide", meta.picks.length > 0);
   // track record
   const bt = meta.backtest, tot = (k) => bt.reduce((s, r) => s + r[k] * r.games, 0) / bt.reduce((s, r) => s + r.games, 0);

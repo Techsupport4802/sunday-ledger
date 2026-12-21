@@ -7,6 +7,8 @@ Writes out/brief_<season>_w<week>.md and prints it. Every number comes from site
 so anything quoted from here matches what the site shows.
 """
 import json, sys, os
+PLAYOFFS = "--playoffs" in sys.argv
+sys.argv = [a for a in sys.argv if a != "--playoffs"]
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "data")
 load = lambda n: json.load(open(os.path.join(D, n + ".json")))
@@ -137,6 +139,30 @@ for t, v in T:
         o = odds_now[t][0]; bits.append(f"playoffs {o:.0%}" + (f" (was {po_[t][0]:.0%})" if po_ and abs(o - po_[t][0]) >= 0.03 else ""))
     P("- " + "; ".join(bits))
 P("\nTeam codes for the notes: " + " ".join(sorted(now["teams"])))
+
+# playoff preview: every projected playoff team by seed, with the facts for a preview column
+if PLAYOFFS:
+    snap = next((w for w in reversed(weeks[: wi + 1]) if w.get("seeds")), None)
+    info = {tm["t"]: tm for tm in S["teams"]}
+    DIVS = {"AFC": "BUF MIA NE NYJ BAL CIN CLE PIT HOU IND JAX TEN DEN KC LV LAC", "NFC": "DAL NYG PHI WAS CHI DET GB MIN ATL CAR NO TB ARI LA SF SEA"}
+    if not snap:
+        P("\n## Playoff preview\nNo seed projections for this season yet.")
+    else:
+        P(f"\n## Playoff preview (projected seeds after {snap['label']})")
+        P("Most likely seeding from 10,000 simulations. Rounds: make it / reach the divisional round / reach the conference game / win the conference / win it all.")
+        for conf, ts in DIVS.items():
+            ts = ts.split(); cells = sorted(((snap["seeds"][t][k], t, k) for t in ts for k in range(len(snap["seeds"][t]))), reverse=True)
+            seed, usedT, usedS = {}, set(), set()
+            for p, t, k in cells:
+                if t in usedT or k in usedS: continue
+                seed[k] = (t, p); usedT.add(t); usedS.add(k)
+            P(f"\n### {conf}")
+            for k in sorted(seed):
+                t, p = seed[k]; v = snap["teams"][t]; r = snap["rounds"][t]; T = info[t]
+                P(f"- {k + 1}. {nm(t)} ({t}), {rec(v)}: power {v[0]} ({v[1]}), season grade {v[2]:+.2f} ({v[3]}); {p:.0%} to land this seed")
+                P(f"  rounds {r[0]:.0%} / {r[1]:.0%} / {r[2]:.0%} / {r[3]:.0%} / {r[4]:.0%}; last 4 margin {T['last4']:+.1f}; one-score games {T['ow']}-{T['ol']}; vs winning teams {T['qw']}-{T['qg'] - T['qw']}; QB {T['qb']}")
+                P(f"  best game {T['best']}; worst game {T['worst']}")
+        P("\nTemplate: site/columns/_playoffs_template.md")
 
 # record book: anything from this week, or this season, that made a list
 try:
