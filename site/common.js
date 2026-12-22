@@ -77,7 +77,7 @@ function setTheme(t) {
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "dark" ? "#0e1116" : "#ffffff";
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
-const MENU = [["rankings.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Columns"], ["customize.html", "Play"]];
+const MENU = [["rankings.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Writing"], ["customize.html", "Play"]];
 const MENU_OF = { "records.html": "rankings.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
 function nav(active) {
   const on = MENU_OF[active] || active;
@@ -220,6 +220,56 @@ function subscribeBox(el, line = "The column, in your inbox every week. Free.") 
 // ---------- team notes from the weekly column ----------
 const mdi = (x, link = false, y = null) => md(x, link, y).replace(/^<p>|<\/p>$/g, "");
 async function getColumns() { try { return await getJSON("columns"); } catch (e) { return []; } }
+// ---------- articles: every piece of writing, the weekly column included ----------
+const artKick = (c) => c.type === "column" || !c.type ? `The column &middot; Week ${c.week}` : `${c.label} &middot; ${new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+const artUrl = (c) => (c.draft ? `preview-${c.token}.html` : `col-${c.slug}.html`);
+// turns an article's markdown into HTML: Getty codes in the text become photos, {{...}} lines become live graphics
+function renderArticle(el, body, y) {
+  const photos = [];
+  const src = body.split(/\n\s*\n/).map((p) => { const t = p.trim();
+    if (t.startsWith("<a id=") && t.includes("gettyimages.com")) { photos.push(t); return `{{photo ${photos.length - 1}}}`; }
+    return p; }).join("\n\n");
+  el.innerHTML = md(src, true, y).replace(/<p>\{\{\s*(photo|rating|odds|matchup|top)\s+([^}]*)\}\}<\/p>/g, (m, k, a) =>
+    k === "photo" ? `<div class="photo inline" data-ph="${+a}"></div>` : `<div class="emb" data-k="${k}" data-a="${a.trim().toUpperCase()}"></div>`);
+  el.querySelectorAll("[data-ph]").forEach((d) => photoEmbed(d, photos[+d.dataset.ph]));
+  hydrateEmbeds(el).catch(() => {});
+}
+const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+const winP = (rh, ra, hfa) => 1 / (1 + 10 ** (-(rh - ra + hfa) / 400));
+const pctTxt = (x) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : Math.round(x * 100) + "%");
+// a small line chart: points [{x, y}], y range [lo, hi]
+function sparkSVG(pts, lo, hi, color, fmtY, mid) {
+  const W = 600, H = 150, l = 40, r = 12, t = 12, b = 22, X = (i) => l + (i / Math.max(1, pts.length - 1)) * (W - l - r), Y = (v) => t + (1 - (v - lo) / (hi - lo)) * (H - t - b);
+  const ticks = [lo, mid ?? (lo + hi) / 2, hi];
+  return `<svg viewBox="0 0 ${W} ${H}" class="spark" role="img">${ticks.map((v) => `<line x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}" class="${v === mid ? "zl" : "gl"}"/><text x="${l - 6}" y="${Y(v) + 4}" text-anchor="end" class="ax">${fmtY(v)}</text>`).join("")}
+    <polyline points="${pts.map((p, i) => `${X(i)},${Y(p.y)}`).join(" ")}" style="fill:none;stroke:${color};stroke-width:2.5;stroke-linejoin:round"/>
+    ${pts.map((p, i) => `<circle cx="${X(i)}" cy="${Y(p.y)}" r="2.6" style="fill:${color}"/>`).join("")}
+    ${pts.map((p, i) => (i % Math.ceil(pts.length / 9) === 0 || i === pts.length - 1 ? `<text x="${X(i)}" y="${H - 5}" text-anchor="middle" class="ax">${p.x}</text>` : "")).join("")}</svg>`;
+}
+// fills every live graphic inside el with the latest numbers
+async function hydrateEmbeds(el) {
+  const E = [...el.querySelectorAll(".emb")]; if (!E.length) return;
+  const meta = await getJSON("meta"), y = meta.current, W = (await getJSON(`weeks_${y}`)).weeks, now = W.at(-1), snap = [...W].reverse().find((w) => w.odds), K = await kickoffs();
+  const live = `<span class="emb-live">Live &middot; updates every week</span>`;
+  for (const d of E) {
+    const k = d.dataset.k, A = d.dataset.a.split(/\s+/);
+    try {
+      if (k === "rating") { const t = A[0], pts = W.filter((w) => w.teams[t]).map((w) => ({ x: w.w, y: w.teams[t][0] })), v = now.teams[t];
+        const lo = Math.min(1400, ...pts.map((p) => p.y)) - 10, hi = Math.max(1600, ...pts.map((p) => p.y)) + 10;
+        d.innerHTML = `<div class="emb-h">${badge(t, 26)}<div><b>${tl(t, y, TEAMS[t][0] + " " + TEAMS[t][1])} power rating</b><span class="small">${v[0]}, ${ordinal(v[1])} in the NFL &middot; ${fmt(ptsVsAvg(v[0]), 1, true)} points vs. an average team</span></div>${live}</div>${sparkSVG(pts, lo, hi, teamLine(t), (x) => Math.round(x), 1500)}<p class="small">By week, ${y} season. 1500 is average.</p>`; }
+      else if (k === "odds") { const t = A[0], o = snap.odds[t], pts = W.filter((w) => w.odds && w.odds[t]).map((w) => ({ x: w.w, y: w.odds[t][0] }));
+        d.innerHTML = `<div class="emb-h">${badge(t, 26)}<div><b>${tl(t, y, TEAMS[t][0] + " " + TEAMS[t][1])} playoff chances</b><span class="small">From 10,000 simulations of the rest of the season</span></div>${live}</div>
+          <div class="emb-stats">${[["Make the playoffs", o[0]], ["Win the division", o[1]], ["First-round bye", o[2]], ["Reach the Super Bowl", o[3]], ["Win it", o[4]]].map(([l, v]) => `<div><b>${pctTxt(v)}</b><span>${l}</span></div>`).join("")}</div>
+          ${pts.length > 2 ? sparkSVG(pts, 0, 1, teamLine(t), (x) => Math.round(x * 100) + "%") : ""}`; }
+      else if (k === "matchup") { const [a, h] = A, R = (t) => now.teams[t][0], f = findKick(K, y, a, h), BD = f ? await getJSON(`breakdowns_${y}`).catch(() => null) : null, bg = f && BD?.games[f.id];
+        const p = winP(R(h), R(a), meta.params.hfa), side = (t, q, sc) => `<div class="emb-t">${badge(t, 34)}<div><b>${tl(t, y)}</b><span>${sc ?? pctTxt(q)}</span></div></div>`;
+        d.innerHTML = `<div class="emb-h"><div><b>${shortName(a, y)} at ${shortName(h, y)}</b><span class="small">${bg ? "Final" : f ? fmtKick(f.at) : "Not on the schedule"}${bg ? "" : " &middot; the model's chance with today's ratings"}</span></div>${bg ? "" : live}</div>
+          <div class="emb-mu">${side(a, 1 - p, bg?.as_)}<span class="at">at</span>${side(h, p, bg?.hs)}</div>${f ? `<a class="pv" href="matchup.html?g=${f.id}">${bg ? "Breakdown" : "Preview"}</a>` : ""}`; }
+      else if (k === "top") { const n = +A[0], T = Object.entries(now.teams).sort((x, z) => x[1][1] - z[1][1]).slice(0, n);
+        d.innerHTML = `<div class="emb-h"><div><b>The model's top ${n}</b><span class="small">Power rankings after Week ${now.w}</span></div>${live}</div><table class="mini">${T.map(([t, v]) => `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 22)}${tl(t, y)}</div></td><td class="num small">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</td><td class="num"><b>${fmt(ptsVsAvg(v[0]), 1, true)}</b></td></tr>`).join("")}</table><a class="pv" href="rankings.html">All 32</a>`; }
+    } catch (e) { d.innerHTML = `<p class="small">This graphic couldn't load.</p>`; }
+  }
+}
 // a dropdown of all 32 teams (in that week's power order) that shows the chosen team's note
 function notePicker(el, col, snap) {
   const order = Object.keys(TEAMS).sort((a, b) => (snap?.teams[a] && snap?.teams[b] ? snap.teams[a][1] - snap.teams[b][1] : TEAMS[a][1].localeCompare(TEAMS[b][1])));

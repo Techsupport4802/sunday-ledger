@@ -36,7 +36,7 @@ def card(c, path):
         L = Image.open(logo).convert("RGBA").resize((64, 64)); mask = Image.new("L", (64, 64), 0); ImageDraw.Draw(mask).rounded_rectangle([0, 0, 63, 63], 14, fill=255)
         im.paste(L, (72, 54), mask)
     d.text((152, 66), "SUNDAY LEDGER", font=font("ArchivoBlackCondItalic.ttf", 40), fill=INK)
-    d.text((72, 160), f"THE COLUMN  \u00b7  WEEK {c['week']}", font=font("Archivo.ttf", 26, 800, 90), fill=GRN)
+    d.text((72, 160), (f"THE COLUMN  \u00b7  WEEK {c['week']}" if c.get("type", "column") == "column" else c.get("label", "").upper()), font=font("Archivo.ttf", 26, 800, 90), fill=GRN)
     title = c["title"].replace("*", "")
     for size in (84, 76, 68, 60, 54):          # largest size that fits in three lines
         hf = font("ArchivoBlackCond.ttf", size); lines = wrap(d, title, hf, 1056)

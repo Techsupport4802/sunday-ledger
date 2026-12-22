@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sunday Ledger: columns</title><meta name="description" content="Weekly columns on the NFL season, written from the Sunday Ledger model."><meta name="theme-color" content="#ffffff">
+<title>The Sunday Ledger: writing</title><meta name="description" content="Weekly columns on the NFL season, written from the Sunday Ledger model."><meta name="theme-color" content="#ffffff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
 <script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
@@ -8,11 +8,12 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <h1>Columns</h1>
-  <p class="lead">A weekly look at the NFL season, written from the model's numbers.</p>
+  <h1>Writing</h1>
+  <p class="lead">The weekly column, plus features, analysis and previews on the NFL season, written from the model's numbers.</p>
+  <div class="tabs" id="types"></div>
   <div class="colgrid"><div>
   <ul class="arch" id="list"></ul>
-  <p class="small hide" id="none">No columns yet. The first one is coming soon. Until then, the front page has the model's own take on the week.</p>
+  <p class="small hide" id="none">Nothing published yet. The first piece is coming soon. Until then, the front page has the model's own take on the week.</p>
   </div><aside class="col-rail"><div id="sub3"></div></aside></div>
 </main>
 <script src="common.js"></script>
@@ -22,7 +23,18 @@ nav("columns.html"); subscribeBox($("#sub3"));
   const cols = await getJSON("columns");
   $("#none").classList.toggle("hide", cols.length > 0);
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
-  $("#list").innerHTML = cols.map((c) => `<li><div class="kick">${c.season} &middot; Week ${c.week}</div><h3><a href="col-${c.slug}.html">${strip(c.title)}</a></h3><p>${linkTeams(c.dek ? strip(c.dek) : strip(c.excerpt), c.season)}</p></li>`).join("");
+  const types = [...new Set(cols.map((c) => c.type || "column"))], q = new URLSearchParams(location.search);
+  let want = types.includes(q.get("type")) ? q.get("type") : "";
+  const draw = () => {
+    const L = cols.filter((c) => !want || (c.type || "column") === want);
+    $("#list").innerHTML = L.map((c) => `<li><div class="kick">${artKick(c)}${c.type === "column" ? "" : ""}</div><h3><a href="${artUrl(c)}">${strip(c.title)}</a></h3><p>${linkTeams(c.dek ? strip(c.dek) : strip(c.excerpt), c.season)}</p>${c.teams?.length ? `<div class="tags">${c.teams.map((t) => `<a href="team.html?t=${t}">${badge(t, 18)}${shortName(t, c.season)}</a>`).join("")}</div>` : ""}</li>`).join("");
+    $$("#types button").forEach((b) => b.classList.toggle("on", b.dataset.t === want));
+    const u = new URL(location.href); want ? u.searchParams.set("type", want) : u.searchParams.delete("type"); history.replaceState(null, "", u);
+  };
+  const LBL = { column: "Columns", feature: "Features", analysis: "Analysis", preview: "Previews", recap: "Recaps" };
+  $("#types").innerHTML = types.length > 1 ? `<button data-t="">All</button>` + types.map((t) => `<button data-t="${t}">${LBL[t] || t}</button>`).join("") : "";
+  $$("#types button").forEach((b) => b.addEventListener("click", () => { want = b.dataset.t; draw(); }));
+  draw();
 })();
 </script>
 </body></html>

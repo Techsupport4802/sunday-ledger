@@ -52,11 +52,11 @@ async function draw() {
   const [, , c0, c2] = TEAMS[t], c1 = tileColor(c0); document.body.style.setProperty("--tc1", c1); document.body.style.setProperty("--tc2", c2); document.body.style.setProperty("--tct", onColor(c1));
   $("#head").innerHTML = `${badge(t, 64)}<div><h1>${fullName(t, season)}</h1><div class="small">${season} &middot; ${me.div} &middot; ${me.w}-${me.l}${me.ti ? "-" + me.ti : ""}</div></div><button id="fol" style="margin-left:auto;flex:none"></button>`;
   followButton($("#fol"), t);
-  const cols = (await getColumns()).filter((c) => c.season === season && c.notes?.[t]);
-  $("#newsl").innerHTML = cols.map((c) => { const v = W.weeks.find((w) => w.w === c.week)?.teams[t];
+  const allw = await getColumns(), tagged = allw.filter((c) => c.season === season && c.teams?.includes(t)), cols = allw.filter((c) => c.season === season && c.notes?.[t]);
+  $("#newsl").innerHTML = tagged.map((c) => `<li class="art"><div class="kick">${artKick(c)}</div><h3><a href="${artUrl(c)}">${mdi(c.title)}</a></h3>${c.dek ? `<p>${mdi(c.dek, true, season)}</p>` : ""}</li>`).join("") + cols.map((c) => { const v = W.weeks.find((w) => w.w === c.week)?.teams[t];
     return `<li><div class="kick">Week ${c.week}${v ? ` &middot; ${ord(v[1])}, ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}` : ""}</div><p>${mdi(c.notes[t], true, season)}</p><div class="small">From the column: <a href="col-${c.slug}.html">${mdi(c.title)}</a></div></li>`; }).join("");
-  $("#newsnote").textContent = cols.length ? `What the weekly column said about the ${shortName(t, season)}, newest first.` : `No notes on the ${shortName(t, season)} for ${season} yet. They come with each week's column.`;
-  $("#ttabs button[data-v=news]").textContent = cols.length ? `News (${cols.length})` : "News";
+  $("#newsnote").textContent = tagged.length || cols.length ? `Writing about the ${shortName(t, season)}, then what each week's column said, newest first.` : `No notes on the ${shortName(t, season)} for ${season} yet. They come with each week's column.`;
+  $("#ttabs button[data-v=news]").textContent = tagged.length + cols.length ? `News (${tagged.length + cols.length})` : "News";
   const lastW = W.weeks[W.weeks.length - 1], lastOdds = [...W.weeks].reverse().find((w) => w.odds);
   $("#kpis").innerHTML = [[`#${me.prank}`, "Power rank"], [`#${me.grank}`, "Season grade rank"], [fmt(me.pd, 1, true), "Points per game margin"],
     season === meta.current && lastOdds ? [pct(lastOdds.odds[t][0]), "Chance to make the playoffs"] : [`${me.qw}-${me.qg - me.qw}`, "Vs. winning teams"]].map(([v, l]) => `<div class="card"><div class="stat">${v}</div><div class="small">${l}</div></div>`).join("");

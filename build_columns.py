@@ -1,4 +1,17 @@
-"""Index the weekly columns in site/columns into site/data/columns.json.
+"""Index everything written for the site (site/columns/*.md) into site/data/columns.json.
+
+Every piece is one markdown file. The weekly column is one type; features, analysis, previews and recaps
+are the others. Extra settings for any piece:
+
+    type: feature            column (the default), feature, analysis, preview or recap
+    teams: CAR, CIN          team tags: the piece shows on those teams' News tabs
+    status: draft            not listed anywhere; builds a private preview page instead (see the printout)
+
+A column also needs season: and week:. Every other type needs date:. Live graphics go on a line of their own:
+{{rating CAR}}, {{odds CAR}}, {{matchup HOU PHI}} (away first) and {{top 10}}. A Getty embed code pasted
+as its own paragraph becomes a photo in the text.
+
+(Original notes on the weekly column follow.)
 
 Each column is a markdown file named like 2026-w15.md that starts with a few settings:
 
@@ -21,7 +34,10 @@ The team notes show on each team's News tab, under each team in the rankings, an
 Files starting with an underscore (like _template.md) are skipped. Netlify runs this on every deploy,
 so a column edited or added on GitHub shows up on its own. Standard library only.
 """
-import json, os, re, sys
+import json, os, re, sys, hashlib
+
+TYPES = {"column": "The column", "feature": "Feature", "analysis": "Analysis", "preview": "Preview", "recap": "Recap"}
+EMBED = re.compile(r"^\{\{\s*(rating|odds|matchup|top)\s+([^}]*)\}\}$")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "site", "columns"), os.path.join(ROOT, "site", "data", "columns.json")
@@ -60,19 +76,41 @@ def parse(path):
     for line in m.group(1).splitlines():
         if ":" in line:
             k, v = line.split(":", 1); head[k.strip().lower()] = v.strip()
-    for k in ("title", "season", "week"):
-        if not head.get(k): raise ValueError(f"{os.path.basename(path)}: missing '{k}:'")
-    body, notes = split_notes(m.group(2).strip(), os.path.basename(path))
-    first = next((p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.lstrip().startswith(("#", ">"))), "")
+    name = os.path.basename(path)
+    typ = (head.get("type") or "column").lower()
+    if typ not in TYPES: raise ValueError(f"{name}: type should be one of {', '.join(TYPES)}")
+    need = ("title", "season", "week") if typ == "column" else ("title", "date")
+    for k in need:
+        if not head.get(k): raise ValueError(f"{name}: missing '{k}:'")
+    if head.get("date") and not re.match(r"^\d{4}-\d{2}-\d{2}$", head["date"]): raise ValueError(f"{name}: date should look like 2026-12-21")
+    if not head.get("season"):   # January and February games belong to the season that started the fall before
+        y, mo = int(head["date"][:4]), int(head["date"][5:7]); head["season"] = str(y - 1 if mo <= 2 else y)
+    tags = [t.strip().upper() for t in head.get("teams", "").replace(";", ",").split(",") if t.strip()]
+    for t in tags:
+        if t not in TEAMS: raise ValueError(f"{name}: '{t}' in teams: isn't a team code")
+    body, notes = split_notes(m.group(2).strip(), name)
+    for para in re.split(r"\n\s*\n", body):
+        p = para.strip()
+        if p.startswith("{{"):
+            e = EMBED.match(p)
+            if not e: raise ValueError(f"{name}: '{p[:40]}' isn't a graphic I know. Use {{{{rating CAR}}}}, {{{{odds CAR}}}}, {{{{matchup HOU PHI}}}} or {{{{top 10}}}}")
+            args = e.group(2).upper().split()
+            if e.group(1) in ("rating", "odds") and (len(args) != 1 or args[0] not in TEAMS): raise ValueError(f"{name}: {p} needs one team code")
+            if e.group(1) == "matchup" and (len(args) != 2 or any(a not in TEAMS for a in args)): raise ValueError(f"{name}: {p} needs two team codes, away first")
+            if e.group(1) == "top" and not (len(args) == 1 and args[0].isdigit() and 1 <= int(args[0]) <= 32): raise ValueError(f"{name}: {p} needs a number from 1 to 32")
+        elif "gettyimages.com" in p and not p.startswith("<a id="): raise ValueError(f"{name}: a photo in the text should be the whole Getty embed code as its own paragraph")
+    first = next((p for p in re.split(r"\n\s*\n", body) if p.strip() and not p.lstrip().startswith(("#", ">", "{{", "<a id="))), "")
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"\*+", "", first)).strip()
-    return {"slug": os.path.basename(path)[:-3], "title": head["title"], "dek": head.get("dek", ""), "photo": photo_code(head.get("photo", ""), os.path.basename(path)), "season": int(head["season"]),
-            "week": int(head["week"]), "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "lede": first.strip(), "words": len(body.split()) + sum(len(v.split()) for v in notes.values()),
-            "notes": notes, "missing": sorted(TEAMS - set(notes))}
+    draft = head.get("status", "").lower() == "draft"
+    words = len([w for w in re.sub(r"(?m)^(\{\{.*\}\}|<a id=.*)$", "", body).split()])
+    return {"slug": name[:-3], "type": typ, "label": TYPES[typ], "teams": tags, "draft": draft, "token": hashlib.sha1(("sl-preview:" + name[:-3]).encode()).hexdigest()[:12] if draft else "", "title": head["title"], "dek": head.get("dek", ""), "photo": photo_code(head.get("photo", ""), os.path.basename(path)), "season": int(head["season"]),
+            "week": int(head["week"]) if head.get("week") else None, "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "lede": first.strip(), "words": words + sum(len(v.split()) for v in notes.values()),
+            "notes": notes, "missing": sorted(TEAMS - set(notes)) if typ == "column" else []}
 
 def esc(x):
     return x.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;").replace(">", "&gt;").replace("*", "")
 
-def static_pages(cols):
+def static_pages(cols, drafts=()):
     """One plain page per column (site/col-<slug>.html) so link previews show its headline and image.
     Link-preview bots don't run scripts, so the title and image have to be in the HTML itself."""
     site = os.path.join(ROOT, "site"); tpl = open(os.path.join(site, "column.html"), encoding="utf-8").read()
@@ -88,8 +126,14 @@ def static_pages(cols):
         h = h.replace('<script src="common.js"></script>', f'<script>window.SLUG = "{c["slug"]}";</script>\n<script src="common.js"></script>', 1)
         name = f"col-{c['slug']}.html"; keep.add(name)
         open(os.path.join(site, name), "w", encoding="utf-8").write(h)
+    for c in drafts:   # private previews: unlisted, kept out of search engines, built from drafts.json
+        h = re.sub(r"<title>.*?</title>", f"<title>Preview: {esc(c['title'])} | The Sunday Ledger</title>", tpl, count=1, flags=re.S)
+        h = h.replace("<head>", '<head><meta name="robots" content="noindex, nofollow">', 1)
+        h = h.replace('<script src="common.js"></script>', f'<script>window.SLUG = "{c["slug"]}"; window.DRAFT = true;</script>\n<script src="common.js"></script>', 1)
+        name = f"preview-{c['token']}.html"; keep.add(name)
+        open(os.path.join(site, name), "w", encoding="utf-8").write(h)
     for f in os.listdir(site):
-        if f.startswith("col-") and f.endswith(".html") and f not in keep: os.remove(os.path.join(site, f))
+        if (f.startswith("col-") or f.startswith("preview-")) and f.endswith(".html") and f not in keep: os.remove(os.path.join(site, f))
 
 def sitemap(cols):
     """site/sitemap.xml: the main pages, all 32 team pages and every column, so search engines find them."""
@@ -105,12 +149,15 @@ def main():
         if f.endswith(".md") and not f.startswith("_"):
             try: cols.append(parse(os.path.join(SRC, f)))
             except ValueError as e: bad.append(str(e))
-    cols.sort(key=lambda c: (c["season"], c["week"], c["date"]), reverse=True)
+    cols.sort(key=lambda c: (c["date"] or f"{c['season']}-99", c["season"], c["week"] or 0), reverse=True)
+    drafts = [c for c in cols if c["draft"]]; cols = [c for c in cols if not c["draft"]]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(cols, open(OUT, "w"), indent=1, ensure_ascii=False)
-    static_pages(cols)
+    json.dump(drafts, open(os.path.join(os.path.dirname(OUT), "drafts.json"), "w"), indent=1, ensure_ascii=False)
+    static_pages(cols, drafts)
     sitemap(cols)
-    print(f"{len(cols)} column(s) indexed")
+    print(f"{len(cols)} piece(s) published")
+    for c in drafts: print(f"  draft {c['slug']}: preview at https://sundayledger.org/preview-{c['token']}.html")
     for c in cols:
         if c["missing"]: print(f"  {c['slug']}: no note yet for {', '.join(c['missing'])}")
     for b in bad: print("SKIPPED", b)
