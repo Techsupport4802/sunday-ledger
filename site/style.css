@@ -746,3 +746,10 @@ footer.sitefoot { margin-top: var(--s6); }
   .snav .ssub a { font-size: 13px; padding: 4px 12px; }
   .snav .ssub.stoc a { font-weight: 500; }
 }
+
+/* logo only in the sidebar, bigger */
+aside.side .brand { padding: 0 8px 4px; } aside.side .brand img { width: 56px; height: 56px; }
+/* home page masthead */
+.mast { margin: 0 0 var(--s4); padding-bottom: var(--s3); text-align: center; border-bottom: 3px solid var(--rule); line-height: 1; }
+.mast a { font: italic 900 54px/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .5px; color: var(--ink); text-decoration: none; }
+@media (max-width: 700px) { .mast a { font-size: 34px; } .mast { margin-bottom: var(--s3); } }
