@@ -738,3 +738,11 @@ footer.sitefoot { margin-top: var(--s6); }
 .tk-t:hover b { text-decoration: underline; }
 .tk-f { color: var(--mut); text-decoration: none; } .tk-f:hover { color: var(--acc); }
 .tk-wk { line-height: 1.25; text-align: left; }
+/* sidebar table of contents: every section's tabs, always open */
+@media (min-width: 1000px) {
+  aside.side { overflow-y: auto; }
+  .snav .si { padding-top: 7px; padding-bottom: 7px; }
+  .snav .ssub { margin: 2px 0 6px 18px; }
+  .snav .ssub a { font-size: 13px; padding: 4px 12px; }
+  .snav .ssub.stoc a { font-weight: 500; }
+}

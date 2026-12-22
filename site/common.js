@@ -78,6 +78,14 @@ function setTheme(t) {
   dispatchEvent(new Event("themechange")); // pages with charts redraw so team colors stay visible
 }
 const MENU = [["rankings.html", "Rankings"], ["playoffs.html", "Playoffs"], ["picks.html", "Games"], ["columns.html", "Writing"], ["customize.html", "Play"]];
+// every section's subtabs, always open in the desktop sidebar like a table of contents
+const TOC = {
+  "rankings.html": [["rankings.html", "Power"], ["rankings.html?view=grade", "Season grade"], ["records.html", "All-time"]],
+  "playoffs.html": [["playoffs.html", "Picture"], ["playoffs.html?tab=br", "Bracket"], ["playoffs.html?tab=stakes", "Stakes"], ["playoffs.html?tab=odds", "Odds"], ["playoffs.html?tab=race", "The race"]],
+  "picks.html": [["picks.html", "This week"], ["picks.html?tab=record", "Track record"], ["picks.html?tab=dante", "Dante vs. the model"]],
+  "columns.html": [["columns.html", "All writing"], ["columns.html?type=column", "Columns"], ["columns.html?type=feature", "Features"], ["columns.html?type=preview", "Previews"]],
+  "customize.html": [["customize.html", "Build your model"], ["gut.html", "Gut check"], ["blind.html", "Blind test"]],
+};
 const MENU_OF = { "records.html": "rankings.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
 function nav(active) {
   const on = MENU_OF[active] || active;
@@ -87,8 +95,8 @@ function nav(active) {
   document.body.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><div class="in teams" aria-label="All 32 teams">${grid.map((t) => `<a href="team.html?t=${t}" title="${fullName(t)}" aria-label="${fullName(t)}">${badge(t, 30)}</a>`).join("")}</div><div class="in"><span class="small" id="updated" style="flex-basis:100%"></span></div><div class="in"><img src="favicon.svg" alt="">${[["index.html", "Home"], ...MENU, ["records.html", "Record book"], ["how.html", "How it works"]].map(([h, n]) => `<a href="${h}">${n}</a>`).join("")}<button class="tog" id="tog2" aria-label="Switch between light and dark mode">${MOON}${SUN}</button></div></footer>`);
   // desktop sidebar: the menu down the left, with the current section's tabs opened under it
   document.body.insertAdjacentHTML("afterbegin", `<aside class="side" aria-label="Site"><a class="brand" href="index.html" aria-label="The Sunday Ledger home"><img src="favicon.svg" alt=""><span>Sunday Ledger</span></a>
-    <nav class="snav">${[["index.html", "Home"], ...MENU].map(([h, n]) => `<a class="si${h === on ? " on" : ""}" href="${h}"${h === on ? ' aria-current="page"' : ""}>${n}</a>${h === on ? '<div class="ssub" id="sidesub"></div>' : ""}`).join("")}</nav>
-    <nav class="snav low"><a class="si" href="records.html">Record book</a><a class="si" href="how.html">How it works</a></nav>
+    <nav class="snav">${[["index.html", "Home"], ...MENU].map(([h, n]) => `<a class="si${h === on ? " on" : ""}" href="${h}"${h === on ? ' aria-current="page"' : ""}>${n}</a>${h === on ? '<div class="ssub" id="sidesub"></div>' : TOC[h] ? `<div class="ssub stoc">${TOC[h].map(([u, n]) => `<a href="${u}">${n}</a>`).join("")}</div>` : ""}`).join("")}</nav>
+    <nav class="snav low"><a class="si" href="how.html">How it works</a></nav>
     <button class="tog" id="tog3" aria-label="Switch between light and dark mode" title="Light or dark">${MOON}${SUN}</button></aside>`);
   document.body.classList.add("has-side");
   setTimeout(sideTabs, 0);
