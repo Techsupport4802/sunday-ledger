@@ -112,8 +112,8 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   const BD = played ? BD0 : null, bg = BD?.games[id];
   if (bg) breakdown(bg, BD, a, h, y);
   if (wk && y === meta.current) { $("#back").href = `picks.html?w=${wk}`; $("#back").innerHTML = `&larr; All ${wk > 18 ? "playoff" : "Week " + wk} games`; }
-  if (bg) { const w = $("#nowwrap"); w.outerHTML = `<details class="fold" id="nowfold" style="margin-top:8px" open><summary>Ratings, records and the week's column notes</summary>${w.innerHTML}</details>`; $("#bdside").append($("#nowfold")); }
-  if (past) (bg ? $("#nowfold summary") : $("#vegas")).insertAdjacentHTML("afterend", `<p class="small"><b>This game has been played.</b> The comparison below uses each team's numbers as of ${y < meta.current ? `the end of the ${y} season` : "now"}, not before kickoff.</p>`);
+  if (bg) { const w = $("#nowwrap"); w.outerHTML = `<div id="nowfold"><div id="nowsum"></div>${w.innerHTML}</div>`; $("#bdside").append($("#nowfold")); }
+  if (past) (bg ? $("#nowsum") : $("#vegas")).insertAdjacentHTML("afterend", `<p class="small"><b>This game has been played.</b> The comparison below uses each team's numbers as of ${y < meta.current ? `the end of the ${y} season` : "now"}, not before kickoff.</p>`);
   const rec = (t) => `${t.w}-${t.l}${t.ti ? "-" + t.ti : ""}`, sgn = (x) => fmt(x, 1, true);
   const rows = [
     ["Power rating", `${ra[0]} <small>(${ord(ra[1])})</small>`, `${rh[0]} <small>(${ord(rh[1])})</small>`, ra[0], rh[0]],
