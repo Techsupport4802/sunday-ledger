@@ -67,5 +67,27 @@
   "words": 452,
   "notes": {},
   "missing": []
+ },
+ {
+  "slug": "2026-giants-weak-link",
+  "type": "feature",
+  "label": "Feature",
+  "teams": [
+   "NYG"
+  ],
+  "draft": true,
+  "token": "05857e5b585f",
+  "title": "The Giants are about to host a playoff game they probably shouldn't win",
+  "dek": "New York has all but locked up the NFC East. The model says it's the weak link in a stacked NFC field.",
+  "photo": "",
+  "season": 2026,
+  "week": null,
+  "date": "2026-12-22",
+  "by": "",
+  "excerpt": "The New York Giants have all but clinched the NFC East. The model gives them a 98% chance to win the division. But at 8-5-1 with one of the easiest schedules in the league, they look like the weak link in an otherwise stacked NFC playoff picture. Because they're leading their division, they're likely to host a playoff ",
+  "lede": "The New York Giants have all but clinched the NFC East. The model gives them a 98% chance to win the division. But at 8-5-1 with one of the easiest schedules in the league, they look like the weak link in an otherwise stacked NFC playoff picture. Because they're leading their division, they're likely to host a playoff game, and no matter who comes to MetLife, they'll be the underdog.",
+  "words": 455,
+  "notes": {},
+  "missing": []
  }
 ]
