@@ -18,10 +18,10 @@
   <p class="small" id="vegas"></p>
   <div id="bd" class="hide"></div>
   <div id="nowwrap">
-  <div class="card" style="padding:4px 10px;margin-top:18px"><table class="mu" id="cmp"></table></div>
-  <div class="grid2" id="notes" style="margin-top:18px"></div>
+  <div class="card" data-tc><table class="mu" id="cmp"></table></div>
+  <div class="grid2" id="notes"></div>
   </div>
-  <p class="small" id="foot" style="margin-top:18px"></p>
+  <p class="small" id="foot"></p>
 </main>
 <script src="common.js"></script>
 <script>
@@ -31,7 +31,7 @@ const P = (x) => (x >= 0.995 ? ">99%" : x > 0 && x < 0.005 ? "<1%" : Math.round(
 // a played game, step by step: the stats, the game grade, and the change in power rating
 function breakdown(g, B, a, h, y) {
   const A = g.away, H = g.home, nA = shortName(a, y), nH = shortName(h, y), pct = (x) => (x * 100).toFixed(1) + "%", n3 = (x) => x.toFixed(2), sg = (x, d = 1) => fmt(x, d, true);
-  const tbl = (rows) => `<div class="card" style="padding:4px 10px"><table class="mu"><tr><th class="num">${tl(a, y)}</th><th></th><th>${tl(h, y)}</th></tr>` + rows.map(([k, x, z, nx, nz, cls]) => {
+  const tbl = (rows) => `<div class="card" data-tc><table class="mu"><tr><th class="num">${tl(a, y)}</th><th></th><th>${tl(h, y)}</th></tr>` + rows.map(([k, x, z, nx, nz, cls]) => {
     const bx = nx !== undefined && nx > nz ? " best" : "", bz = nz !== undefined && nz > nx ? " best" : "";
     return `<tr${cls ? ` class="${cls}"` : ""}><td class="num${bx}">${x}</td><td class="lbl">${k}</td><td class="${bz.trim()}">${z}</td></tr>`; }).join("") + `</table></div>`;
   const W = g.hs > g.as_ ? h : g.as_ > g.hs ? a : null, qW = g.home.q >= 0.5 ? h : a, qP = Math.max(g.home.q, g.away.q);
@@ -102,7 +102,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   if (contrast(ca, ch) < 1.6) { const alt = TEAMS[h][3]; ch = contrast(alt, ca) >= 1.6 && contrast(alt, pageBg()) >= 1.5 ? alt : isDark() ? "#c9ced6" : "#8a939e"; }
   const side = (t, x, right) => `<div class="mu-side${right ? " r" : ""}">${badge(t, 44)}<div><div class="mu-nm">${tl(t, y)}</div><div class="mu-p">${P(x)}</div></div></div>`;
   $("#odds").innerHTML = `<div class="mu-row">${side(a, 1 - p)}<div class="mu-mid small">${played ? `<b class="mu-final">${finalScore}</b><br>Final` : "Model's chance"}</div>${side(h, p, true)}</div>
-    <div class="mu-bar"><i style="width:${(1 - p) * 100}%;background:${ca}"></i><i style="width:${p * 100}%;background:${ch}"></i></div>${played ? `<p class="small" style="margin:8px 0 0;text-align:center">Percentages are the model's chances before kickoff.</p>` : ""}`;
+    <div class="mu-bar"><i style="width:${(1 - p) * 100}%;background:${ca}"></i><i style="width:${p * 100}%;background:${ch}"></i></div>${played ? `<p class="small" style="text-align:center">Percentages are the model's chances before kickoff.</p>` : ""}`;
   if (live && live.line) {
     const v = vegasP(live.line), fav = live.line > 0 ? h : a, gap = Math.round((p - v) * 100);
     $("#vegas").innerHTML = `Vegas has the ${tl(fav, y)} by ${Math.abs(live.line)}, about ${P(live.line > 0 ? v : 1 - v)} to win. ` +
@@ -135,7 +135,7 @@ const vegasP = (line) => ncdf(line / 13.5);   // home win chance implied by the 
   const lastCol = cols.find((c) => c.season === y && (c.notes?.[a] || c.notes?.[h]));
   $("#notes").innerHTML = [a, h].map((t) => { const T = info[t];
     return `<div class="card"><a class="team" href="team.html?t=${t}&y=${y}" style="text-decoration:none">${badge(t, 30)}<span>${fullName(t, y)}<small>${T.div}</small></span></a>
-      <p class="small" style="margin:10px 0 4px">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
+      <p class="small">Best game: ${T.best}<br>Worst game: ${T.worst}</p>
       ${lastCol?.notes?.[t] ? `<div class="tnote"><a class="kick" href="col-${lastCol.slug}.html" style="text-decoration:none">From the week ${lastCol.week} column</a>${mdi(lastCol.notes[t], true, y)}</div>` : ""}</div>`; }).join("");
   $("#foot").innerHTML = (met.length ? `Earlier this season: ${met.map((g) => `${tl(a, y)} ${g[2].slice(0, 2)} ${tl(h, y)}, ${g[3]}`).join("; ")}. ` : "") + `Green marks the better number.`;
 })().catch(showError);

@@ -92,12 +92,12 @@ async function story() {
     if (dn.d < 0) bits.push(`${L(dn.t)} fell ${-dn.d} to ${ord(dn.k)}.`);
     main = `<div class="kick">Power rankings &middot; Week ${wk}${now.partial ? " &middot; in progress" : ""}</div><h1>${h}</h1><p class="dek">${bits.join(" ")}</p><div class="by">Written by the model from this week's numbers &middot; ${cols.length ? `<a href="columns.html">Read the columns</a>` : "Updated " + new Date(meta.updated + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}</div><a class="more" href="#rankings">Full rankings &darr;</a>`;
   }
-  $("#story").innerHTML = main; if (col?.photo) photoEmbed($("#leadphoto"), col.photo); $("#latest").innerHTML = side ? `<div class="kick" style="margin-bottom:4px">Also this week</div>${side}` : "";
+  $("#story").innerHTML = main; if (col?.photo) photoEmbed($("#leadphoto"), col.photo); $("#latest").innerHTML = side ? `<div class="kick">Also this week</div>${side}` : "";
 
   const K = await kickoffs();
   const yours = () => {
     const f = follows(); $("#yours").classList.toggle("hide", !f.length); if (!f.length) return;
-    $("#yours").innerHTML = `<h2 style="border:0;margin:0 0 10px;padding:0">Your teams</h2><div class="grid">${f.map((t) => {
+    $("#yours").innerHTML = `<h2>Your teams</h2><div class="grid">${f.map((t) => {
       const v = now.teams[t], d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0, tm = S0.teams.find((x) => x.t === t), nx = tm?.upcoming?.[0], o = now.odds?.[t], note = col?.notes?.[t];
       return `<div class="card"><a class="team" href="team.html?t=${t}&y=${meta.current}" style="text-decoration:none">${badge(t, 36)}<span>${shortName(t, meta.current)}<small>${ord(v[1])}${d ? ` <span class="${d > 0 ? "up" : "down"}">${d > 0 ? "&#9650;" + d : "&#9660;" + -d}</span>` : ""} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}${o ? ` &middot; playoffs ${pct(o[0])}` : ""}</small></span></a>${note ? `<p>${mdi(note, true, meta.current)}</p>` : ""}${nx ? `<div class="small">Next: ${nx[1].slice(0, 2)} ${tl(nx[1].slice(3), meta.current)}, ${(() => { const [A, H] = nx[1].startsWith("at") ? [t, nx[1].slice(3)] : [nx[1].slice(3), t], k = findKick(K, meta.current, A, H, nx[2]); return (k ? fmtKick(k.at) : new Date(nx[2] + "T12:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })) + ` <a class="pv" href="matchup.html?a=${A}&h=${H}">Preview</a>`; })()}. Model gives them ${pct(nx[3])}.</div>` : ""}</div>`;
     }).join("")}</div>`;

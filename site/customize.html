@@ -11,24 +11,24 @@
   <h1>Build your own model</h1>
   <p class="lead">Tune your own version on 2010 to 2018, the same seasons I used. Then lock it in and test it on 2019 to 2026, games neither of us got to see while tuning.</p>
   <div class="mbar" id="mbar"><div><b id="m_you">-</b><span>Yours, 2010-18</span></div><div><b id="m_mine">-</b><span>Mine</span></div><div><b id="m_vegas">-</b><span>Vegas</span></div><div class="mnote" id="m_note"></div></div>
-  <div class="row presets" style="margin-bottom:18px;gap:8px" id="presets"></div>
+  <div class="row presets" style="gap:8px" id="presets"></div>
   <div class="grid2 custom">
     <div class="card" id="ctls"></div>
     <div>
       <div class="card">
         <h3>Step 1: tune on 2010 to 2018</h3>
-        <p class="small" style="margin:0 0 12px">Games picked right on the seasons you're allowed to look at. (2006 to 2009 are a warm-up so ratings can settle.)</p>
+        <p class="small">Games picked right on the seasons you're allowed to look at. (2006 to 2009 are a warm-up so ratings can settle.)</p>
         <div class="row" style="justify-content:space-between;text-align:center">
           <div><div class="stat" id="you">-</div><div class="small">Your settings</div></div>
           <div><div class="stat" id="mine" style="color:var(--mut)">-</div><div class="small">My model</div></div>
           <div><div class="stat" id="vegas" style="color:var(--mut)">-</div><div class="small">Vegas</div></div>
         </div>
-        <p class="small" id="verdict" style="margin:12px 0 0"></p>
+        <p class="small" id="verdict"></p>
       </div>
-      <div class="card" style="margin-top:16px" id="testcard">
+      <div class="card" id="testcard">
         <h3>Step 2: test on 2019 to 2026</h3>
         <div id="testbefore">
-          <p class="small" style="margin:0 0 12px">These seasons stay hidden while you tune. When you're happy with your settings, lock them in and see how they do on games they never saw.</p>
+          <p class="small">These seasons stay hidden while you tune. When you're happy with your settings, lock them in and see how they do on games they never saw.</p>
           <button class="btn acc" id="lock">Lock in and test</button> <span class="small" id="tests"></span>
         </div>
         <div id="testafter" class="hide">
@@ -37,16 +37,16 @@
             <div><div class="stat" id="t_mine" style="color:var(--mut)">-</div><div class="small">My model</div></div>
             <div><div class="stat" id="t_vegas" style="color:var(--mut)">-</div><div class="small">Vegas</div></div>
           </div>
-          <p class="small" id="t_verdict" style="margin:12px 0 0"></p>
+          <p class="small" id="t_verdict"></p>
         </div>
       </div>
-      <div class="card" style="margin-top:16px;padding:12px 10px 4px">
-        <div class="row" style="justify-content:space-between;padding:0 6px 6px"><h3 style="margin:0">Your rankings</h3><select id="season" aria-label="Season"></select></div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3>Your rankings</h3><select id="season" aria-label="Season"></select></div>
         <table id="tbl"></table>
       </div>
     </div>
   </div>
-  <div class="row" style="margin-top:16px"><button class="btn ghost" id="share">Copy a link to these settings</button></div>
+  <div class="row"><button class="btn ghost" id="share">Copy a link to these settings</button></div>
   <footer>Ratings shown are after each team's last game of the season (or the latest game this season). Changing the settings can't use anything a team did after a game to predict that game.</footer>
 </main>
 <script src="common.js"></script>
@@ -138,7 +138,7 @@ function lockAndTest() {
   $("#tests").textContent = `Tests used on this device: ${n}. Every test you run and then go back to adjust is another peek at the answers.`;
   $("#testbefore").classList.add("hide"); $("#testafter").classList.remove("hide");
   $("#testafter").insertAdjacentHTML("beforeend", "");
-  if (!$("#retest")) $("#testafter").insertAdjacentHTML("beforeend", `<p class="small" id="retest" style="margin:10px 0 0">Move a slider to keep tuning. You'll have to lock in again to test.</p>`);
+  if (!$("#retest")) $("#testafter").insertAdjacentHTML("beforeend", `<p class="small" id="retest">Move a slider to keep tuning. You'll have to lock in again to test.</p>`);
 }
 let last;
 function table(r) {

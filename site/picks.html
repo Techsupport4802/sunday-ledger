@@ -11,9 +11,9 @@
 <main>
   <h1>Games</h1>
   <p class="lead">Every game this season, week by week. Picks are logged before kickoff and never changed, so the record is the record.</p>
-  <div class="tabs" id="ptabs" data-side style="margin-bottom:8px"><button data-v="games">Games</button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
+  <div class="tabs" id="ptabs" data-side><button data-v="games">Games</button><button data-v="record"><span class="lg">Track record</span><span class="sm">Record</span></button><button data-v="dante"><span class="lg">Dante vs. the model</span><span class="sm">Dante</span></button></div>
   <section data-v="games">
-    <div class="row" style="margin:14px 0 6px;gap:10px;flex-wrap:wrap"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><select id="wk" aria-label="Week"></select><span class="small" id="wkrec"></span></div>
     <p class="small" id="wknote"></p>
     <div class="glist" id="glist"></div>
   </section>
@@ -32,13 +32,13 @@
     <div class="card"><div id="bt"></div></div>
   </section>
   <section data-v="dante" class="hide" id="vs">
-    <h2 style="border:0;margin-top:14px;padding:0">Dante vs. the model</h2>
+    <h2>Dante vs. the model</h2>
     <p class="small">Every week, my picks next to the model's and Vegas's. Each pick is saved with a timestamp before kickoff, and the site rejects any pick made after a game starts. Every edit is public in the site's <a href="https://github.com/Techsupport4802/sunday-ledger/commits/main/site/picks/dante.csv">history on GitHub</a>.</p>
     <div class="kpis" id="vkpis"></div>
     <p class="small" id="vnote"></p>
     <details class="fold" id="vfold"><summary>Show my picks</summary>
-    <div class="row" style="margin:12px 0"><select id="vwk" aria-label="Week"></select></div>
-    <div class="card" style="padding:4px 10px"><table id="vtbl"></table></div>
+    <div class="row"><select id="vwk" aria-label="Week"></select></div>
+    <div class="card" data-tc><table id="vtbl"></table></div>
     </details>
   </section>
 </main>
@@ -138,12 +138,12 @@ async function versus(meta) {
   $("#acc").innerHTML = `Since ${bt[0].season}, the model has picked <b>${pc1(M)}</b> of games right. Vegas, with millions of dollars behind its lines, picked ${pc1(V)}: about one more right pick every ${every} weeks. Always taking the home team gets ${pc1(H)}, so the model covers about <b>${share}%</b> of the distance from there to Vegas. The model was built in December ${meta.current}, but its settings were fit only on 2006 to ${bt[0].season - 1}, so every season since is a test it wasn't tuned on.`;
   const ladder = [["Coin flip", 0.5, "base"], ["Always pick the home team", H, "base"], ["The model", M, "model"], ["Vegas", V, "vegas"]];
   $("#bt").innerHTML = `<div class="ladder">${ladder.map(([k, v, cls]) => `<div class="lrow ${cls}"><span>${k}</span><div class="ltrack"><i style="left:${X(v)}%"></i></div><b>${pc1(v)}</b></div>`).join("")}</div>
-    <h3 style="margin:22px 0 6px">Season by season</h3>
-    <div class="row small" style="gap:16px;margin-bottom:8px"><span><i class="dot model"></i>Model</span><span><i class="dot vegas"></i>Vegas</span><span><i class="tick"></i>Home team</span></div>
+    <h3>Season by season</h3>
+    <div class="row small" style="gap:16px"><span><i class="dot model"></i>Model</span><span><i class="dot vegas"></i>Vegas</span><span><i class="tick"></i>Home team</span></div>
     ${bt.map((r) => { const h = homeRate([r.season]);
       return `<div class="srow"><b>${r.season}</b><div class="strack"><i class="tick" style="left:${X(h)}%"></i><i class="dot vegas" style="left:${X(r.vegas)}%"></i><i class="dot model" style="left:${X(r.model)}%"></i></div><span>${Math.round(r.model * 100)}% / ${Math.round(r.vegas * 100)}%</span></div>`; }).join("")}
     <div class="srow axis"><span></span><div class="strack bare">${[0.5, 0.55, 0.6, 0.65, 0.7].map((v) => `<em style="left:${X(v)}%">${Math.round(v * 100)}%</em>`).join("")}</div><span></span></div>
-    <p class="small" style="margin:12px 0 0">Every season since ${bt[0].season}, picked as if each week were live, using only what was known before kickoff. The model beat Vegas in ${bt.filter((r) => r.model > r.vegas).length} of ${bt.length} seasons. Ties and games with no favorite are left out.</p>`;
+    <p class="small">Every season since ${bt[0].season}, picked as if each week were live, using only what was known before kickoff. The model beat Vegas in ${bt.filter((r) => r.model > r.vegas).length} of ${bt.length} seasons. Ties and games with no favorite are left out.</p>`;
   // tabs
   const show = (v) => { $$("#ptabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); $$("main section[data-v]").forEach((s) => s.classList.toggle("hide", s.dataset.v !== v)); const u = new URL(location.href); u.searchParams.set("tab", v); history.replaceState(null, "", u); };
   $$("#ptabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.v)));

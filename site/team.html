@@ -8,10 +8,10 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
-  <div class="row" style="gap:8px;margin-bottom:18px"><select id="team" aria-label="Team"></select><select id="season" aria-label="Season"></select></div>
+  <div class="row" style="gap:8px"><select id="team" aria-label="Team"></select><select id="season" aria-label="Season"></select></div>
   <div class="teamhead" id="head"></div>
   <div class="tabs ttabs" id="ttabs"><button data-v="ov" class="on">Overview</button><button data-v="news">News</button></div>
-  <section id="news" class="hide"><h2 style="border:0;margin-top:18px">News</h2><p class="small" id="newsnote"></p><ul class="newsl" id="newsl"></ul></section>
+  <section id="news" class="hide"><h2>News</h2><p class="small" id="newsnote"></p><ul class="newsl" id="newsl"></ul></section>
   <div id="ov">
   <div class="kpis" id="kpis"></div>
   <div class="charts2">
@@ -20,10 +20,10 @@
   <p class="small" id="chartnote"></p></section>
   <section id="oddsSec"><h2>Playoff chances, week by week</h2><div class="card chart" id="odds"></div><p class="small" id="oddsnote"></p></section>
   </div>
-  <section id="upSec"><h2>What's left</h2><p class="small">Chance of winning each game, from the current ratings.</p><div class="card" style="padding:4px 10px"><table id="up"></table></div></section>
+  <section id="upSec"><h2>What's left</h2><p class="small">Chance of winning each game, from the current ratings.</p><div class="card" data-tc><table id="up"></table></div></section>
   <h2>Every game, graded</h2>
   <p class="small">-1 to 1, where 0 is what an average team would have done in the same game. <a href="how.html#grade">How grades work</a>. <span id="tapnote">Tap a result for that game's full breakdown.</span></p>
-  <div class="card" style="padding:4px 10px"><table id="games"></table></div>
+  <div class="card" data-tc><table id="games"></table></div>
   </div>
 </main>
 <script src="common.js"></script>
@@ -50,7 +50,7 @@ async function draw() {
   const me = S.teams.find((x) => x.t === t); if (!me) return;
   document.title = `The Sunday Ledger: ${fullName(t, season)} ${season}`;
   const [, , c0, c2] = TEAMS[t], c1 = tileColor(c0); document.body.style.setProperty("--tc1", c1); document.body.style.setProperty("--tc2", c2); document.body.style.setProperty("--tct", onColor(c1));
-  $("#head").innerHTML = `${badge(t, 64)}<div><h1 style="margin:0">${fullName(t, season)}</h1><div class="small">${season} &middot; ${me.div} &middot; ${me.w}-${me.l}${me.ti ? "-" + me.ti : ""}</div></div><button id="fol" style="margin-left:auto;flex:none"></button>`;
+  $("#head").innerHTML = `${badge(t, 64)}<div><h1>${fullName(t, season)}</h1><div class="small">${season} &middot; ${me.div} &middot; ${me.w}-${me.l}${me.ti ? "-" + me.ti : ""}</div></div><button id="fol" style="margin-left:auto;flex:none"></button>`;
   followButton($("#fol"), t);
   const cols = (await getColumns()).filter((c) => c.season === season && c.notes?.[t]);
   $("#newsl").innerHTML = cols.map((c) => { const v = W.weeks.find((w) => w.w === c.week)?.teams[t];

@@ -656,3 +656,51 @@ main .prose h2 { border-top: 1px solid var(--line); padding-top: 14px; font-size
 .col-rail #np .notes > .row:first-child { border-top: 3px solid var(--rule); padding-top: 8px; }
 .col-rail .sub { border-top-width: 3px; }
 .col-rail .subrow { flex-wrap: wrap; } .col-rail .subrow input[type=email] { flex-basis: 100%; } .col-rail .subrow .btn { width: 100%; }
+
+/* =====================================================================
+   ONE SYSTEM. Spacing comes from a single scale, and every page uses the
+   same rules for titles, sections, cards, grids and side panels.
+   4 · 8 · 12 · 16 · 24 · 32
+   ===================================================================== */
+:root { --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --r: 10px; --r-lg: 12px; }
+/* page frame */
+main { padding: var(--s5) var(--s6) var(--s6); }
+main > h1:first-child, main > .kick:first-child + h1 { margin-top: 0; }
+h1 { font-size: 36px; line-height: 1.1; margin: 0 0 var(--s2); }
+.lead { font-size: 16.5px; line-height: 1.5; margin: 0 0 var(--s4); max-width: 720px; }
+/* sections: a bar, a title, a one-line note, then the content */
+main h2 { font-size: 21px; line-height: 1.2; margin: var(--s6) 0 var(--s2); padding-top: 10px; border-top: 3px solid var(--rule); }
+main h2 + p, main h2 + .small { margin: 0 0 var(--s3); }
+main h3 { font-size: 16px; margin: var(--s4) 0 var(--s2); }
+main .prose h2 { font-size: 22px; margin: var(--s6) 0 var(--s2); padding-top: var(--s4); border-top: 1px solid var(--line); }
+.tabs + h2, .tabs + section > h2:first-child, section[data-v] > h2:first-child, [data-pt] > h2:first-child, .pair-i > h2:first-child { margin-top: var(--s5); }
+p.small { margin: var(--s2) 0 0; }
+.tabs { margin: 0 0 var(--s4); }
+.row { margin-bottom: var(--s4); }
+/* cards and tables */
+.card { padding: var(--s4); border-radius: var(--r); }
+.card[data-tc], .card.tcard { padding: var(--s1) var(--s3); }
+th, td { padding: var(--s2) var(--s2); }
+.btn, .tabs button, .tabs a, select { border-radius: 8px; }
+/* layout grids: 24px between columns, 16px between rows */
+.front, .colgrid, .pairs, .pic2, .charts2, .grid2 { column-gap: var(--s5); row-gap: var(--s4); }
+.howgrid { column-gap: var(--s6); }
+/* item grids: 8px everywhere */
+.glist, .tiles, .kpis, .hgames, .verdict { gap: var(--s2); }
+.kpis { margin: var(--s3) 0; }
+/* side panels */
+.front-rail, .col-rail, .toc { padding: var(--s4) !important; border-radius: var(--r-lg); gap: var(--s4); }
+.rail-h, .front-rail .latest, .toc .kick, .col-links, .col-rail #np .notes > .row:first-child { border-top: 3px solid var(--rule); padding-top: var(--s2); }
+.front-rail .latest { margin-top: var(--s5); }
+/* home */
+.ticker { margin: 0 0 var(--s5); border-radius: var(--r); }
+.hero { margin-bottom: var(--s3); border-radius: var(--r-lg); }
+.lead-art h1 { font-size: 32px; } .col h1 { font-size: 36px; }
+/* footer */
+footer.sitefoot { margin-top: var(--s6); }
+@media (max-width: 560px) {
+  main { padding: var(--s4) var(--s4) var(--s6); }
+  h1 { font-size: 30px; } .lead-art h1, .col h1 { font-size: 26px; }
+  main h2 { font-size: 19px; margin-top: var(--s5); }
+  .ticker { margin: calc(-1 * var(--s2)) calc(-1 * var(--s4)) var(--s4); border-radius: 0; }
+}
