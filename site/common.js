@@ -209,7 +209,7 @@ function findKick(K, y, a, h, near) {
 }
 async function kickoffs() { try { return await getJSON("kickoffs"); } catch (e) { return {}; } }
 // ---------- newsletter signup (Buttondown, list "sundayledger") ----------
-function subscribeBox(el, line = "The column, in your inbox every week. Free.") {
+function subscribeBox(el, line = "New NFL articles and the model's numbers in your inbox. Free.") {
   if (!el) return;
   el.innerHTML = `<form class="sub" action="https://buttondown.com/api/emails/embed-subscribe/sundayledger" method="post" target="_blank">
     <div><div class="kick">The newsletter</div><p>${line}</p></div>

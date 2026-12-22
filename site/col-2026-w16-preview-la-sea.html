@@ -20,7 +20,7 @@
 <script>window.SLUG = "2026-w16-preview-la-sea";</script>
 <script src="common.js"></script>
 <script>
-nav("columns.html"); subscribeBox($("#sub2"), "Get the next column by email. Free, every week.");
+nav("columns.html"); subscribeBox($("#sub2"), "Get new articles by email. Free.");
 (async () => {
   const slug = window.SLUG || new URLSearchParams(location.search).get("c") || "";
   const cols = window.DRAFT ? await getJSON("drafts") : await getJSON("columns"), c = cols.find((x) => x.slug === slug);
