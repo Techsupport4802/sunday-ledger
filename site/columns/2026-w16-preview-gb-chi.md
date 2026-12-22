@@ -1,11 +1,12 @@
 ---
 type: preview
-title: Packers at Bears, Green Bay's last real shot
+title: Packers (8-6) at Bears (11-3)
 dek: Green Bay embarrassed Chicago in October. The Packers need a repeat on Christmas morning to keep their season alive.
 date: 2026-12-22
 season: 2026
 week: 16
 teams: GB, CHI
+photo: <a id='V__dhrYtQo9nfeaJYaA0Jg' class='gie-single' href='https://www.gettyimages.com/detail/2310071668' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'V__dhrYtQo9nfeaJYaA0Jg',sig:'Pjn5e7PfYUcTfFUA75CvvpzhbxTgp3rTMSb5a0FVZOY=',w:'594px',h:'396px',items:'2310071668',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The last time these two played, Green Bay ran Chicago out of Lambeau 31-7 in Week 5. By the model's game grades it's still the Bears' worst game of the season. Since then the Bears have gone 8-1 and look like a real contender, while the Packers have slid to 8-6 and fourth in their own division. Now Green Bay goes to Soldier Field on Christmas morning needing a repeat to keep its season alive.
 

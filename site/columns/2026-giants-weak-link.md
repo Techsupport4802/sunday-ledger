@@ -5,6 +5,7 @@ dek: New York has all but locked up the NFC East. The model says it's the weak l
 date: 2026-12-22
 season: 2026
 teams: NYG
+photo: <a id='q2IpyJAyQ31Cx08CEd6wNQ' class='gie-single' href='https://www.gettyimages.com/detail/2310072728' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'q2IpyJAyQ31Cx08CEd6wNQ',sig:'aAKWda1K35WVCtxBEDSGDbX7CPO_emG-oVY8XxHTL0s=',w:'594px',h:'396px',items:'2310072728',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The New York Giants have all but clinched the NFC East. The model gives them a 98% chance to win the division. But at 8-5-1 with one of the easiest schedules in the league, they look like the weak link in an otherwise stacked NFC playoff picture. Because they're leading their division, they're likely to host a playoff game, and no matter who comes to MetLife, they'll be the underdog.
 

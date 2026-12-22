@@ -5,6 +5,7 @@ dek: San Francisco is 13-1 and No. 1 by a wide margin. History says that still i
 date: 2026-12-22
 season: 2026
 teams: SF, SEA
+photo: <a id='6eijP7qySWlaQhqCjLsjHg' class='gie-single' href='https://www.gettyimages.com/detail/2310414676' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'6eijP7qySWlaQhqCjLsjHg',sig:'S5tg6e7DF4fMW3H_zWMTyXudTqFxItNhBrEwlnm9XPU=',w:'594px',h:'396px',items:'2310414676',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The San Francisco 49ers are 13-1. Their one loss was an honestly embarrassing 29-20 defeat in Atlanta in Week 7, but they've rebounded by winning seven straight since. They're outscoring teams by 10.6 points a game, they've all but locked up the NFC's No. 1 seed (98%), and the model gives them a 29% chance to win the Super Bowl. That's the best chance of any team.
 

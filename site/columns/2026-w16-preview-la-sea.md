@@ -1,11 +1,12 @@
 ---
 type: preview
-title: Rams at Seahawks, the first of two that decide the last NFC spot
+title: Rams (8-6) at Seahawks (9-5)
 dek: Seattle can nearly lock up a playoff spot on Christmas night. A Rams loss pretty much ends their season.
 date: 2026-12-22
 season: 2026
 week: 16
 teams: LA, SEA
+photo: <a id='xjVgPaOER9ZObgLNeq1KSA' class='gie-single' href='https://www.gettyimages.com/detail/2311057952' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'xjVgPaOER9ZObgLNeq1KSA',sig:'Nseo6UvxwkrlQb_rC0GmRQ9A7sxvYg4l0sE96KCy4OE=',w:'594px',h:'396px',items:'2311057952',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Eleven months after Seattle beat the Rams in the NFC Championship, these two meet again on Christmas night, and both look to salvage what's been a somewhat disappointing season. The Rams have struggled with injuries and with lackluster play from reigning MVP Matthew Stafford. The Seahawks have thrown away too many games with unnecessary turnovers. Neither team is where it expected to be in December, and they play twice in the last three weeks. The winner of this one has the inside track to the NFC's last playoff spot.
 

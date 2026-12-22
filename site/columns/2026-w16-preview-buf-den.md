@@ -1,11 +1,12 @@
 ---
 type: preview
-title: Bills at Broncos, and whether Denver is for real
+title: Bills (12-2) at Broncos (11-3)
 dek: The Broncos are 11-3 and the model still ranks them 12th. Christmas afternoon against Buffalo is the best test they'll get.
 date: 2026-12-22
 season: 2026
 week: 16
 teams: BUF, DEN
+photo: <a id='YIdmhecjRT1HpUb0MHkc9A' class='gie-single' href='https://www.gettyimages.com/detail/2311086762' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'YIdmhecjRT1HpUb0MHkc9A',sig:'PBXEtM4CxYyBy6VMUh7ZfbkKZvuLi9kHID-RmtJMm4Q=',w:'594px',h:'396px',items:'2311086762',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Denver is 11-3, leading the AFC West, and 8-0 in one-score games. The model doesn't buy it. It has the Broncos 12th in power rating, the lowest of any team with 11 wins, because they've outscored teams by only 2.7 points a game. On Christmas afternoon Buffalo comes to Mile High at 12-2 and 3rd in the ratings, and there's no better test of who's right about Denver.
 
