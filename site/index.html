@@ -114,13 +114,18 @@ async function glance() {
   const ids = Object.keys(K).filter((k) => +k.split("_")[0] === y).sort((a, b) => K[a].localeCompare(K[b]));
   const weeks = [...new Set(ids.map((k) => +k.split("_")[1]))].sort((a, b) => a - b);
   const wk = weeks.find((w) => ids.some((k) => +k.split("_")[1] === w && !BD.games[k])) ?? weeks.at(-1);
-  const showW = wk;
-  const G = ids.filter((k) => +k.split("_")[1] === showW);
-  $("#ticker").innerHTML = `<a class="tk-wk" href="picks.html?w=${showW}">Week ${showW}</a>` + G.map((id) => {
+  // last week's results stay up until 6am (Phoenix) on the day of the next week's first game
+  const lastW = weeks.filter((w) => w < wk).at(-1), inW = (w) => ids.filter((k) => +k.split("_")[1] === w);
+  const firstK = inW(wk).map((k) => K[k]).sort()[0];
+  const switchAt = firstK ? Date.parse(new Date(Date.parse(firstK) - 7 * 3600e3).toISOString().slice(0, 10) + "T13:00:00Z") : 0;
+  const showW = lastW && Date.now() < switchAt ? lastW : wk;
+  // each team is its own link to its team page, marked in its color; the bottom line opens the game
+  const tile = (id) => {
     const [, , a, h] = id.split("_"), b = BD.games[id];
-    const row = (t, sc, won) => `<span class="tk-t${b && !won ? " lost" : ""}"><b>${t}</b>${b ? `<span>${sc}</span>` : ""}</span>`;
-    return `<a class="tk" href="matchup.html?g=${id}">${row(a, b?.as_, b && b.as_ >= b.hs)}${row(h, b?.hs, b && b.hs >= b.as_)}<span class="tk-f">${b ? "Final" : fmtKick(K[id]).replace(/^\w+, /, "").replace(/:00/, "")}</span></a>`;
-  }).join("") + `<a class="tk-all" href="picks.html?w=${showW}">All games &rarr;</a>`;
+    const row = (t, sc, won) => `<a class="tk-t${b && !won ? " lost" : ""}" href="team.html?t=${t}" style="--tc:${teamLine(t)}"><b>${t}</b>${b ? `<span>${sc}</span>` : ""}</a>`;
+    return `<div class="tk">${row(a, b?.as_, b && b.as_ >= b.hs)}${row(h, b?.hs, b && b.hs >= b.as_)}<a class="tk-f" href="matchup.html?g=${id}">${b ? "Final" : fmtKick(K[id]).replace(/^\w+, /, "").replace(/:00/, "")}</a></div>`;
+  };
+  $("#ticker").innerHTML = `<a class="tk-wk" href="picks.html?w=${showW}">Week ${showW}</a>` + inW(showW).map(tile).join("") + `<a class="tk-all" href="picks.html?w=${showW}">All games &rarr;</a>`;
   const now = W0.weeks.at(-1), prev = W0.weeks.at(-2);
   const T = Object.entries(now.teams).sort((a, b) => a[1][1] - b[1][1]).slice(0, 5);
   $("#top10").innerHTML = T.map(([t, v]) => { const d = prev?.teams[t] ? prev.teams[t][1] - v[1] : 0;

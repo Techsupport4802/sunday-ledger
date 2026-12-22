@@ -730,3 +730,11 @@ footer.sitefoot { margin-top: var(--s6); }
 .morew-i b { font-size: 17px; line-height: 1.3; }
 .morew-i:hover b { text-decoration: underline; }
 .morew .more { display: inline-block; margin-top: var(--s3); }
+
+/* scoreboard: team links in team colors */
+.tk { color: inherit; }
+.tk-t { align-items: center; justify-content: flex-start !important; gap: 6px !important; color: inherit; text-decoration: none; border-left: 4px solid var(--tc); padding-left: 6px; border-radius: 1px; }
+.tk-t span:last-child { margin-left: auto; padding-left: 8px; }
+.tk-t:hover b { text-decoration: underline; }
+.tk-f { color: var(--mut); text-decoration: none; } .tk-f:hover { color: var(--acc); }
+.tk-wk { line-height: 1.25; text-align: left; }
