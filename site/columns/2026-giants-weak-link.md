@@ -37,7 +37,7 @@ That's the reality of a stacked NFC. The 5th, 6th and 7th seeds could each have 
 
 The Giants aren't the worst playoff team the model has seen. Since 2006, about one in five playoff teams finished the regular season ranked 15th or worse. The 2010 Seahawks made it at 7-9, ranked dead last, and then beat the defending champion Saints at home.
 
-That's the hope for New York. Since 2006, wild card hosts the model rated below their opponent have gone 16-23 in that first game. That's not great, but it's a lot better than the numbers say they should do. Home field and one bad half from the visitor can go a long way.
+That's the hope for New York. Since 2006, wild card hosts the model rated below their opponent have gone 16-23 in that first game. That's a 41% win rate. Not great, but it means roughly two of every five underdog hosts got through, and home field plus one bad half from the visitor can go a long way.
 
 The next test comes Monday night in Detroit.
 
