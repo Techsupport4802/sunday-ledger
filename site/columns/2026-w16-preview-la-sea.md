@@ -2,11 +2,10 @@
 type: preview
 title: Rams at Seahawks, the first of two that decide the last NFC spot
 dek: Seattle can nearly lock up a playoff spot on Christmas night. A Rams loss pretty much ends their season.
-date: 2026-12-23
+date: 2026-12-22
 season: 2026
 week: 16
 teams: LA, SEA
-status: draft
 ---
 Eleven months after Seattle beat the Rams in the NFC Championship, these two meet again on Christmas night, and both look to salvage what's been a somewhat disappointing season. The Rams have struggled with injuries and with lackluster play from reigning MVP Matthew Stafford. The Seahawks have thrown away too many games with unnecessary turnovers. Neither team is where it expected to be in December, and they play twice in the last three weeks. The winner of this one has the inside track to the NFC's last playoff spot.
 
@@ -16,7 +15,7 @@ Eleven months after Seattle beat the Rams in the NFC Championship, these two mee
 
 San Francisco, Carolina and the Giants are leading their divisions, and two of Chicago, Detroit and Minnesota will take wild cards out of the NFC North. That leaves one spot for Seattle, the Rams and Green Bay.
 
-Seattle's playoff chance is 77% right now. A win pushes it to 91%, and a loss drops it to 48%. For the Rams the swing is even bigger: 16% now, 40% with a win and 4% with a loss. No game this week moves the playoff picture more.
+Seattle's playoff chance is 77% right now. A win pushes it to 91%, and a loss drops it to 49%. For the Rams the swing is even bigger: 17% now, 41% with a win and 4% with a loss. No game this week moves the playoff picture more.
 
 {{odds SEA}}
 
@@ -37,6 +36,8 @@ When the Seahawks take care of the ball they've been really good. They've won th
 ## The picks
 
 **The model:** Seattle, 68% to win.
+
+**Vegas:** Seattle by 3.5.
 
 **Dante:** Seattle.
 

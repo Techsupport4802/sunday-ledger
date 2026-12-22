@@ -5,9 +5,8 @@ dek: San Francisco is 13-1 and No. 1 by a wide margin. History says that still i
 date: 2026-12-22
 season: 2026
 teams: SF, SEA
-status: draft
 ---
-The San Francisco 49ers are 13-1. Their one loss was an honestly embarrassing 29-20 defeat in Atlanta in Week 7, but they've rebounded by winning seven straight since. They're outscoring teams by 10.6 points a game, they've all but locked up the NFC's No. 1 seed (98%), and the model gives them a 29% chance to win the Super Bowl. No other team is close to that.
+The San Francisco 49ers are 13-1. Their one loss was an honestly embarrassing 29-20 defeat in Atlanta in Week 7, but they've rebounded by winning seven straight since. They're outscoring teams by 10.6 points a game, they've all but locked up the NFC's No. 1 seed (98%), and the model gives them a 29% chance to win the Super Bowl. That's the best chance of any team.
 
 {{odds SF}}
 
@@ -23,7 +22,7 @@ The model has them 1st in power rating at 1716, about 10 points better than an a
 
 The only real weaknesses are on defense. San Francisco is 13th in success rate allowed, which is good but not elite. The 49ers gave up 40 points to Dallas and 30 to Arizona. They won both of those games anyway, because the offense bailed them out.
 
-Their schedule has also been fairly easy, 22nd in the league in difficulty. But they've won pretty much every game they were supposed to, outside of one fluke loss in Atlanta, so they've made the most of it.
+Their schedule has also been fairly easy, 23rd in the league in difficulty. But they've won pretty much every game they were supposed to, outside of one fluke loss in Atlanta, so they've made the most of it.
 
 ## What history says
 
@@ -46,7 +45,7 @@ On a neutral field, here's the model's chance for San Francisco to win against e
 - Buffalo: 57%
 - Chicago: 60%
 - Jacksonville: 63%
-- Kansas City: 65%
+- Kansas City: 69%
 
 Seattle is honestly the biggest real threat. The Seahawks lost to the 49ers by just 3 points both times this season. If they can get their run game going and limit turnovers, they could beat San Francisco when it matters most.
 

@@ -2,11 +2,10 @@
 type: preview
 title: Bills at Broncos, and whether Denver is for real
 dek: The Broncos are 11-3 and the model still ranks them 12th. Christmas afternoon against Buffalo is the best test they'll get.
-date: 2026-12-23
+date: 2026-12-22
 season: 2026
 week: 16
 teams: BUF, DEN
-status: draft
 ---
 Denver is 11-3, leading the AFC West, and 8-0 in one-score games. The model doesn't buy it. It has the Broncos 12th in power rating, the lowest of any team with 11 wins, because they've outscored teams by only 2.7 points a game. On Christmas afternoon Buffalo comes to Mile High at 12-2 and 3rd in the ratings, and there's no better test of who's right about Denver.
 
@@ -14,7 +13,7 @@ Denver is 11-3, leading the AFC West, and 8-0 in one-score games. The model does
 
 ## What's on the line
 
-Both teams are already in, so this one is about the bye. Buffalo has an 85% chance at the AFC's top seed. Denver's chance is 14%, and it's 78% to win the division.
+Both teams are already in, so this one is about the bye. Buffalo has an 87% chance at the AFC's top seed. Denver's chance is 12%. After Kansas City lost to the Patriots on Monday night, Denver is 93% to win the division.
 
 A Bills win puts them two games up with two to play, and the race is basically over. If Denver wins, both teams are 12-3 and the Broncos own the head-to-head tiebreaker. That's a real shot at a week off and home field the whole way.
 
@@ -37,5 +36,7 @@ The question is how long the close-game magic lasts. Going 8-0 in one-score game
 ## The picks
 
 **The model:** Buffalo, 61% to win.
+
+**Vegas:** Buffalo by 3.
 
 **Dante:** Buffalo.

@@ -2,11 +2,10 @@
 type: preview
 title: Packers at Bears, Green Bay's last real shot
 dek: Green Bay embarrassed Chicago in October. The Packers need a repeat on Christmas morning to keep their season alive.
-date: 2026-12-23
+date: 2026-12-22
 season: 2026
 week: 16
 teams: GB, CHI
-status: draft
 ---
 The last time these two played, Green Bay ran Chicago out of Lambeau 31-7 in Week 5. By the model's game grades it's still the Bears' worst game of the season. Since then the Bears have gone 8-1 and look like a real contender, while the Packers have slid to 8-6 and fourth in their own division. Now Green Bay goes to Soldier Field on Christmas morning needing a repeat to keep its season alive.
 
@@ -14,9 +13,9 @@ The last time these two played, Green Bay ran Chicago out of Lambeau 31-7 in Wee
 
 ## What's on the line
 
-For Green Bay, almost everything. The Packers' playoff chance is 11%. A win gets them to 26%, and a loss drops them to 3%. They're chasing the same last NFC spot as Seattle and the Rams, and they'd need help even with a win.
+For Green Bay, almost everything. The Packers' playoff chance is 10%. A win gets them to 25%, and a loss drops them to 3%. They're chasing the same last NFC spot as Seattle and the Rams, and they'd need help even with a win.
 
-Chicago is going to the playoffs either way (99%), but the division is still wide open. The Bears and Lions are both 11-3, Minnesota is 10-4, and Chicago's chance to win the NFC North is 49%. The Bears play Detroit next week. A loss here would make that game a lot scarier, and it could cost them a home playoff game.
+Chicago is going to the playoffs either way (99%), but the division is still wide open. The Bears and Lions are both 11-3, Minnesota is 10-4, and Chicago's chance to win the NFC North is 48%. The Bears play Detroit next week. A loss here would make that game a lot scarier, and it could cost them a home playoff game.
 
 {{odds GB}}
 
@@ -35,5 +34,7 @@ The Bears have been winning the close ones too. They're 6-2 in one-score games, 
 ## The picks
 
 **The model:** Chicago, 67% to win.
+
+**Vegas:** Chicago by 3.5.
 
 **Dante:** Chicago.

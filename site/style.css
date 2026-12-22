@@ -721,3 +721,12 @@ footer.sitefoot { margin-top: var(--s6); }
 .draftbar { background: #fff3cd; color: #5c4400; border: 1px solid #f0d78a; border-radius: var(--r); padding: var(--s2) var(--s3); margin-bottom: var(--s4); font-size: 14px; }
 @media (max-width: 560px) { .emb-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #art > .tags { margin: var(--s3) 0 var(--s4); }
+
+/* more writing under the lead */
+.morew { margin-top: var(--s5); border-top: 3px solid var(--rule); padding-top: var(--s3); }
+.morew-h { font: 800 12px var(--sans, inherit); letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--s2); }
+.morew-i { display: block; padding: var(--s3) 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); text-decoration: none; color: inherit; }
+.morew-i .kick { display: block; font-size: 11px; margin-bottom: 2px; }
+.morew-i b { font-size: 17px; line-height: 1.3; }
+.morew-i:hover b { text-decoration: underline; }
+.morew .more { display: inline-block; margin-top: var(--s3); }

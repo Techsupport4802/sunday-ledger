@@ -5,7 +5,6 @@ dek: New York has all but locked up the NFC East. The model says it's the weak l
 date: 2026-12-22
 season: 2026
 teams: NYG
-status: draft
 ---
 The New York Giants have all but clinched the NFC East. The model gives them a 98% chance to win the division. But at 8-5-1 with one of the easiest schedules in the league, they look like the weak link in an otherwise stacked NFC playoff picture. Because they're leading their division, they're likely to host a playoff game, and no matter who comes to MetLife, they'll be the underdog.
 
@@ -15,7 +14,7 @@ The New York Giants have all but clinched the NFC East. The model gives them a 9
 
 The Giants have been outscored this season, by an average of 1.0 points a game. They're 8-5-1 anyway because they've won the close ones: 7-2 in one-score games. Their schedule hasn't been hard either. It ranks 28th in the league in difficulty, so only four teams have had an easier path.
 
-The model has them 15th in power rating and 17th in season grade. Both put them right in the middle of the league, below every other NFC team that's in the playoff race.
+The model has them 17th in both power rating and season grade. That's right in the middle of the league, below every other NFC team that's in the playoff race.
 
 {{rating NYG}}
 
@@ -23,7 +22,7 @@ Their recent performances haven't been encouraging. They're 2-2 over the last fo
 
 ## Underdogs at home
 
-Winning the division almost guarantees the Giants a home game on Wild Card weekend. They're the No. 3 seed 60% of the time and No. 4 most of the rest. That means their opponent will likely be a wild card out of the NFC North, or Seattle. Every one of those teams is better than New York by the model's numbers.
+Winning the division almost guarantees the Giants a home game on Wild Card weekend. They're the No. 3 seed 60% of the time and No. 4 nearly all the rest. That means their opponent will likely be a wild card out of the NFC North, or Seattle. Every one of those teams is better than New York by the model's numbers.
 
 If the playoffs started today, here's the Giants' chance to win at home against each likely opponent:
 
