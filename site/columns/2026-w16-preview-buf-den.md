@@ -38,4 +38,4 @@ The question is how long the close-game magic lasts. Going 8-0 in one-score game
 
 **The model:** Buffalo, 61% to win.
 
-**Dante:** *(your pick)*
+**Dante:** Buffalo.

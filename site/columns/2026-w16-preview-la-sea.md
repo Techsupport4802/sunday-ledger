@@ -38,6 +38,6 @@ When the Seahawks take care of the ball they've been really good. They've won th
 
 **The model:** Seattle, 68% to win.
 
-**Dante:** *(your pick)*
+**Dante:** Seattle.
 
 They meet again at SoFi in Week 18. If the Rams steal this one, that game could be for the spot.

@@ -36,4 +36,4 @@ The Bears have been winning the close ones too. They're 6-2 in one-score games, 
 
 **The model:** Chicago, 67% to win.
 
-**Dante:** *(your pick)*
+**Dante:** Chicago.
