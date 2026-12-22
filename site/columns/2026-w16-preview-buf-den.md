@@ -8,23 +8,29 @@ week: 16
 teams: BUF, DEN
 status: draft
 ---
-Denver is 11-3 and 8-0 in one-score games. The model has them 12th in power rating, the lowest of any team with 11 wins. They're outscoring teams by 2.7 points a game. Buffalo is a fair test of who's right: the Bills are 12-2 and 3rd in the ratings.
+Denver is 11-3, leading the AFC West, and 8-0 in one-score games. The model doesn't buy it. It has the Broncos 12th in power rating, the lowest of any team with 11 wins, because they've outscored teams by only 2.7 points a game. On Christmas afternoon Buffalo comes to Mile High at 12-2 and 3rd in the ratings, and there's no better test of who's right about Denver.
 
 {{matchup BUF DEN}}
 
 ## What's on the line
 
-Both teams are already in, so this is about the bye. Buffalo has an 85% chance at the AFC's top seed. Denver's chance is 14%, and it's 78% to win its division.
+Both teams are already in, so this one is about the bye. Buffalo has an 85% chance at the AFC's top seed. Denver's chance is 14%, and it's 78% to win the division.
 
-A Bills win would put them two games up with two to play, and that's close to the end of the race. If Denver wins, both teams are 12-3 and the Broncos own the head-to-head tiebreaker.
+A Bills win puts them two games up with two to play, and the race is basically over. If Denver wins, both teams are 12-3 and the Broncos own the head-to-head tiebreaker. That's a real shot at a week off and home field the whole way.
 
 {{odds DEN}}
 
-## Where it gets decided
+## Keys to victory for the Bills
 
-Each team's strength runs into the other's. Buffalo's offense is 2nd in EPA per play. Denver's defense is 4th in success rate allowed, and it's the reason the Broncos are 11-3. On the other side, Denver's offense is 23rd in success rate, and Buffalo's defense is 26th. Something has to give at both ends.
+Don't let it turn into a Denver game. The Broncos win ugly, low-scoring games, and Buffalo's offense is built to avoid those. The Bills are 2nd in EPA per play and score 30.3 points a game, and Josh Allen has to make Denver's defense play from behind.
 
-The worry for Denver is that close games don't stay close forever. Going 8-0 in one-score games usually means some luck, and the model grades how a team played as well as the result. Their last two wins were by 2 points over the Jets and by 1 over the Raiders.
+The other side is the worry. Buffalo's defense is 26th in success rate allowed, so even a below-average offense can stay on schedule against it. The Bills have been in a lot of shootouts lately, beating Green Bay 40-37 and Chicago 34-28.
+
+## Keys to victory for the Broncos
+
+Keep it close and let the defense win it. Denver's defense is 4th in success rate allowed, and it's the reason the Broncos are 11-3. Bo Nix and an offense that ranks 23rd in success rate don't need to win a shootout. They need to avoid mistakes, and they've done that: 13 giveaways all season. Only eight teams have fewer.
+
+The question is how long the close-game magic lasts. Going 8-0 in one-score games usually means some luck, and the model grades how a team played as well as the result. Denver's last two wins were by 2 over the Jets and by 1 over the Raiders. Against Buffalo it probably needs one more.
 
 {{rating DEN}}
 
@@ -32,4 +38,4 @@ The worry for Denver is that close games don't stay close forever. Going 8-0 in 
 
 **The model:** Buffalo, 61% to win.
 
-**Dante:** *(your pick and a line or two on why)*
+**Dante:** *(your pick)*

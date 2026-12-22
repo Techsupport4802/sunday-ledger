@@ -8,23 +8,29 @@ week: 16
 teams: LA, SEA
 status: draft
 ---
-The NFC playoff field is close to set. San Francisco, Carolina and the Giants are leading their divisions, and two of Chicago, Detroit and Minnesota get wild cards. That leaves one spot, and three teams want it: Seattle, the Rams and Green Bay. The Rams and Seahawks play each other twice in the last three weeks, starting Christmas night.
+Eleven months after Seattle beat the Rams in the NFC Championship, these two meet again on Christmas night, and both look to salvage what's been a somewhat disappointing season. The Rams have struggled with injuries and with lackluster play from reigning MVP Matthew Stafford. The Seahawks have thrown away too many games with unnecessary turnovers. Neither team is where it expected to be in December, and they play twice in the last three weeks. The winner of this one has the inside track to the NFC's last playoff spot.
 
 {{matchup LA SEA}}
 
 ## What's on the line
 
-Seattle's playoff chance is 77% right now. A win puts it at 91%, and a loss drops it to 48%. For the Rams it's bigger: 16% now, 40% with a win and 4% with a loss. No game this week moves the playoff picture more.
+San Francisco, Carolina and the Giants are leading their divisions, and two of Chicago, Detroit and Minnesota will take wild cards out of the NFC North. That leaves one spot for Seattle, the Rams and Green Bay.
+
+Seattle's playoff chance is 77% right now. A win pushes it to 91%, and a loss drops it to 48%. For the Rams the swing is even bigger: 16% now, 40% with a win and 4% with a loss. No game this week moves the playoff picture more.
 
 {{odds SEA}}
 
-## Where it gets decided
+## Keys to victory for the Rams
 
-This is the Rams' offense against Seattle's defense. Los Angeles is 3rd in the league in success rate, so they stay on schedule better than almost anyone. Seattle's defense is 3rd in success rate allowed and 4th in EPA allowed. Something gives.
+Lock down Jaxon Smith-Njigba and hope a battered receiver room is enough against one of the best defenses in the league. Seattle's defense is 3rd in success rate allowed and 4th in EPA allowed, so the Rams won't get much for free.
 
-Seattle has been the better team lately. Over their last four games they've won by an average of 14.8 points, and their only loss since October was by 3 points at San Francisco. The Rams beat Dallas last week, but before that they lost to Kansas City and San Francisco and scored 22 points across those two games.
+Their offense can still move the ball when it's healthy. The Rams are 3rd in the league in success rate, and they stay on schedule better than almost anyone. The problem has been the big games. They lost to Kansas City and San Francisco in back-to-back weeks and scored 22 points across both before beating Dallas last week. Stafford has to play like the guy who won MVP, because Seattle won't give up many long drives.
 
-The model has Seattle 2nd in the league in power rating, behind only the 49ers. That's higher than a 9-5 record suggests, and it's why the Seahawks are clear favorites at home.
+## Keys to victory for the Seahawks
+
+Lean on the run to set up explosive play-action shots to JSN, and stop handing the ball away. Seattle has 18 giveaways this season, and a couple of those losses came down to turnovers it didn't need to make.
+
+When the Seahawks take care of the ball they've been really good. They've won their last four games by an average of 14.8 points, and their only loss since October was by 3 at San Francisco. The model has Seattle 2nd in the league in power rating, behind only the 49ers. That's a lot higher than a 9-5 record suggests, and it's why the Seahawks are clear favorites at home.
 
 {{rating SEA}}
 
@@ -32,6 +38,6 @@ The model has Seattle 2nd in the league in power rating, behind only the 49ers. 
 
 **The model:** Seattle, 68% to win.
 
-**Dante:** *(your pick and a line or two on why)*
+**Dante:** *(your pick)*
 
-They meet again at SoFi in Week 18. If the Rams win this one, that game could be for the spot.
+They meet again at SoFi in Week 18. If the Rams steal this one, that game could be for the spot.

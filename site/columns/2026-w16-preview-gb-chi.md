@@ -8,26 +8,32 @@ week: 16
 teams: GB, CHI
 status: draft
 ---
-The last time these two played, Green Bay won 31-7 at Lambeau in Week 5. By the model's game grades it's still Chicago's worst game of the season. The Bears have gone 8-1 since.
+The last time these two played, Green Bay ran Chicago out of Lambeau 31-7 in Week 5. By the model's game grades it's still the Bears' worst game of the season. Since then the Bears have gone 8-1 and look like a real contender, while the Packers have slid to 8-6 and fourth in their own division. Now Green Bay goes to Soldier Field on Christmas morning needing a repeat to keep its season alive.
 
 {{matchup GB CHI}}
 
 ## What's on the line
 
-For Green Bay, almost everything. The Packers are 8-6 and fourth in their own division, and their playoff chance is 11%. A win gets them to 26%. A loss drops them to 3%.
+For Green Bay, almost everything. The Packers' playoff chance is 11%. A win gets them to 26%, and a loss drops them to 3%. They're chasing the same last NFC spot as Seattle and the Rams, and they'd need help even with a win.
 
-Chicago is going to the playoffs either way (99%). What it's playing for is the division. The Bears and Lions are both 11-3, Minnesota is 10-4, and Chicago's chance to win the NFC North is 49%. Chicago and Detroit play each other next week, so a loss here would make that game a lot scarier.
+Chicago is going to the playoffs either way (99%), but the division is still wide open. The Bears and Lions are both 11-3, Minnesota is 10-4, and Chicago's chance to win the NFC North is 49%. The Bears play Detroit next week. A loss here would make that game a lot scarier, and it could cost them a home playoff game.
 
 {{odds GB}}
 
-## Where it gets decided
+## Keys to victory for the Packers
 
-Turnovers. Green Bay's defense has forced 25 takeaways, tied with Tampa Bay for the most in the league. Chicago's offense has given it away 21 times. Outside of the takeaways, the Packers' defense isn't good: 23rd in success rate allowed. If Caleb Williams protects the ball, the Bears should be able to move it.
+Take the ball away. Green Bay's defense has forced 25 turnovers, tied with Tampa Bay for the most in the league, and that's been the whole identity. Outside of the takeaways the defense hasn't been good. It's 23rd in success rate allowed, so if the Packers don't win the turnover battle, Chicago should be able to move the ball all morning.
 
-The Packers' recent form isn't great either. They lost to Minnesota by 20 and to the Rams by 13, and they gave up 40 to Buffalo in a 3-point loss. Their two wins in that stretch came against New Orleans and Miami.
+Jordan Love also has to keep up. The offense has been up and down, and lately the Packers lost to Minnesota by 20 and to the Rams by 13 and gave up 40 to Buffalo. Their two wins in that stretch came against New Orleans and Miami.
+
+## Keys to victory for the Bears
+
+Protect the football. Caleb Williams and the Bears' offense have given it away 21 times, which plays right into what Green Bay wants. If Williams plays clean, Chicago's offense (9th in both success rate and EPA) has a clear edge over that Packers defense.
+
+The Bears have been winning the close ones too. They're 6-2 in one-score games, and their only loss since Week 5 was a 6-point game in Buffalo last week. Play the way they have since October and they get revenge for Week 5.
 
 ## The picks
 
 **The model:** Chicago, 67% to win.
 
-**Dante:** *(your pick and a line or two on why)*
+**Dante:** *(your pick)*
