@@ -89,5 +89,28 @@
   "words": 460,
   "notes": {},
   "missing": []
+ },
+ {
+  "slug": "2026-niners-unstoppable",
+  "type": "feature",
+  "label": "Feature",
+  "teams": [
+   "SF",
+   "SEA"
+  ],
+  "draft": true,
+  "token": "d9cd1e5ee58b",
+  "title": "Is anyone stopping the 49ers?",
+  "dek": "San Francisco is 13-1 and No. 1 by a wide margin. History says that still isn't enough.",
+  "photo": "",
+  "season": 2026,
+  "week": null,
+  "date": "2026-12-22",
+  "by": "",
+  "excerpt": "The San Francisco 49ers are 13-1. Their one loss was an honestly embarrassing 29-20 defeat in Atlanta in Week 7, but they've rebounded by winning seven straight since. They're outscoring teams by 10.6 points a game, they've all but locked up the NFC's No. 1 seed (98%), and the model gives them a 29% chance to win the S",
+  "lede": "The San Francisco 49ers are 13-1. Their one loss was an honestly embarrassing 29-20 defeat in Atlanta in Week 7, but they've rebounded by winning seven straight since. They're outscoring teams by 10.6 points a game, they've all but locked up the NFC's No. 1 seed (98%), and the model gives them a 29% chance to win the Super Bowl. No other team is close to that.",
+  "words": 465,
+  "notes": {},
+  "missing": []
  }
 ]
