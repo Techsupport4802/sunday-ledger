@@ -1,1 +1,78 @@
-[]
+[
+ {
+  "slug": "2026-patriots-devito",
+  "type": "feature",
+  "label": "Feature",
+  "teams": [
+   "NE",
+   "NYJ"
+  ],
+  "draft": true,
+  "token": "6231baafb104",
+  "title": "The Patriots are a playoff team, backup quarterback and all",
+  "dek": "New England has played the second-hardest schedule in football, just won in Kansas City, and is 76% to make the playoffs. Sunday at the Jets is a must-win anyway.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-26",
+  "by": "",
+  "excerpt": "Nobody gave New England much of a chance on Monday night. Vegas had Kansas City by 10.5 at home, and the model gave the Patriots a 24% chance. With Tommy DeVito at quarterback, they went into Arrowhead and won 23-20.",
+  "lede": "Nobody gave New England much of a chance on Monday night. Vegas had Kansas City by 10.5 at home, and the model gave the Patriots a 24% chance. With Tommy DeVito at quarterback, they went into Arrowhead and won 23-20.",
+  "words": 309,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-records-that-lie",
+  "type": "analysis",
+  "label": "Analysis",
+  "teams": [
+   "DEN",
+   "NYG",
+   "KC",
+   "SEA",
+   "CLE"
+  ],
+  "draft": true,
+  "token": "7accfddcf655",
+  "title": "Good wins, bad wins, and the records that are lying",
+  "dek": "A win is a win in the standings. The model doesn't see it that way, and it says a few records this year are telling the wrong story.",
+  "photo": "",
+  "season": 2026,
+  "week": null,
+  "date": "2026-12-25",
+  "by": "",
+  "excerpt": "The standings only care if you won. The idea behind this whole model is that how you won matters too. Beating a bad team by a field goal isn't the same as beating a good team by three touchdowns, and losing a close one on the road to a contender can say more about a team than a sloppy win at home.",
+  "lede": "The standings only care if you won. The idea behind this whole model is that how you won matters too. Beating a bad team by a field goal isn't the same as beating a good team by three touchdowns, and losing a close one on the road to a contender can say more about a team than a sloppy win at home.",
+  "words": 513,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-model-vs-vegas",
+  "type": "analysis",
+  "label": "Analysis",
+  "teams": [
+   "DET",
+   "MIN",
+   "NE",
+   "TB",
+   "KC",
+   "DEN"
+  ],
+  "draft": true,
+  "token": "7c247e315ecc",
+  "title": "Where the model and Vegas disagree",
+  "dek": "Ten teams the betting market sees differently than the model does, and one game this week where they pick opposite sides.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-24",
+  "by": "",
+  "excerpt": "Vegas is good at this. Since 2019, the betting favorite has won 66.4% of the time, and the model has picked 64.5% correctly. So when the two disagree, the smart money is usually on Vegas. That's exactly why the disagreements are interesting. Either the model is seeing something the market isn't, or it's missing somethi",
+  "lede": "Vegas is good at this. Since 2019, the betting favorite has won 66.4% of the time, and the model has picked 64.5% correctly. So when the two disagree, the smart money is usually on Vegas. That's exactly why the disagreements are interesting. Either the model is seeing something the market isn't, or it's missing something the market knows, like an injury or a quarterback change.",
+  "words": 436,
+  "notes": {},
+  "missing": []
+ }
+]

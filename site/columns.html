@@ -20,7 +20,7 @@
 <script>
 nav("columns.html"); subscribeBox($("#sub3"));
 (async () => {
-  const cols = await getJSON("columns");
+  const cols = await getColumns();
   $("#none").classList.toggle("hide", cols.length > 0);
   const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
   const types = [...new Set(cols.map((c) => c.type || "column"))], q = new URLSearchParams(location.search);

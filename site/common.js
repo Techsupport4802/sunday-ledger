@@ -226,7 +226,9 @@ function subscribeBox(el, line = "New NFL articles and the model's numbers in yo
 }
 // ---------- team notes from the weekly column ----------
 const mdi = (x, link = false, y = null) => md(x, link, y).replace(/^<p>|<\/p>$/g, "");
-async function getColumns() { try { return await getJSON("columns"); } catch (e) { return []; } }
+// a piece dated in the future stays off lists until 5am Phoenix time on its date (12:00 UTC)
+const isOut = (c) => !c.date || Date.now() >= Date.parse(c.date + "T12:00:00Z");
+async function getColumns() { try { return (await getJSON("columns")).filter(isOut); } catch (e) { return []; } }
 // ---------- articles: every piece of writing, the weekly column included ----------
 const artKick = (c) => c.type === "column" || !c.type ? `The column &middot; Week ${c.week}` : `${c.label} &middot; ${new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
 const artUrl = (c) => (c.draft ? `preview-${c.token}.html` : `col-${c.slug}.html`);
