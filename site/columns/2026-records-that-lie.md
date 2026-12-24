@@ -1,6 +1,6 @@
 ---
 type: analysis
-title: Good wins, bad wins, and the records that are lying
+title: Good Wins, Bad Wins, and Lyin' Records
 dek: A win is a win in the standings. The model doesn't see it that way, and it says a few records this year are telling the wrong story.
 date: 2026-12-25
 season: 2026
