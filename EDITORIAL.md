@@ -6,15 +6,15 @@ Dante Cericola runs the site. Claude drafts, Dante reads, adds his takes and app
 
 | Day | Piece | Type |
 |---|---|---|
-| Monday | Three in-depth breakdowns of Sunday's best games | recap |
-| Tuesday | Dante's weekly column (he writes the notes), plus "Movers": the biggest power-rating risers and fallers and why | column / analysis |
+| Monday | Hot take reacting to Sunday (scores only, no play-by-play needed) | take |
+| Tuesday | Three in-depth breakdowns of the week's best games (play-by-play is in by Tuesday), plus Dante's weekly column (he writes the notes) | recap / column |
 | Wednesday | Three previews of the week's best games (run `python3 tools/preview_picker.py <week>`) | preview |
 | Thursday | Picks day: model vs. Vegas for the week, Dante's picks against the model, the season scoreboard between them | analysis |
 | Friday | The feature: the week's best story, built out | feature |
 | Saturday | Upset Watch: the underdogs with the best real chance, or where the model thinks Vegas is most wrong | analysis |
 | Sunday | No article. Game day. | |
 
-Plus **hot takes** (type `take`) twice a week, Tuesday and Friday: short, opinionated, a clear stance in the headline, backed by one or two model numbers. Spicy is fine; wrong is not. Every number must be real.
+Plus **hot takes** (type `take`) twice a week, Monday and Friday: short, opinionated, a clear stance in the headline, backed by one or two model numbers. Spicy is fine; wrong is not. Every number must be real.
 
 Explainers about how the model works get `learn: yes` so they show on the How it works page.
 
