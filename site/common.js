@@ -39,12 +39,18 @@ function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) +
 const onColor = (c) => (contrast(c, "#ffffff") >= contrast(c, "#0e1116") ? "#ffffff" : "#0e1116"); // text that reads best on a team color
 const isDark = () => document.documentElement.dataset.theme === "dark";
 const pageBg = () => (isDark() ? "#0e1116" : "#ffffff");
-// a team color that shows up against the page: the main color if it does, else the second, else a lightened main color
-function teamLine(t) {
-  const [, , c1, c2] = TEAMS[t], bg = pageBg();
-  if (contrast(c1, bg) >= 3) return c1; if (contrast(c2, bg) >= 3) return c2;
-  return isDark() ? "#c9ced6" : "#2a2f37";
-}
+// each team's line color, hand-picked so it reads as that team and shows up on the page: [light mode, dark mode]
+const LINE = {
+  ARI: ["#97233F", "#E0456A"], ATL: ["#A71930", "#E8344D"], BAL: ["#241773", "#8A6EE0"], BUF: ["#00338D", "#3F82F0"],
+  CAR: ["#0085CA", "#1FA4EA"], CHI: ["#C83803", "#E8601C"], CIN: ["#FB4F14", "#FB4F14"], CLE: ["#FF3C00", "#FF5A1F"],
+  DAL: ["#003594", "#5A8EE6"], DEN: ["#FB4F14", "#FB5F28"], DET: ["#0076B6", "#38A8E8"], GB: ["#203731", "#3FA36B"],
+  HOU: ["#A71930", "#E0303F"], IND: ["#1E4E91", "#5A8FDB"], JAX: ["#006778", "#1FB0BF"], KC: ["#E31837", "#F23D55"],
+  LA: ["#E89A00", "#FFC93C"], LAC: ["#0080C6", "#3BB0EE"], LV: ["#101820", "#B8BEC1"], MIA: ["#008E97", "#16BAC4"],
+  MIN: ["#4F2683", "#9A72DA"], NE: ["#002244", "#5B83C7"], NO: ["#9F8958", "#D3BC8D"], NYG: ["#0B2265", "#4A72E0"],
+  NYJ: ["#125740", "#2FAE78"], PHI: ["#004C54", "#2A9AA3"], PIT: ["#FFB612", "#FFB612"], SF: ["#AA0000", "#E33A3A"],
+  SEA: ["#69BE28", "#69BE28"], TB: ["#D50A0A", "#F0383A"], TEN: ["#4B92DB", "#5CA4EC"], WAS: ["#5A1414", "#C9534F"],
+};
+const teamLine = (t) => (LINE[t] ? LINE[t][isDark() ? 1 : 0] : isDark() ? "#c9ced6" : "#2a2f37");
 // a team color with letters on it: if neither white nor black letters reach 4.5:1, darken the color a little until white does
 function tileColor(c) {
   if (Math.max(contrast(c, "#ffffff"), contrast(c, "#0e1116")) >= 4.5) return c;
