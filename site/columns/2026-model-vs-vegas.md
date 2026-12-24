@@ -6,7 +6,6 @@ date: 2026-12-24
 season: 2026
 week: 16
 teams: DET, MIN, NE, TB, KC, DEN
-status: draft
 photo: <a id='d_f9m96KRctWFNk0-ZlUCg' class='gie-single' href='https://www.gettyimages.com/detail/2310602688' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'d_f9m96KRctWFNk0-ZlUCg',sig:'p_5kYMnqPSKnZIjtNN8USGVydE0C5_y9ucCNahhA7vo=',w:'594px',h:'396px',items:'2310602688',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Vegas is good at this. Since 2019, the betting favorite has won 66.4% of the time, and the model has picked 64.5% correctly. So when the two disagree, the smart money is usually on Vegas. That's exactly why the disagreements are interesting. Either the model is seeing something the market isn't, or it's missing something the market knows, like an injury or a quarterback change.

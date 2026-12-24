@@ -5,7 +5,6 @@ dek: A win is a win in the standings. The model doesn't see it that way, and it 
 date: 2026-12-25
 season: 2026
 teams: DEN, NYG, KC, SEA, CLE
-status: draft
 learn: yes
 photo: <a id='yi-cFZeuSy9z9zS7VKVtIg' class='gie-single' href='https://www.gettyimages.com/detail/2310594890' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'yi-cFZeuSy9z9zS7VKVtIg',sig:'FRjVi-74LdiNNHGHqU95CD_rrI8wJXD2ogDl6Bb0-WI=',w:'594px',h:'396px',items:'2310594890',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---

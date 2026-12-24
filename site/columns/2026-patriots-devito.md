@@ -6,7 +6,6 @@ date: 2026-12-26
 season: 2026
 week: 16
 teams: NE, NYJ
-status: draft
 photo: <a id='DKUQ522IR89Cz_DAF4f0RA' class='gie-single' href='https://www.gettyimages.com/detail/2311438100' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'DKUQ522IR89Cz_DAF4f0RA',sig:'lSE05U8RHxKBtbuJoNCvXtje_sCDRNVKq6hXNt7obeM=',w:'594px',h:'396px',items:'2311438100',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Nobody gave New England much of a chance on Monday night. Vegas had Kansas City by 10.5 at home, and the model gave the Patriots a 24% chance. With Tommy DeVito at quarterback, they went into Arrowhead and won 23-20.
