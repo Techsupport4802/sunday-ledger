@@ -55,11 +55,13 @@
 
   <h2>Credits</h2>
   <p>Elo ratings are Arpad Elo's idea, originally for chess. The quarterback adjustment and margin of victory approach build on FiveThirtyEight's NFL model. Postgame win expectancy was popularized by Bill Connelly. All data comes from <a href="https://github.com/nflverse">nflverse</a>. The four-way good win, bad win idea and the -1 to 1 grade are this project's own.</p>
-</div><aside class="toc"><div class="kick">On this page</div><a href="#power">The power rating</a><a href="#qb">Quarterbacks, home field and new seasons</a><a href="#grade">The season grade</a><a href="#odds">Playoff odds</a><a href="#breakdown">Game breakdowns</a><a href="#race">The race</a><a href="#test">How I know it works, and what didn't</a></aside></div>
+</div><aside class="toc"><div class="kick">On this page</div><a href="#power">The power rating</a><a href="#qb">Quarterbacks, home field and new seasons</a><a href="#grade">The season grade</a><a href="#odds">Playoff odds</a><a href="#breakdown">Game breakdowns</a><a href="#race">The race</a><a href="#test">How I know it works, and what didn't</a><div id="learn"></div></aside></div>
 </main>
 <script src="common.js"></script>
 <script>
 nav("how.html");
+// articles that explain the model, tagged "learn: yes"
+getColumns().then((cols) => { const L = cols.filter((c) => c.learn); if (L.length) $("#learn").innerHTML = `<div class="kick learn-h">Read more</div>${L.map((c) => `<a href="${artUrl(c)}">${c.title}</a>`).join("")}`; });
 (async () => {
   const m = await getJSON("meta"), P = m.params, x = m.example;
   const set = (c, v) => $$("." + c).forEach((e) => (e.textContent = v));

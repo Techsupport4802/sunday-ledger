@@ -5,6 +5,7 @@ dek: One sentence under the headline.
 date: 2026-12-22
 teams: CAR, CIN
 status: draft
+learn: no
 photo:
 by:
 ---

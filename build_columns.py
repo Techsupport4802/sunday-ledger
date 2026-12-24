@@ -103,7 +103,7 @@ def parse(path):
     plain = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", re.sub(r"\*+", "", first)).strip()
     draft = head.get("status", "").lower() == "draft"
     words = len([w for w in re.sub(r"(?m)^(\{\{.*\}\}|<a id=.*)$", "", body).split()])
-    return {"slug": name[:-3], "type": typ, "label": TYPES[typ], "teams": tags, "draft": draft, "token": hashlib.sha1(("sl-preview:" + name[:-3]).encode()).hexdigest()[:12] if draft else "", "title": head["title"], "dek": head.get("dek", ""), "photo": photo_code(head.get("photo", ""), os.path.basename(path)), "season": int(head["season"]),
+    return {"slug": name[:-3], "type": typ, "label": TYPES[typ], "teams": tags, "draft": draft, "learn": str(head.get("learn", "")).lower() in ("yes", "true", "1"), "token": hashlib.sha1(("sl-preview:" + name[:-3]).encode()).hexdigest()[:12] if draft else "", "title": head["title"], "dek": head.get("dek", ""), "photo": photo_code(head.get("photo", ""), os.path.basename(path)), "season": int(head["season"]),
             "week": int(head["week"]) if head.get("week") else None, "date": head.get("date", ""), "by": head.get("by", ""), "excerpt": plain[:320], "lede": first.strip(), "words": words + sum(len(v.split()) for v in notes.values()),
             "notes": notes, "missing": sorted(TEAMS - set(notes)) if typ == "column" else []}
 

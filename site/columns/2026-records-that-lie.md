@@ -6,6 +6,8 @@ date: 2026-12-25
 season: 2026
 teams: DEN, NYG, KC, SEA, CLE
 status: draft
+learn: yes
+photo: <a id='yi-cFZeuSy9z9zS7VKVtIg' class='gie-single' href='https://www.gettyimages.com/detail/2310594890' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'yi-cFZeuSy9z9zS7VKVtIg',sig:'FRjVi-74LdiNNHGHqU95CD_rrI8wJXD2ogDl6Bb0-WI=',w:'594px',h:'396px',items:'2310594890',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The standings only care if you won. The idea behind this whole model is that how you won matters too. Beating a bad team by a field goal isn't the same as beating a good team by three touchdowns, and losing a close one on the road to a contender can say more about a team than a sloppy win at home.
 

@@ -8,6 +8,7 @@
    "DEN"
   ],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "Bills (12-2) at Broncos (11-3)",
   "dek": "The Broncos are 11-3 and the model still ranks them 12th. Christmas afternoon against Buffalo is the best test they'll get.",
@@ -31,6 +32,7 @@
    "CHI"
   ],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "Packers (8-6) at Bears (11-3)",
   "dek": "Green Bay embarrassed Chicago in October. The Packers need a repeat on Christmas morning to keep their season alive.",
@@ -54,6 +56,7 @@
    "SEA"
   ],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "Rams (8-6) at Seahawks (9-5)",
   "dek": "Seattle can nearly lock up a playoff spot on Christmas night. A Rams loss pretty much ends their season.",
@@ -76,6 +79,7 @@
    "NYG"
   ],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "The Giants are about to host a playoff game they probably shouldn't win",
   "dek": "New York has all but locked up the NFC East. The model says it's the weak link in a stacked NFC field.",
@@ -99,6 +103,7 @@
    "SEA"
   ],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "Is anyone stopping the 49ers?",
   "dek": "San Francisco is 13-1 and No. 1 by a wide margin. History says that still isn't enough.",
@@ -119,6 +124,7 @@
   "label": "The column",
   "teams": [],
   "draft": false,
+  "learn": false,
   "token": "",
   "title": "Panthers rout Bengals; Falcons stun Commies in thrilling Week 15",
   "dek": "Carolina is for real, Atlanta did the Giants a massive favor, and apparently the Jags don't need Trevor Lawrence to win.",

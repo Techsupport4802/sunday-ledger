@@ -753,3 +753,4 @@ aside.side .brand { padding: 0 8px 4px; } aside.side .brand img { width: 56px; h
 .mast { margin: 0 0 var(--s4); padding-bottom: var(--s3); text-align: center; border-bottom: 3px solid var(--rule); line-height: 1; }
 .mast a { font: italic 900 54px/1 var(--display); font-stretch: 75%; text-transform: uppercase; letter-spacing: .5px; color: var(--ink); text-decoration: none; }
 @media (max-width: 700px) { .mast a { font-size: 34px; } .mast { margin-bottom: var(--s3); } }
+.toc .learn-h { margin-top: var(--s4); }
