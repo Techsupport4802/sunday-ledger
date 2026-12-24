@@ -36,7 +36,7 @@ so a column edited or added on GitHub shows up on its own. Standard library only
 """
 import json, os, re, sys, hashlib
 
-TYPES = {"column": "The column", "feature": "Feature", "analysis": "Analysis", "preview": "Preview", "recap": "Recap"}
+TYPES = {"column": "The column", "feature": "Feature", "analysis": "Analysis", "preview": "Preview", "recap": "Breakdown", "take": "Hot take"}
 EMBED = re.compile(r"^\{\{\s*(rating|odds|matchup|top)\s+([^}]*)\}\}$")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))

@@ -31,7 +31,7 @@ nav("columns.html"); subscribeBox($("#sub3"));
     $$("#types button").forEach((b) => b.classList.toggle("on", b.dataset.t === want));
     const u = new URL(location.href); want ? u.searchParams.set("type", want) : u.searchParams.delete("type"); history.replaceState(null, "", u);
   };
-  const LBL = { column: "Columns", feature: "Features", analysis: "Analysis", preview: "Previews", recap: "Recaps" };
+  const LBL = { column: "Columns", feature: "Features", analysis: "Analysis", preview: "Previews", recap: "Breakdowns", take: "Hot takes" };
   $("#types").innerHTML = types.length > 1 ? `<button data-t="">All</button>` + types.map((t) => `<button data-t="${t}">${LBL[t] || t}</button>`).join("") : "";
   $$("#types button").forEach((b) => b.addEventListener("click", () => { want = b.dataset.t; draw(); }));
   draw();

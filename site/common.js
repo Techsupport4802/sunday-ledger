@@ -83,7 +83,7 @@ const TOC = {
   "rankings.html": [["rankings.html", "Power"], ["rankings.html?view=grade", "Season grade"], ["records.html", "All-time"]],
   "playoffs.html": [["playoffs.html", "Picture"], ["playoffs.html?tab=br", "Bracket"], ["playoffs.html?tab=stakes", "Stakes"], ["playoffs.html?tab=odds", "Odds"], ["playoffs.html?tab=race", "The race"]],
   "picks.html": [["picks.html", "This week"], ["picks.html?tab=record", "Track record"], ["picks.html?tab=dante", "Dante vs. the model"]],
-  "columns.html": [["columns.html", "All writing"], ["columns.html?type=column", "Columns"], ["columns.html?type=feature", "Features"], ["columns.html?type=preview", "Previews"]],
+  "columns.html": [["columns.html", "All writing"], ["columns.html?type=column", "Columns"], ["columns.html?type=feature", "Features"], ["columns.html?type=preview", "Previews"], ["columns.html?type=take", "Hot takes"]],
   "customize.html": [["customize.html", "Build your model"], ["gut.html", "Gut check"], ["blind.html", "Blind test"]],
 };
 const MENU_OF = { "records.html": "rankings.html", "gut.html": "customize.html", "blind.html": "customize.html" };   // pages that live under another menu item
