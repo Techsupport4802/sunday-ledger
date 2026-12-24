@@ -1,0 +1,56 @@
+# The Sunday Ledger: how articles get made
+
+Dante Cericola runs the site. Claude drafts, Dante reads, adds his takes and approves. Nothing goes public without his OK.
+
+## Weekly schedule (Phoenix time)
+
+| Day | Piece | Type |
+|---|---|---|
+| Monday | Three in-depth breakdowns of Sunday's best games | recap |
+| Tuesday | Dante's weekly column (he writes the notes), plus "Movers": the biggest power-rating risers and fallers and why | column / analysis |
+| Wednesday | Three previews of the week's best games (run `python3 tools/preview_picker.py <week>`) | preview |
+| Thursday | Picks day: model vs. Vegas for the week, Dante's picks against the model, the season scoreboard between them | analysis |
+| Friday | The feature: the week's best story, built out | feature |
+| Saturday | Upset Watch: the underdogs with the best real chance, or where the model thinks Vegas is most wrong | analysis |
+| Sunday | No article. Game day. | |
+
+Plus **hot takes** (type `take`) twice a week, Tuesday and Friday: short, opinionated, a clear stance in the headline, backed by one or two model numbers. Spicy is fine; wrong is not. Every number must be real.
+
+Explainers about how the model works get `learn: yes` so they show on the How it works page.
+
+## Front matter
+
+```
+type: column | feature | analysis | preview | recap | take
+title: ...          # previews: "Rams (8-6) at Seahawks (9-5)", ties only when nonzero
+dek: one sentence
+date: YYYY-MM-DD    # the day it should appear; future dates stay hidden until 5am Phoenix that day
+season: 2026
+week: 16            # when it's tied to a week
+teams: LA, SEA      # tags, team codes
+status: draft       # remove only after Dante approves
+learn: yes          # optional, explainers only
+photo: <Getty embed code>
+```
+
+Live graphics on their own line: `{{rating SEA}}`, `{{odds SEA}}`, `{{matchup LA SEA}}` (away first), `{{top 5}}`.
+
+## Voice
+
+Casual, Dante's voice, like a smart fan talking. Short paragraphs. Opinions are fine. No recaps of stats people can get anywhere; say what the numbers mean.
+Avoid AI-sounding writing: no em dashes, no "not just X but Y" / "it's not X, it's Y", no "pivotal / crucial / testament / underscores / showcases / vibrant", no padding lists of three, no "In conclusion", no puffed-up significance. Plain "is" and "has".
+
+## Facts
+
+Every number comes from `site/data` (season_2026.json, weeks_2026.json, breakdowns_2026.json, meta.json, games.json) or a tool run on it. Check each one before sending. Don't invent injuries, quotes or player facts; if a draft needs one, ask Dante. Use a player name only if the data or a Getty caption shows it.
+
+## Photos
+
+Getty embeds only (free for non-commercial use, credit stays visible). Find a recent in-game photo on gettyimages.com (editorial, sort newest), click Embed, copy the id, sig and item number into the `photo:` line in the same format as existing articles. No photos from team sites, ESPN or Google Images, and no team logos.
+
+## Publishing
+
+1. Write the draft in `site/columns/`, run `python3 build_columns.py` (prints the preview link), then the full test (start `python3 -m http.server 8765` in `site/`, run `python3 tests/site_test.py`; push only when it reports `PROBLEMS: 0`).
+2. Commit and push to main. Netlify deploys in about a minute.
+3. Send Dante the preview links and ask him to approve.
+4. After he says yes, delete the `status: draft` line, rebuild, test, push.
