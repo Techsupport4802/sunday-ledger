@@ -1,6 +1,6 @@
 ---
 type: take
-title: Forget Denver. Jacksonville is Buffalo's real problem in the AFC.
+title: Screw Denver. The Jags are the real threat to the Bills in the AFC
 dek: The Broncos have the better record. The Jaguars are the better team, and the model isn't close on it.
 date: 2026-12-25
 season: 2026
