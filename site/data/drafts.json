@@ -1,1 +1,76 @@
-[]
+[
+ {
+  "slug": "2026-best-never-won",
+  "type": "feature",
+  "label": "Feature",
+  "teams": [
+   "SF"
+  ],
+  "draft": true,
+  "learn": true,
+  "token": "2a05119da3d6",
+  "title": "The best teams that didn't win it all",
+  "dek": "Of the 10 best regular seasons since 2006 by the model's rating, only one ended with a Super Bowl. Here's what happened to the rest.",
+  "photo": "",
+  "season": 2026,
+  "week": null,
+  "date": "2026-12-27",
+  "by": "",
+  "excerpt": "Being the best team in the regular season doesn't get you much in January. The model has ratings for every team going back to 2006. Of the 10 highest ratings at the end of a regular season, only one team went on to win the Super Bowl.",
+  "lede": "Being the best team in the regular season doesn't get you much in January. The model has ratings for every team going back to 2006. Of the 10 highest ratings at the end of a regular season, only one team went on to win the Super Bowl.",
+  "words": 321,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-upset-watch-w16",
+  "type": "analysis",
+  "label": "Analysis",
+  "teams": [
+   "NE",
+   "TEN",
+   "ATL",
+   "PIT"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "be1ad074c4c8",
+  "title": "\"Upset Watch, Week 16: four underdogs with a real shot\"",
+  "dek": "The model thinks Vegas is too low on a few teams this Sunday, and one of them it doesn't even think is an underdog.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-26",
+  "by": "",
+  "excerpt": "Every week there are a few games where the betting line and the model don't see things the same way. These are the underdogs the model likes most this Sunday.",
+  "lede": "Every week there are a few games where the betting line and the model don't see things the same way. These are the underdogs the model likes most this Sunday.",
+  "words": 337,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-take-jaguars",
+  "type": "take",
+  "label": "Hot take",
+  "teams": [
+   "JAX",
+   "DEN",
+   "BUF"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "5ea4269fd79c",
+  "title": "Forget Denver. Jacksonville is Buffalo's real problem in the AFC.",
+  "dek": "The Broncos have the better record. The Jaguars are the better team, and the model isn't close on it.",
+  "photo": "",
+  "season": 2026,
+  "week": null,
+  "date": "2026-12-25",
+  "by": "",
+  "excerpt": "Everyone's going to talk about Buffalo and Denver this week, and the Bills and Broncos play on Christmas afternoon. But if you're a Bills fan, the team you should be worried about in January is Jacksonville.",
+  "lede": "Everyone's going to talk about Buffalo and Denver this week, and the Bills and Broncos play on Christmas afternoon. But if you're a Bills fan, the team you should be worried about in January is Jacksonville.",
+  "words": 260,
+  "notes": {},
+  "missing": []
+ }
+]
