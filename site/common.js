@@ -8,7 +8,7 @@ function showError(e) {
   console.error(e);
   m.insertAdjacentHTML("afterbegin", `<div id="loaderr" class="card" role="alert" style="border-color:var(--acc);margin-bottom:18px"><b>Couldn't load the latest numbers.</b> Try refreshing the page. If it keeps happening, the site may be in the middle of its update, so give it a few minutes.</div>`);
 }
-addEventListener("unhandledrejection", (ev) => showError(ev.reason)); addEventListener("error", (ev) => showError(ev.error || ev.message));
+addEventListener("unhandledrejection", (ev) => showError(ev.reason)); addEventListener("error", (ev) => { if (/ResizeObserver loop/.test(ev.message || "")) return; showError(ev.error || ev.message); });   // that one is a harmless browser warning from the photo resizing
 if (GOATCOUNTER) { const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.append(s); }
 const TEAMS = {
   ARI: ["Arizona", "Cardinals", "#97233F", "#FFB612"], ATL: ["Atlanta", "Falcons", "#A71930", "#101820"],
