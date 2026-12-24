@@ -8,7 +8,9 @@ teams: SF
 status: draft
 learn: yes
 ---
-Being the best team in the regular season doesn't get you much in January. The model has ratings for every team going back to 2006. Of the 10 highest ratings at the end of a regular season, only one team went on to win the Super Bowl.
+The regular season crowns a best team every year. January almost never agrees.
+
+The model has ratings for every team back to 2006. Line up the 10 best regular seasons in that stretch, and exactly one of them ends with a parade.
 
 ## The top 10
 
@@ -23,14 +25,16 @@ Being the best team in the regular season doesn't get you much in January. The m
 9. **2010 Patriots (14-2):** lost their first playoff game
 10. **2020 Bills (13-3):** lost in the AFC title game
 
-## The bye problem
+## The bye curse
 
-The strangest part is how often the best teams lost their very first game. Four of these 10 had a first-round bye and lost in the divisional round: the 2019 Ravens, the 2011 Packers, the 2024 Lions and the 2010 Patriots. A week off, home field, the best team in the league, and they were done in one game.
+Look at how many of these teams never won a playoff game at all. Four of the 10 earned a first-round bye and then lost the moment they took the field: the 2019 Ravens, the 2011 Packers, the 2024 Lions and the 2010 Patriots. A week of rest, a home crowd, the best roster in football, and one afternoon later the season was over.
 
-There's no great reason for it in the numbers. Playoff games are one game, and good teams lose single games all the time. The 2007 Patriots were the best team the model has ever seen, and they still lost by three in the Super Bowl.
+The numbers don't have a tidy explanation for it, and maybe there isn't one. Playoff football is a single game, and single games are cruel. The best team the model has ever measured, the 16-0 Patriots, lost the biggest game of all by three points.
 
-## What it means for this year
+## Next up: San Francisco
 
-San Francisco would land in the top five of this list if the season ended today. The 49ers are almost certain to get the NFC's only bye. History says that's no guarantee of anything. The model gives them a 29% chance to win it all, which is the best in the league and still means someone else probably wins.
+If the season ended today, the 49ers would crack the top five of this list. They're all but certain to get the NFC's only bye. So far, so familiar.
+
+The model makes them the favorite, 29% to win it all, the best mark in the league. Flip that number over and it says something else: there's a 71% chance someone else is holding the trophy in February.
 
 {{odds SF}}

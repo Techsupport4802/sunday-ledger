@@ -37,7 +37,7 @@ Live graphics on their own line: `{{rating SEA}}`, `{{odds SEA}}`, `{{matchup LA
 
 ## Voice
 
-Casual, Dante's voice, like a smart fan talking. Short paragraphs. Opinions are fine. No recaps of stats people can get anywhere; say what the numbers mean.
+Casual, Dante's voice, like a smart fan talking, but written with style: a punchy first line that hooks, varied sentence length (some short ones that land), vivid verbs, a little attitude and humor, and a kicker at the end. Short paragraphs. Opinions are fine. Section heads should have personality ("Built to last", "The fine print"), not labels. No recaps of stats people can get anywhere; say what the numbers mean.
 Avoid AI-sounding writing: no em dashes, no "not just X but Y" / "it's not X, it's Y", no "pivotal / crucial / testament / underscores / showcases / vibrant", no padding lists of three, no "In conclusion", no puffed-up significance. Plain "is" and "has".
 
 ## Facts

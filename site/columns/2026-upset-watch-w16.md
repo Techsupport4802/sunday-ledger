@@ -8,36 +8,36 @@ week: 16
 teams: NE, TEN, ATL, PIT
 status: draft
 ---
-Every week there are a few games where the betting line and the model don't see things the same way. These are the underdogs the model likes most this Sunday.
+Vegas sets the lines. The model has its own opinions. Most weeks they shake hands and agree, but a few games always come out sideways. These are the four underdogs the model likes most this Sunday, and one of them it doesn't even think is an underdog.
 
 ## Patriots at Jets
 
 **Vegas:** Jets by 2.5. **The model:** Patriots, 55%.
 
-This is the one game this week where the model and Vegas pick different winners. New England just went into Kansas City and won with a backup quarterback, and the model rates the Patriots 16th and the Jets 23rd. The line looks like it's still pricing in the quarterback situation more than the results.
+This is the only game all week where the model and the books pick different winners. Five days ago New England walked into Arrowhead with a backup quarterback and walked out with a win. The model has the Patriots 16th and the Jets 23rd. The line, for whatever reason, still treats New York like the better team.
 
 {{matchup NE NYJ}}
 
 ## Titans at Raiders
 
-**Vegas:** Raiders by 3. **The model:** basically a coin flip, 49% for Tennessee.
+**Vegas:** Raiders by 3. **The model:** a coin flip, 49% for Tennessee.
 
-Neither team is any good, and that's the point. Las Vegas is 5-9 and the Titans are 3-11, but the model actually has Tennessee rated higher, 25th to the Raiders' 28th. Tennessee just beat the Colts, and the Raiders came within a point of Denver last week. Three points feels like a lot for a game this even.
+Nobody is buying tickets for this one, but stay with me. Las Vegas is 5-9. Tennessee is 3-11. And the model actually rates the Titans higher, 25th to 28th. Tennessee just knocked off the Colts, and the Raiders' big moment last week was losing to Denver by one. Three points is a lot to hand a team that's this close to even.
 
 ## Buccaneers at Falcons
 
 **Vegas:** Bucs by 3. **The model:** Falcons, 49%.
 
-Tampa Bay is collapsing. The Bucs lost at home to the Saints last week with the division on the line, and the model now has them 22nd, lower than the betting market does. Atlanta has nothing to play for, but it went into Washington last week and won anyway.
+Tampa Bay is in free fall. The Bucs lost at home to the Saints last week with the division sitting right there, and the model has dropped them to 22nd, well below where the market still has them. Atlanta has nothing left to play for. It went to Washington last week and won anyway, and wrecked the Commanders' season while it was there.
 
 ## Panthers at Steelers
 
 **Vegas:** Panthers by 3. **The model:** Steelers, 47%.
 
-Carolina just put up 45 on Cincinnati and has all but locked up the NFC South. Pittsburgh is coming off one of its worst games of the year. Still, the model thinks the Steelers are close to even at home, and they're playing for a playoff spot. The Panthers might not need this one as badly.
+Carolina just hung 45 on Cincinnati, and the NFC South is all but wrapped up. Pittsburgh is coming off one of its worst games of the year. On paper, this is the Panthers' game. The model isn't so sure. It has the Steelers close to even at home, and Pittsburgh is the team still fighting for its playoff life.
 
 {{matchup CAR PIT}}
 
-## The one to watch
+## If you watch one
 
-If you only watch one, make it New England at New York. It's the biggest gap between the model and Vegas all week, and it's a real playoff game for the Patriots.
+Make it New England at New York. It's the widest gap between the model and Vegas all week, and for the Patriots, it's a playoff game in everything but name.
