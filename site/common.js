@@ -58,8 +58,10 @@ function tileColor(c) {
   while (k++ < 40) { [r, g, b] = [r, g, b].map((v) => Math.round(v * 0.97)); const h = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join(""); if (contrast(h, "#ffffff") >= 4.5) return h; }
   return c;
 }
+// badge colors that differ from the team's line color: [fill, accent stripe]
+const BADGE = { SEA: ["#002A5C", "#69BE28"] };
 function badge(t, size = 40) {
-  const [, , c0, c2] = TEAMS[t], c1 = tileColor(c0);
+  const [, , c0, c2] = BADGE[t] ? [0, 0, ...BADGE[t]] : TEAMS[t], c1 = tileColor(c0);
   return `<span class="badge" style="--c1:${c1};--c2:${c2};--tx:${onColor(c1)};--s:${size}px"><span>${t}</span></span>`;
 }
 const $ = (s, el = document) => el.querySelector(s);
