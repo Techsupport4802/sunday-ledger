@@ -59,7 +59,10 @@ function tileColor(c) {
   return c;
 }
 // badge colors that differ from the team's line color: [fill, accent stripe]
-const BADGE = { SEA: ["#002A5C", "#69BE28"] };
+const BADGE = {
+  SEA: ["#002A5C", "#69BE28"], LA: ["#003594", "#FFC20E"], CHI: ["#0B1C3A", "#E64100"], PIT: ["#101820", "#FFB612"],
+  LV: ["#101820", "#A5ACAF"], DAL: ["#002A5C", "#B0B7BC"], HOU: ["#03202F", "#E0102F"], NE: ["#002244", "#C60C30"], NO: ["#101820", "#C9A45C"],
+};
 function badge(t, size = 40) {
   const [, , c0, c2] = BADGE[t] ? [0, 0, ...BADGE[t]] : TEAMS[t], c1 = tileColor(c0);
   return `<span class="badge" style="--c1:${c1};--c2:${c2};--tx:${onColor(c1)};--s:${size}px"><span>${t}</span></span>`;
