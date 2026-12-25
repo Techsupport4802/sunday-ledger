@@ -11,22 +11,22 @@ function showError(e) {
 addEventListener("unhandledrejection", (ev) => showError(ev.reason)); addEventListener("error", (ev) => { if (/ResizeObserver loop/.test(ev.message || "")) return; showError(ev.error || ev.message); });   // that one is a harmless browser warning from the photo resizing
 if (GOATCOUNTER) { const s = document.createElement("script"); s.async = true; s.src = "//gc.zgo.at/count.js"; s.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`; document.head.append(s); }
 const TEAMS = {
-  ARI: ["Arizona", "Cardinals", "#97233F", "#FFB612"], ATL: ["Atlanta", "Falcons", "#A71930", "#101820"],
-  BAL: ["Baltimore", "Ravens", "#241773", "#9E7C0C"], BUF: ["Buffalo", "Bills", "#00338D", "#C60C30"],
-  CAR: ["Carolina", "Panthers", "#0085CA", "#101820"], CHI: ["Chicago", "Bears", "#0B162A", "#C83803"],
-  CIN: ["Cincinnati", "Bengals", "#FB4F14", "#101820"], CLE: ["Cleveland", "Browns", "#311D00", "#FF3C00"],
-  DAL: ["Dallas", "Cowboys", "#003594", "#869397"], DEN: ["Denver", "Broncos", "#FB4F14", "#002244"],
-  DET: ["Detroit", "Lions", "#0076B6", "#B0B7BC"], GB: ["Green Bay", "Packers", "#203731", "#FFB612"],
-  HOU: ["Houston", "Texans", "#03202F", "#A71930"], IND: ["Indianapolis", "Colts", "#002C5F", "#A2AAAD"],
-  JAX: ["Jacksonville", "Jaguars", "#006778", "#D7A22A"], KC: ["Kansas City", "Chiefs", "#E31837", "#FFB81C"],
-  LA: ["Los Angeles", "Rams", "#003594", "#FFA300"], LAC: ["Los Angeles", "Chargers", "#0080C6", "#FFC20E"],
-  LV: ["Las Vegas", "Raiders", "#101820", "#A5ACAF"], MIA: ["Miami", "Dolphins", "#008E97", "#FC4C02"],
-  MIN: ["Minnesota", "Vikings", "#4F2683", "#FFC62F"], NE: ["New England", "Patriots", "#002244", "#C60C30"],
-  NO: ["New Orleans", "Saints", "#101820", "#D3BC8D"], NYG: ["New York", "Giants", "#0B2265", "#A71930"],
-  NYJ: ["New York", "Jets", "#125740", "#FFFFFF"], PHI: ["Philadelphia", "Eagles", "#004C54", "#A5ACAF"],
-  PIT: ["Pittsburgh", "Steelers", "#101820", "#FFB612"], SF: ["San Francisco", "49ers", "#AA0000", "#B3995D"],
-  SEA: ["Seattle", "Seahawks", "#002244", "#69BE28"], TB: ["Tampa Bay", "Buccaneers", "#D50A0A", "#34302B"],
-  TEN: ["Tennessee", "Titans", "#0C2340", "#4B92DB"], WAS: ["Washington", "Commanders", "#5A1414", "#FFB612"],
+  ARI: ["Arizona", "Cardinals", "#9B1B48", "#FFB612"], ATL: ["Atlanta", "Falcons", "#E0102F", "#101820"],
+  BAL: ["Baltimore", "Ravens", "#5A2FB8", "#9E7C0C"], BUF: ["Buffalo", "Bills", "#1D5BD6", "#C60C30"],
+  CAR: ["Carolina", "Panthers", "#0E9BE0", "#101820"], CHI: ["Chicago", "Bears", "#C2410C", "#0B162A"],
+  CIN: ["Cincinnati", "Bengals", "#FF7A1A", "#101820"], CLE: ["Cleveland", "Browns", "#8B4A1C", "#FF3C00"],
+  DAL: ["Dallas", "Cowboys", "#7F96B2", "#869397"], DEN: ["Denver", "Broncos", "#FF5A1F", "#002244"],
+  DET: ["Detroit", "Lions", "#0077C8", "#B0B7BC"], GB: ["Green Bay", "Packers", "#1F7A4A", "#FFB612"],
+  HOU: ["Houston", "Texans", "#9E1B32", "#A71930"], IND: ["Indianapolis", "Colts", "#2F5FA8", "#A2AAAD"],
+  JAX: ["Jacksonville", "Jaguars", "#00858F", "#D7A22A"], KC: ["Kansas City", "Chiefs", "#F0203F", "#FFB81C"],
+  LA: ["Los Angeles", "Rams", "#FFC20E", "#FFA300"], LAC: ["Los Angeles", "Chargers", "#38B6FF", "#FFC20E"],
+  LV: ["Las Vegas", "Raiders", "#9AA3A8", "#A5ACAF"], MIA: ["Miami", "Dolphins", "#00B5B8", "#FC4C02"],
+  MIN: ["Minnesota", "Vikings", "#8A48D8", "#FFC62F"], NE: ["New England", "Patriots", "#2B4C8C", "#C60C30"],
+  NO: ["New Orleans", "Saints", "#C9A45C", "#D3BC8D"], NYG: ["New York", "Giants", "#0A3FA8", "#A71930"],
+  NYJ: ["New York", "Jets", "#18A35F", "#FFFFFF"], PHI: ["Philadelphia", "Eagles", "#2E6B64", "#A5ACAF"],
+  PIT: ["Pittsburgh", "Steelers", "#FFB612", "#FFB612"], SF: ["San Francisco", "49ers", "#D21F2E", "#B3995D"],
+  SEA: ["Seattle", "Seahawks", "#69BE28", "#69BE28"], TB: ["Tampa Bay", "Buccaneers", "#8E8579", "#34302B"],
+  TEN: ["Tennessee", "Titans", "#5BA4E6", "#4B92DB"], WAS: ["Washington", "Commanders", "#8C1D3A", "#FFB612"],
 };
 // teams that moved or were renamed are stored under today's code; show the old name in those seasons
 const OLD = { LV: [2019, "Oakland"], LAC: [2016, "San Diego"], LA: [2015, "St. Louis"] };
