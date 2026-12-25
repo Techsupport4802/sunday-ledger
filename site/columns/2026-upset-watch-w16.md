@@ -6,7 +6,6 @@ date: 2026-12-26
 season: 2026
 week: 16
 teams: NE, TEN, ATL, PIT
-status: draft
 ---
 Vegas sets the lines. The model has its own opinions. Most weeks they shake hands and agree, but a few games always come out sideways. These are the four underdogs the model likes most this Sunday, and one of them it doesn't even think is an underdog.
 
@@ -14,7 +13,7 @@ Vegas sets the lines. The model has its own opinions. Most weeks they shake hand
 
 **Vegas:** Jets by 2.5. **The model:** Patriots, 55%.
 
-This is the only game all week where the model and the books pick different winners. Five days ago New England walked into Arrowhead with a backup quarterback and walked out with a win. The model has the Patriots 16th and the Jets 23rd. The line, for whatever reason, still treats New York like the better team.
+The only game all week where the model and the books pick different winners. We broke this one down this morning in [the Patriots piece](col-2026-patriots-devito.html), so here's the short version: the model has New England 16th and the Jets 23rd, and the line still treats New York like the better team.
 
 {{matchup NE NYJ}}
 

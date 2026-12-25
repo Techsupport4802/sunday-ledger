@@ -5,7 +5,6 @@ dek: The Broncos have the better record. The Jaguars are the better team, and th
 date: 2026-12-25
 season: 2026
 teams: JAX, DEN, BUF
-status: draft
 ---
 Buffalo and Denver play on Christmas afternoon, and you're going to hear all week about the AFC's two best teams. Fine. Enjoy the game. But if I'm a Bills fan, the team keeping me up at night isn't in Denver. It's in Jacksonville.
 

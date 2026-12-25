@@ -5,7 +5,6 @@ dek: Of the 10 best regular seasons since 2006 by the model's rating, only one e
 date: 2026-12-27
 season: 2026
 teams: SF
-status: draft
 learn: yes
 ---
 The regular season crowns a best team every year. January almost never agrees.

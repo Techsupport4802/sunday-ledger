@@ -8,32 +8,34 @@ week: 16
 teams: NE, NYJ
 photo: <a id='DKUQ522IR89Cz_DAF4f0RA' class='gie-single' href='https://www.gettyimages.com/detail/2311438100' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'DKUQ522IR89Cz_DAF4f0RA',sig:'lSE05U8RHxKBtbuJoNCvXtje_sCDRNVKq6hXNt7obeM=',w:'594px',h:'396px',items:'2311438100',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
-Nobody gave New England much of a chance on Monday night. Vegas had Kansas City by 10.5 at home, and the model gave the Patriots a 24% chance. With Tommy DeVito at quarterback, they went into Arrowhead and won 23-20.
+Nobody gave the Patriots a chance on Monday night. Vegas had Kansas City by 10.5. The model gave New England 24%. Tommy DeVito was starting at quarterback, in Arrowhead, in prime time.
 
-It wasn't a fluke, either. The Patriots had the better offense that night: a higher success rate and more EPA per play than the Chiefs, with just one turnover. By game grade it was one of the best games anyone played all week.
+The Patriots won 23-20.
+
+And it wasn't a fluke. New England had the better offense that night, with a higher success rate and more EPA per play than the Chiefs and only one turnover. By the model's game grades, it was one of the best performances by anybody all week.
 
 {{odds NE}}
 
-## They've earned it
+## Battle-tested
 
-At 8-6, the Patriots' record doesn't jump off the page. But the model says their schedule has been the second-hardest in the league. They've beaten Buffalo twice, including on the road, and now Kansas City on the road. The model has them 11th in season grade, which is better than their record suggests.
+At 8-6, the Patriots don't look like much in the standings. Look closer. The model says they've played the second-hardest schedule in football. They've beaten Buffalo twice, once in Orchard Park, and now they've gone into Kansas City and won. The model has them 11th in season grade, which is better than an 8-6 team usually rates.
 
-The losses have been ugly, though. They lost 45-27 to Green Bay, 35-10 to Detroit and 35-6 in Jacksonville. When this team is bad, it's really bad. That's why the power rating has them just 16th.
+## Jekyll and Hyde
+
+The problem is the bad days, and they've been really bad. A 45-27 loss to Green Bay. A 35-10 loss to Detroit. A 35-6 beatdown in Jacksonville. When this team goes cold, it goes all the way cold, and that's why the power rating still has them just 16th.
 
 {{rating NE}}
 
-## The path in
+## Three games to go
 
-The Patriots are 76% to make the playoffs. They'd most likely be the 6th or 7th seed, which means a road game on Wild Card weekend.
+The model has the Patriots at 76% to make the playoffs, most likely as the 6th or 7th seed and a road game on Wild Card weekend. The team on their heels is Cleveland. Both are 8-6, but the model gives the Browns only a coin flip, 50%.
 
-Cleveland is the team they're racing. Both are 8-6, but the model gives the Browns only a 50% chance.
+Here's what's left:
 
-The schedule from here:
-
-- **At the Jets on Sunday:** Vegas has New York by 2.5, but the model likes the Patriots at 55%. It's the one game this week where they pick opposite sides.
-- **Denver at home in Week 17:** the toughest game left.
-- **Miami at home in Week 18:** against the worst team in football.
+- **At the Jets, Sunday:** Vegas has New York by 2.5. The model likes the Patriots, 55%. It's the only game this week where the two pick opposite sides.
+- **Denver at home, Week 17:** the toughest game left on the board.
+- **Miami at home, Week 18:** a 1-13 team, dead last in the ratings.
 
 {{matchup NE NYJ}}
 
-Win on Sunday and beat Miami, and the Patriots are in great shape. Lose to the Jets, and that Denver game becomes a lot scarier.
+Take care of the Jets and the Dolphins and the Patriots are in great shape. Slip up in New Jersey, and that Denver game turns into a playoff game a week early.

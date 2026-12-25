@@ -8,46 +8,52 @@ teams: DEN, NYG, KC, SEA, CLE
 learn: yes
 photo: <a id='yi-cFZeuSy9z9zS7VKVtIg' class='gie-single' href='https://www.gettyimages.com/detail/2310594890' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'yi-cFZeuSy9z9zS7VKVtIg',sig:'FRjVi-74LdiNNHGHqU95CD_rrI8wJXD2ogDl6Bb0-WI=',w:'594px',h:'396px',items:'2310594890',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
-The standings only care if you won. The idea behind this whole model is that how you won matters too. Beating a bad team by a field goal isn't the same as beating a good team by three touchdowns, and losing a close one on the road to a contender can say more about a team than a sloppy win at home.
+The standings are blunt. Win and you get a W. Doesn't matter if you won by 30 or by a missed field goal at the gun.
 
-That's what the game grade measures. Every game gets a score from -1 to 1. It looks at the result, the margin and how well the team actually played, using success rate and EPA. Then it subtracts what was expected of that team before kickoff. So a win you were supposed to get barely moves the needle, and a close loss to a great team can grade out positive.
+This whole model is built on the idea that the how matters. Beating a bad team by three isn't the same as burying a good one by three touchdowns. And sometimes a close road loss to a contender says more about you than an ugly win at home.
 
-## Wins that graded negative
+## Grading every game
 
-Some wins this year were worse than they looked:
+That's the game grade. Every game gets a score from -1 to 1. It starts with the result and the margin, then checks how well the team actually played, using success rate and EPA. Then comes the twist: it subtracts what you were expected to do before kickoff. Win a game you were supposed to win and you barely get credit. Lose a close one to a great team and you can grade out positive.
 
-- **Buffalo 24, Chargers 16:** the Chargers are 2-12. Winning by 8 is underwhelming.
-- **Chicago 27, Tampa Bay 24:** a home win over a team that's now collapsing.
-- **Giants 12, Tennessee 7:** a 3-11 team held the Giants to 12 points.
-- **Arizona 39, Philadelphia 38:** a win, but the Cardinals gave up 38.
+## Wins that didn't count for much
 
-## Losses that graded positive
+Some wins this year were worse than the scoreboard said:
 
-And some losses were actually good games:
+- **Buffalo 24, Chargers 16:** the Chargers are 2-12. Winning by eight is a shrug.
+- **Chicago 27, Tampa Bay 24:** a home squeaker over a team that's now in free fall.
+- **Giants 12, Tennessee 7:** the Titans are 3-11, and they held the Giants to 12.
+- **Arizona 39, Philadelphia 38:** a win is a win, but giving up 38 is giving up 38.
 
-- **Kansas City at Buffalo, 13-10 loss:** a road game against the AFC's best team, and the Chiefs nearly stole it.
-- **Tampa Bay at Chicago, 27-24 loss:** the Bucs' best showing in a bad stretch.
+## Losses worth bragging about
 
-## The records that are lying
+And some losses were secretly good:
 
-Add up a season's worth of grades and you get a team's season grade. Line that up next to the standings, and a few teams stick out.
+- **Kansas City at Buffalo, 13-10 loss:** on the road against the AFC's best team, and the Chiefs nearly stole it.
+- **Tampa Bay at Chicago, 27-24 loss:** the Bucs' best game in an otherwise rough stretch.
 
-**Denver (11-3):** 7th in season grade and 12th in power rating. The Broncos are 8-0 in one-score games, and they've only outscored teams by 2.7 points a game. That record is real, but it's been built on winning every coin flip.
+## The liars
 
-**The Giants (8-5-1):** 17th in season grade with a negative point differential. They're 7-2 in one-score games, and that's the whole reason they're about to win the NFC East.
+Stack up a season of game grades and you get a season grade. Put that next to the standings, and a few records start to look suspicious.
 
-**Cleveland (8-6):** 16th in season grade and 21st in power rating, after being outscored on the season. A 6-4 record in close games has them in the playoff race.
+**Denver (11-3):** 7th in season grade, 12th in power rating. The Broncos are 8-0 in one-score games and have outscored teams by just 2.7 points a game. The wins are real. They're also built on calling every coin flip right.
+
+**The Giants (8-5-1):** 17th in season grade, with a negative point differential. A 7-2 record in close games is the entire reason they're about to win the NFC East.
+
+**Cleveland (8-6):** 16th in season grade and 21st in power rating, and outscored on the year. Going 6-4 in close games has them in the playoff hunt anyway.
 
 {{rating DEN}}
 
-Then there are the teams that are better than their record:
+## The ones getting shortchanged
 
-**Seattle (9-5):** 2nd in the power ratings, behind only the 49ers. The Seahawks have outscored teams by 7.6 points a game but split their one-score games 4-4. Turn a couple of those and they're 11-3.
+Then there's the other side of the ledger.
 
-**Kansas City (9-5):** the Chiefs have outscored teams by 7.1 a game but are just 3-3 in close games.
+**Seattle (9-5):** 2nd in the power ratings, behind only the 49ers. The Seahawks outscore teams by 7.6 points a game and have split their one-score games 4-4. Flip two of those and they're 11-3 and nobody's calling their season a disappointment.
+
+**Kansas City (9-5):** the Chiefs are +7.1 points a game and just 3-3 in close games.
 
 {{rating SEA}}
 
-## Why it matters in January
+## January doesn't care about your record
 
-Close games are mostly luck over a full season. They don't carry over from year to year, and they don't carry over into the playoffs. So when you're trying to figure out who's actually dangerous in January, look past the record. Seattle is a lot scarier than a 9-5 team, and Denver is a lot less safe than an 11-3 one.
+Over a full season, close games are mostly luck. That luck doesn't carry over from year to year, and it doesn't follow you into the playoffs. So when you're sizing up who's actually dangerous this January, look past the W-L column. A 9-5 Seattle team is a lot scarier than it sounds. An 11-3 Denver team is a lot shakier.
