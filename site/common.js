@@ -39,16 +39,16 @@ function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) +
 const onColor = (c) => (contrast(c, "#ffffff") >= contrast(c, "#0e1116") ? "#ffffff" : "#0e1116"); // text that reads best on a team color
 const isDark = () => document.documentElement.dataset.theme === "dark";
 const pageBg = () => (isDark() ? "#0e1116" : "#ffffff");
-// each team's line color, hand-picked so it reads as that team and shows up on the page: [light mode, dark mode]
+// each team's line color: ESPN's team color in light mode; in dark mode, ESPN's color if it shows up, else its alternate if that's a real color, else a lighter shade: [light, dark]
 const LINE = {
-  ARI: ["#97233F", "#E0456A"], ATL: ["#A71930", "#E8344D"], BAL: ["#241773", "#8A6EE0"], BUF: ["#00338D", "#3F82F0"],
-  CAR: ["#0085CA", "#1FA4EA"], CHI: ["#C83803", "#E8601C"], CIN: ["#FB4F14", "#FB4F14"], CLE: ["#FF3C00", "#FF5A1F"],
-  DAL: ["#003594", "#5A8EE6"], DEN: ["#FB4F14", "#FB5F28"], DET: ["#0076B6", "#38A8E8"], GB: ["#203731", "#3FA36B"],
-  HOU: ["#A71930", "#E0303F"], IND: ["#1E4E91", "#5A8FDB"], JAX: ["#006778", "#1FB0BF"], KC: ["#E31837", "#F23D55"],
-  LA: ["#E89A00", "#FFC93C"], LAC: ["#0080C6", "#3BB0EE"], LV: ["#101820", "#B8BEC1"], MIA: ["#008E97", "#16BAC4"],
-  MIN: ["#4F2683", "#9A72DA"], NE: ["#002244", "#5B83C7"], NO: ["#9F8958", "#D3BC8D"], NYG: ["#0B2265", "#4A72E0"],
-  NYJ: ["#125740", "#2FAE78"], PHI: ["#004C54", "#2A9AA3"], PIT: ["#FFB612", "#FFB612"], SF: ["#AA0000", "#E33A3A"],
-  SEA: ["#69BE28", "#69BE28"], TB: ["#D50A0A", "#F0383A"], TEN: ["#4B92DB", "#5CA4EC"], WAS: ["#5A1414", "#C9534F"],
+  ARI: ["#A40227", "#C2022E"], ATL: ["#A71930", "#C21D38"], BAL: ["#29126F", "#6E48E1"], BUF: ["#00338D", "#0058F3"],
+  CAR: ["#0085CA", "#0085CA"], CHI: ["#0B1C3A", "#E64100"], CIN: ["#FB4F14", "#FB4F14"], CLE: ["#472A08", "#FF3C00"],
+  DAL: ["#002A5C", "#0062D6"], DEN: ["#0A2343", "#FC4C02"], DET: ["#0076B6", "#0076B6"], GB: ["#204E32", "#287948"],
+  HOU: ["#021018", "#EB0028"], IND: ["#003B75", "#0062C2"], JAX: ["#007487", "#007487"], KC: ["#E31837", "#E31837"],
+  LA: ["#003594", "#FFD100"], LAC: ["#0080C6", "#0080C6"], LV: ["#000000", "#A5ACAF"], MIA: ["#008E97", "#008E97"],
+  MIN: ["#4F2683", "#8046C9"], NE: ["#002A5C", "#0062D6"], NO: ["#D3BC8D", "#D3BC8D"], NYG: ["#003C7F", "#0063D1"],
+  NYJ: ["#115740", "#167153"], PHI: ["#06424D", "#0A7386"], PIT: ["#000000", "#FFB612"], SEA: ["#002A5C", "#69BE28"],
+  SF: ["#AA0000", "#C90000"], TB: ["#BD1C36", "#BD1C36"], TEN: ["#4495D2", "#4495D2"], WAS: ["#5A1414", "#BE2A2A"],
 };
 const teamLine = (t) => (LINE[t] ? LINE[t][isDark() ? 1 : 0] : isDark() ? "#c9ced6" : "#2a2f37");
 // a team color with letters on it: if neither white nor black letters reach 4.5:1, darken the color a little until white does
