@@ -8,32 +8,34 @@ week: 16
 teams: BUF, DEN
 status: draft
 ---
-Eight times this season, Denver played a one-score game. Eight times, Denver won. On Christmas afternoon at Mile High, the Broncos got another one, and this time the Bills took it 24-20.
+Denver had played eight one-score games this season and won all eight. Nobody stays that lucky forever. On Christmas afternoon at Mile High, the bill came due: Bills 24, Broncos 20.
 
-Our preview asked whether Denver was for real. One game doesn't settle that, but it's the first real answer we've gotten, and it lines up with what the model has been saying all along.
+The model has had Denver 12th for weeks, the lowest of any 11-win team, and our preview called this game the best test of who was right. One game doesn't settle it. It sure didn't help Denver's case.
 
 {{matchup BUF DEN}}
 
-## Where it was won
+## Same downs, longer gains
 
-It wasn't the turnovers. Both offenses had almost identical success rates (42.4% for Buffalo, 42.3% for Denver), and each side gave it away once. The difference was what happened when plays worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. Buffalo's offense hit bigger plays, and Denver's didn't have an answer.
+Down to down, this game was dead even. Buffalo succeeded on 42.4% of its plays. Denver succeeded on 42.3%. Each team turned it over once.
 
-That's the matchup we flagged in the preview: the league's second-best offense by EPA against the defense that's carried Denver all year. The defense held up for most of the afternoon. It just couldn't make the offense better.
+The gap showed up when a play worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. A good play for Buffalo went somewhere. A good play for Denver moved the chains and stopped.
 
-## What the grades say
+That was the matchup we flagged going in: the league's second-best offense by EPA against the defense that's carried Denver all year. Denver's defense kept Buffalo's success rate right in line with its own offense's. Against most teams, that's enough. Against Josh Allen, the big ones still got through.
 
-The model graded it the way the box score reads. Buffalo got a +0.49, its third-best game of the season. Denver got a -0.23, and its power rating didn't move at all. The Broncos are still 12th, right where they were.
+## The model shrugs
+
+Buffalo graded out at +0.49, its third-best game of the year. Denver came in at -0.23. And the Broncos' power rating didn't budge. They're still 12th. The model never bought 11-3, so a loss to the AFC's top-rated team told it nothing new.
 
 {{rating DEN}}
 
-## What it changed
+## Buffalo books the week off
 
-Buffalo's chance at the bye went from 87% to 99%. The Bills are two games clear of Denver with two to play, and they own the head-to-head tiebreaker now too.
+The Bills' chance at the AFC's only bye went from 87% to 99%. They're 13-2, two games up on Denver with two to play, and they own the tiebreaker.
 
-Denver's went from 13% to under 1%. The Broncos are still 90% to win the AFC West, but they'll almost certainly play on Wild Card weekend.
+Denver's chance went from 13% to under 1%. The Broncos are still 90% to win the AFC West, so they'll most likely host a game on Wild Card weekend. They won't get the week off.
 
 {{odds BUF}}
 
-## The bottom line
+## The streak meets January
 
-The Broncos are now 8-1 in one-score games. That's still a remarkable run, and they're still going to the playoffs. But January is all one-score games against good teams, and on Christmas the first one went the other way.
+Denver is 8-1 in one-score games now. That's still a great run. But playoff games tend to be close ones against good teams, and the Broncos just got a preview. They lost it.

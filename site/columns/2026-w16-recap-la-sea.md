@@ -8,32 +8,32 @@ week: 16
 teams: LA, SEA
 status: draft
 ---
-Christmas night was supposed to decide the NFC's last playoff spot, and it pretty much did. Seattle beat the Rams 20-13, and the Seahawks are now 94% to make the playoffs. The Rams fell to 5%.
+The Rams moved the ball on Christmas night. They just gave it back twice. Seattle won 20-13, and the race for the NFC's last playoff spot has a clear leader.
+
+The Seahawks are 94% to make it. The Rams are at 5%.
 
 {{matchup LA SEA}}
 
-## The Rams did their part
+## Moving the ball, going nowhere
 
-Here's the strange thing about this one: the Rams' offense played well. Against a defense that came in 3rd in the league in success rate allowed, Los Angeles stayed on schedule 54.1% of the time, the best success rate any offense has managed against Seattle this year. That was the Rams' strength going in, and it showed up.
+Seattle came in 3rd in the league in success rate allowed. The Rams succeeded on 54.1% of their plays anyway, the best any offense has done against Seattle all year. Staying on schedule was their strength going in, and it held up.
 
-It just didn't turn into points. The Rams' EPA per play (0.04) was exactly the same as Seattle's, and every good drive got undone by mistakes.
+It didn't add up to much. The Rams' EPA per play, 0.04, matched Seattle's exactly, and the two turnovers ate the rest. Thirteen points was all they had to show for it.
 
-## Seattle did what it had to
+## The clean sheet
 
-Our preview gave the Seahawks one key: stop handing the ball away. They did. Seattle had zero turnovers. The Rams had two. In a game this even everywhere else, that's the whole story.
+Our preview gave Seattle one job: stop handing the ball away. The Seahawks had 18 giveaways coming in. On Christmas they had none. With everything else this even, two turnovers to zero decided it.
 
-The model graded Seattle's win a +0.38. The Rams came in at -0.20, a bad loss for a team that played better than the score suggests on a per-play basis.
+The model gave Seattle a +0.38 and the Rams a -0.20. The model grades how a team played, turnovers included, and for the Rams the giveaways outweighed all those successful downs.
 
 {{rating SEA}}
 
-## What it changed
+## The race tilts north
 
-Seattle's playoff chances went from 77% to 94%. The preview had a win worth 91%, and results elsewhere pushed it a little higher.
-
-The Rams fell from 17% to 5%. The preview had a loss at 4%.
+Seattle went from 77% to 94%. The preview had a win worth 91%, and results elsewhere pushed it higher. The Rams fell from 17% to 5%, a point better than the preview's number for a loss.
 
 {{odds SEA}}
 
-## The bottom line
+## SoFi can wait
 
-The Week 18 rematch at SoFi was supposed to be for the spot. Now the Rams need help just to make it matter. Seattle, meanwhile, is 10-5, still 2nd in the power ratings, and finally playing like it. This is the team we said was better than its record.
+The two meet again in Week 18. We thought that game might be for the spot. Now the Rams need help just to make it matter. Seattle has won four straight and is finally playing like the team the model always said it was.

@@ -8,30 +8,34 @@ week: 16
 teams: GB, CHI
 status: draft
 ---
-Back in October, Green Bay hammered Chicago 31-7. On Christmas morning at Soldier Field, the Packers got close to doing it again. Close isn't enough in Week 16. The Bears won 21-19, and Green Bay's playoff hopes are hanging by a thread.
+The Packers came to Soldier Field needing takeaways. They gave the ball away twice instead, and their season went with it.
+
+Chicago won 21-19 on Christmas morning, and Green Bay's playoff chances fell to 3%. In Week 5 the Packers beat this team 31-7. This time they came up two points short.
 
 {{matchup GB CHI}}
 
-## The turnover battle went the wrong way
+## The takeaway team got taken
 
-Our preview said this game would come down to turnovers: the league's best takeaway defense against a Bears offense that had given it away 21 times. That's exactly what decided it, just not the way Green Bay wanted. The Packers turned it over twice. Chicago turned it over once.
+Our preview said this one would come down to turnovers. Green Bay's defense had forced 25, tied for the most in football. The Bears had given it away 21 times. Something had to give, and it did, in the wrong direction. Chicago turned it over once. Green Bay turned it over twice.
 
-That's the frustrating part for Green Bay, because the Packers' offense was the better one on a per-play basis. They averaged 0.13 EPA per play against Chicago's 0.05. The Bears were steadier, with a 44.1% success rate to Green Bay's 41.9%, and they didn't hand the game away.
+That stings more because the Packers had the better offense on a per-play basis, 0.13 EPA per play to Chicago's 0.05. The Bears won more downs (a 44.1% success rate to Green Bay's 41.9%) and didn't give the game away. Over 60 minutes, that was enough.
 
-## A loss that graded well
+## A win that cost points
 
-The model saw a close game between two decent teams. Chicago's grade was +0.16, solid but not dominant for a team that was a 67% favorite at home. That's why the Bears actually lost 13 rating points despite winning. Green Bay's grade came in positive, +0.03, the kind of loss we wrote about in "Lyin' Records": played well enough, got nothing for it.
+Chicago won and still dropped 13 rating points. The Bears were 67% favorites at home and graded out at +0.16. That's a fine day. It's less than the model expects from a top-four team at home against an 8-6 opponent.
+
+Green Bay's +0.03 made this the only good loss of the week so far, the kind we wrote about in "Lyin' Records": played well enough, got nothing for it.
 
 {{rating CHI}}
 
-## What it changed
+## One door shuts, one stays open
 
-Green Bay's playoff chances fell from 10% to 3%. The preview had it at 3% with a loss, and that's right where it landed.
+Green Bay went from 10% to 3% to make the playoffs, exactly where the preview said a loss would leave them.
 
-Chicago is locked into the playoffs by the model's count, and now 57% to win the NFC North, up from 49%. The Bears play Detroit next week with the division on the line.
+Chicago is in, and its chance to win the NFC North rose from 49% to 57%. Detroit is next, with the division on the line.
 
 {{odds GB}}
 
-## The bottom line
+## Two points short, again
 
-The Bears did what the preview asked: they protected the football, and it was enough. Green Bay did almost everything else right and still lost. That's been the Packers' season in one game.
+The Bears did what the preview asked and held on to the football. Green Bay had the better offense and lost anyway. In Week 14 the Packers lost to Buffalo 40-37. Now this. A three-point loss and a two-point loss, and an 8-7 team is all but out.
