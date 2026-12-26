@@ -28,8 +28,9 @@ The model graded Seattle's win a +0.38. The Rams came in at -0.20, a bad loss fo
 
 ## What it changed
 
-- **Seattle:** playoff chances from 77% to 94%. The preview had a win worth 91%, and results elsewhere pushed it a little higher.
-- **The Rams:** from 17% to 5%. The preview had a loss at 4%.
+Seattle's playoff chances went from 77% to 94%. The preview had a win worth 91%, and results elsewhere pushed it a little higher.
+
+The Rams fell from 17% to 5%. The preview had a loss at 4%.
 
 {{odds SEA}}
 

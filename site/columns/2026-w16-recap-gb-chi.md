@@ -26,8 +26,9 @@ The model saw a close game between two decent teams. Chicago's grade was +0.16, 
 
 ## What it changed
 
-- **Green Bay:** playoff chances from 10% to 3%. The preview had it at 3% with a loss, and that's right where it landed.
-- **Chicago:** locked into the playoffs by the model's count, and now 57% to win the NFC North, up from 49%. The Bears play Detroit next week with the division on the line.
+Green Bay's playoff chances fell from 10% to 3%. The preview had it at 3% with a loss, and that's right where it landed.
+
+Chicago is locked into the playoffs by the model's count, and now 57% to win the NFC North, up from 49%. The Bears play Detroit next week with the division on the line.
 
 {{odds GB}}
 

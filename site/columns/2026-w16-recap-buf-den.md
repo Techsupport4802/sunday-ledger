@@ -16,9 +16,9 @@ Our preview asked whether Denver was for real. One game doesn't settle that, but
 
 ## Where it was won
 
-Not on the ground, and not in the turnover column. Both offenses had almost identical success rates (42.4% for Buffalo, 42.3% for Denver), and each side gave it away once. The difference was what happened when plays worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. Buffalo's offense hit bigger plays, and Denver's didn't have an answer.
+It wasn't the turnovers. Both offenses had almost identical success rates (42.4% for Buffalo, 42.3% for Denver), and each side gave it away once. The difference was what happened when plays worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. Buffalo's offense hit bigger plays, and Denver's didn't have an answer.
 
-That's the matchup we flagged on Wednesday: the league's second-best offense by EPA against the defense that's carried Denver all year. The defense held up for most of the afternoon. It just couldn't make the offense better.
+That's the matchup we flagged in the preview: the league's second-best offense by EPA against the defense that's carried Denver all year. The defense held up for most of the afternoon. It just couldn't make the offense better.
 
 ## What the grades say
 
@@ -28,11 +28,12 @@ The model graded it the way the box score reads. Buffalo got a +0.49, its third-
 
 ## What it changed
 
-- **Buffalo's bye:** up from 87% to 99%. The Bills are two games clear of Denver with two to play, and they own the head-to-head tiebreaker now too.
-- **Denver's bye:** from 13% to under 1%. The Broncos are still 90% to win the AFC West, but they'll almost certainly play on Wild Card weekend.
+Buffalo's chance at the bye went from 87% to 99%. The Bills are two games clear of Denver with two to play, and they own the head-to-head tiebreaker now too.
+
+Denver's went from 13% to under 1%. The Broncos are still 90% to win the AFC West, but they'll almost certainly play on Wild Card weekend.
 
 {{odds BUF}}
 
 ## The bottom line
 
-The Broncos are now 8-1 in one-score games. That's still a remarkable run, and they're still going to the playoffs. But January is all one-score games against good teams, and on Thursday the first one went the other way.
+The Broncos are now 8-1 in one-score games. That's still a remarkable run, and they're still going to the playoffs. But January is all one-score games against good teams, and on Christmas the first one went the other way.
