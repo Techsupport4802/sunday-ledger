@@ -6,6 +6,7 @@ date: 2026-12-26
 season: 2026
 week: 16
 teams: NE, TEN, ATL, PIT
+photo: <a id='dK0RHuvQQuRSGFa_rNSo0w' class='gie-single' href='https://www.gettyimages.com/detail/2311281771' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'dK0RHuvQQuRSGFa_rNSo0w',sig:'loX4krp9-NVlOxHIMFIx9PffIdQ71GSa1K-dbzKPfbE=',w:'594px',h:'396px',items:'2311281771',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Vegas sets the lines. The model has its own opinions. Most weeks they shake hands and agree, but a few games always come out sideways. These are the four underdogs the model likes most this Sunday, and one of them it doesn't even think is an underdog.
 

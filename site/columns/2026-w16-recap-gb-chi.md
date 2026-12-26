@@ -7,6 +7,7 @@ season: 2026
 week: 16
 teams: GB, CHI
 status: draft
+photo: <a id='u1J5h8KfTOFw-1d9UP8Mhg' class='gie-single' href='https://www.gettyimages.com/detail/2311728241' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'u1J5h8KfTOFw-1d9UP8Mhg',sig:'9y7-L-LpAo9KZQhXyIMT3Vdw0TkFbSCv0DRdjNPo33M=',w:'594px',h:'396px',items:'2311728241',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The Packers came to Soldier Field needing takeaways. They gave the ball away twice instead, and their season went with it.
 

@@ -7,6 +7,7 @@ season: 2026
 week: 16
 teams: BUF, DEN
 status: draft
+photo: <a id='VcPA-sYbS6djNWS-IiCUHQ' class='gie-single' href='https://www.gettyimages.com/detail/2310753789' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'VcPA-sYbS6djNWS-IiCUHQ',sig:'ktZzPr4GnLf3LyPI-m86e39zrCiSqLB7OsVlnl8bzF8=',w:'594px',h:'391px',items:'2310753789',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Denver had played eight one-score games this season and won all eight. Nobody stays that lucky forever. On Christmas afternoon at Mile High, the bill came due: Bills 24, Broncos 20.
 

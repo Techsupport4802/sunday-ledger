@@ -7,6 +7,7 @@ season: 2026
 week: 16
 teams: LA, SEA
 status: draft
+photo: <a id='XpRpMOYFS9dOubxEFlDt7w' class='gie-single' href='https://www.gettyimages.com/detail/2311735515' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'XpRpMOYFS9dOubxEFlDt7w',sig:'IEJvoeYXX5r0GUlAVwlXGp0gHY8fnsXMyRpo9NchDgM=',w:'594px',h:'396px',items:'2311735515',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The Rams moved the ball on Christmas night. They just gave it back twice. Seattle won 20-13, and the race for the NFC's last playoff spot has a clear leader.
 

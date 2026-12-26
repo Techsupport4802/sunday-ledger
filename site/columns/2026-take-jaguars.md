@@ -5,6 +5,7 @@ dek: The Broncos have the better record. The Jaguars are the better team, and th
 date: 2026-12-25
 season: 2026
 teams: JAX, DEN, BUF
+photo: <a id='vpMkkk7vSYR35UvVayk6YA' class='gie-single' href='https://www.gettyimages.com/detail/2311725375' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'vpMkkk7vSYR35UvVayk6YA',sig:'jAgT-wNP3qKHxng42k_G4_JqOuuuxirBDfD5meW_Mz0=',w:'594px',h:'396px',items:'2311725375',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Buffalo and Denver play on Christmas afternoon, and you're going to hear all week about the AFC's two best teams. Fine. Enjoy the game. But if I'm a Bills fan, the team keeping me up at night isn't in Denver. It's in Jacksonville.
 

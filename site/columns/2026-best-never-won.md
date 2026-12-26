@@ -6,6 +6,7 @@ date: 2026-12-27
 season: 2026
 teams: SF
 learn: yes
+photo: <a id='fujUthl8Qk9AHoH_NVMGgg' class='gie-single' href='https://www.gettyimages.com/detail/1213052254' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'fujUthl8Qk9AHoH_NVMGgg',sig:'z_4Vlkv18TLTH7GFVqD6l-qJz2U3qj7RH-hG8VMAhtY=',w:'401px',h:'594px',items:'1213052254',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The regular season crowns a best team every year. January almost never agrees.
 
