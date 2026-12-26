@@ -14,7 +14,7 @@ The model has had Denver 12th for weeks, the lowest of any 11-win team, and our 
 
 {{matchup BUF DEN}}
 
-## Two minutes of chaos
+## Four minutes of chaos
 
 Denver led 17-10 with under seven minutes left. Then the last few minutes went completely sideways.
 
