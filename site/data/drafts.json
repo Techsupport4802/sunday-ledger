@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "slug": "2026-w16-recap-buf-den",
+  "type": "recap",
+  "label": "Breakdown",
+  "teams": [
+   "BUF",
+   "DEN"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "8fc84c40fc42",
+  "title": "\"Bills 24, Broncos 20: the coin finally landed tails\"",
+  "dek": "Denver lost its first one-score game of the year, and Buffalo all but locked up the AFC's only bye.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-26",
+  "by": "",
+  "excerpt": "Eight times this season, Denver played a one-score game. Eight times, Denver won. On Christmas afternoon at Mile High, the Broncos got another one, and this time the Bills took it 24-20.",
+  "lede": "Eight times this season, Denver played a one-score game. Eight times, Denver won. On Christmas afternoon at Mile High, the Broncos got another one, and this time the Bills took it 24-20.",
+  "words": 317,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-w16-recap-gb-chi",
+  "type": "recap",
+  "label": "Breakdown",
+  "teams": [
+   "GB",
+   "CHI"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "0aed9e5b9165",
+  "title": "\"Bears 21, Packers 19: Chicago survives, and Green Bay's season is just about done\"",
+  "dek": "The Packers needed takeaways. Instead they were the ones turning it over, and a two-point loss dropped their playoff chances to 3%.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-26",
+  "by": "",
+  "excerpt": "Back in October, Green Bay hammered Chicago 31-7. On Christmas morning at Soldier Field, the Packers got close to doing it again. Close isn't enough in Week 16. The Bears won 21-19, and Green Bay's playoff hopes are hanging by a thread.",
+  "lede": "Back in October, Green Bay hammered Chicago 31-7. On Christmas morning at Soldier Field, the Packers got close to doing it again. Close isn't enough in Week 16. The Bears won 21-19, and Green Bay's playoff hopes are hanging by a thread.",
+  "words": 314,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-w16-recap-la-sea",
+  "type": "recap",
+  "label": "Breakdown",
+  "teams": [
+   "LA",
+   "SEA"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "8ed091743f2c",
+  "title": "\"Seahawks 20, Rams 13: Seattle didn't blink\"",
+  "dek": "The Rams moved the ball better than anyone has against this defense. Two turnovers, and none from Seattle, decided the NFC's last playoff spot.",
+  "photo": "",
+  "season": 2026,
+  "week": 16,
+  "date": "2026-12-26",
+  "by": "",
+  "excerpt": "Christmas night was supposed to decide the NFC's last playoff spot, and it pretty much did. Seattle beat the Rams 20-13, and the Seahawks are now 94% to make the playoffs. The Rams fell to 5%.",
+  "lede": "Christmas night was supposed to decide the NFC's last playoff spot, and it pretty much did. Seattle beat the Rams 20-13, and the Seahawks are now 94% to make the playoffs. The Rams fell to 5%.",
+  "words": 290,
+  "notes": {},
+  "missing": []
+ }
+]

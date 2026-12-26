@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview: &quot;Bears 21, Packers 19: Chicago survives, and Green Bay's season is just about done&quot; | The Sunday Ledger</title><meta name="description" content="NFL writing from The Sunday Ledger."><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="The Sunday Ledger"><meta property="og:image" content="https://sundayledger.org/og.png"><meta name="twitter:card" content="summary_large_image">
+<script>(function(){var t=null;try{t=localStorage.getItem("sl_theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(t==="dark")document.querySelector('meta[name="theme-color"]').content="#0e1116"})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <div class="colgrid">
+  <article class="col" id="art"><div class="kick">&nbsp;</div><h1>&nbsp;</h1></article>
+  <aside class="col-rail">
+    <div id="np"></div>
+    <div class="col-links"><a href="columns.html">All writing &rarr;</a><a href="rankings.html">This week's rankings &rarr;</a><a id="wkgames" href="picks.html">This week's games &rarr;</a></div>
+    <div id="sub2"></div>
+  </aside>
+  </div>
+</main>
+<script>window.SLUG = "2026-w16-recap-gb-chi"; window.DRAFT = true;</script>
+<script src="common.js"></script>
+<script>
+nav("columns.html"); subscribeBox($("#sub2"), "Get new articles by email. Free.");
+(async () => {
+  const slug = window.SLUG || new URLSearchParams(location.search).get("c") || "";
+  const cols = window.DRAFT ? await getJSON("drafts") : await getJSON("columns"), c = cols.find((x) => x.slug === slug);
+  if (!c || !/^[\w-]+$/.test(slug)) { $("#art").innerHTML = `<h1>Not found</h1><p class="lead"><a href="columns.html">See everything we've written</a>.</p>`; return; }
+  const r = await fetch(`columns/${slug}.md`); if (!r.ok) throw new Error("column " + slug);
+  const body = (await r.text()).replace(/\r\n/g, "\n").replace(/^---\n[\s\S]*?\n---\n?/, "").split(/^##\s*teams\s*$/im)[0];
+  const strip = (x) => md(x).replace(/^<p>|<\/p>$/g, "");
+  const all = window.DRAFT ? [] : cols, i = all.indexOf(c), newer = all[i - 1], older = all[i + 1];
+  const navl = (x, dir) => `<a href="${artUrl(x)}">${dir < 0 ? "&larr; " : ""}${x.type === "column" ? `Week ${x.week}` : x.label}: ${strip(x.title)}${dir > 0 ? " &rarr;" : ""}</a>`;
+  document.title = `${window.DRAFT ? "Preview: " : ""}${c.title.replace(/[*_]/g, "")} | The Sunday Ledger`;
+  const kick = c.type === "column" ? `The column &middot; ${c.season} week ${c.week}` : c.label;
+  $("#art").innerHTML = `${window.DRAFT ? `<div class="draftbar"><b>Preview.</b> This draft isn't listed anywhere on the site yet. Only people with this link can find it.</div>` : ""}<div class="kick">${kick}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${linkTeams(strip(c.dek), c.season)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), Math.max(1, Math.round(c.words / 230)) + " min read"].filter(Boolean).join(" &middot; ")}</div>${c.teams?.length ? `<div class="tags">${c.teams.map((t) => `<a href="team.html?t=${t}">${badge(t, 20)}${shortName(t, c.season)}</a>`).join("")}</div>` : ""}<div id="photo"></div><div class="prose" id="artbody"></div>` +
+    `<div class="row small" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">${older ? navl(older, -1) : "<span></span>"}${newer ? navl(newer, 1) : ""}</div>`;
+  renderArticle($("#artbody"), body, c.season);
+  photoEmbed($("#photo"), c.photo);
+  if (c.week) { $("#wkgames").href = `picks.html?w=${c.week}`; $("#wkgames").innerHTML = `Every Week ${c.week} game &rarr;`; } else $("#wkgames").remove();
+  if (c.notes && Object.keys(c.notes).length) { let snap = null; try { snap = (await getJSON(`weeks_${c.season}`)).weeks.find((w) => w.w === c.week); } catch (e) { /* ranks are optional */ } notePicker($("#np"), c, snap); }
+})();
+</script>
+</body></html>
