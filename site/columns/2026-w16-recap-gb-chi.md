@@ -18,15 +18,15 @@ Chicago won 21-19 on Christmas morning, and Green Bay's playoff chances fell to 
 
 Our preview said this one would come down to turnovers. Green Bay's defense had forced 25, tied for the most in football. The Bears had given it away 21 times. Something had to give.
 
-Green Bay got its takeaway. Down 7-0 in the second quarter, Parsons strip-sacked Caleb Williams, Bullard recovered at the Chicago 27, and 43 seconds later Jordan Love hit Golden for a 22-yard touchdown. That was the Packers' game plan working exactly as drawn up.
+Green Bay got its takeaway. Down 7-0 in the second quarter, Micah Parsons strip-sacked Caleb Williams, Javon Bullard recovered at the Chicago 27, and 43 seconds later Jordan Love hit Matthew Golden for a 22-yard touchdown. That was the Packers' game plan working exactly as drawn up.
 
-The trouble is Love threw two interceptions. The first came early in the second quarter with Green Bay at the Chicago 33, a deep shot Thieneman picked off at the 4. The second came early in the third with Green Bay up 10-7. Chicago turned it over once. Green Bay turned it over twice.
+The trouble is Love threw two interceptions. The first came early in the second quarter with Green Bay at the Chicago 33, a deep shot Dillon Thieneman picked off at the 4. The second came early in the third with Green Bay up 10-7. Chicago turned it over once. Green Bay turned it over twice.
 
 ## Swift closes the door
 
-After that second pick, the Bears took over. Swift ran it in from a yard out for a 14-10 lead late in the third quarter, then broke a 19-yard touchdown run with 9:38 left to make it 21-10.
+After that second pick, the Bears took over. D'Andre Swift ran it in from a yard out for a 14-10 lead late in the third quarter, then broke a 19-yard touchdown run with 9:38 left to make it 21-10.
 
-Green Bay came back hard. Smack hit a 49-yard field goal, and Love threw a 14-yard touchdown pass with 1:21 left. That made it 21-19 and set up a two-point try to tie. Love threw for Golden, and it fell incomplete.
+Green Bay came back hard. Trey Smack hit a 49-yard field goal, and Love threw a 14-yard touchdown pass with 1:21 left. That made it 21-19 and set up a two-point try to tie. Love threw for Golden, and it fell incomplete.
 
 ## A win that cost points
 

@@ -18,11 +18,11 @@ The model has had Denver 12th for weeks, the lowest of any 11-win team, and our 
 
 Denver led 17-10 with under seven minutes left. Then the last few minutes went completely sideways.
 
-Josh Allen found Shakir for 25 yards, then hit him again from 7 out to tie it with 3:40 to go. On the next Denver punt, Skinner stripped returner Dortch and the Broncos recovered at the Buffalo 35. That should have been the game. Lutz kicked a 32-yarder, and Denver led 20-17 with 1:33 left.
+Josh Allen found Khalil Shakir for 25 yards, then hit him again from 7 out to tie it with 3:40 to go. On the next Denver punt, JL Skinner stripped returner Greg Dortch and the Broncos recovered at the Buffalo 35. That should have been the game. Wil Lutz kicked a 32-yarder, and Denver led 20-17 with 1:33 left.
 
-It lasted 16 seconds. Allen threw deep down the middle to Moore for a 46-yard touchdown, and Buffalo was up four.
+It lasted 16 seconds. Allen threw deep down the middle to DJ Moore for a 46-yard touchdown, and Buffalo was up four.
 
-Denver still had time. Bo Nix hit Bryant for 8 yards to the Buffalo 25, and Buffalo's Bernard punched the ball out. Hooker recovered with 35 seconds left. By win probability, that strip was the biggest swing of the game.
+Denver still had time. Bo Nix hit Pat Bryant for 8 yards to the Buffalo 25, and Buffalo's Terrel Bernard punched the ball out. Amani Hooker recovered with 35 seconds left. By win probability, that strip was the biggest swing of the game.
 
 ## Same downs, longer gains
 
