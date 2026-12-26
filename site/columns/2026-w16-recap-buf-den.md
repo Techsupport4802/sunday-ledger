@@ -14,13 +14,23 @@ The model has had Denver 12th for weeks, the lowest of any 11-win team, and our 
 
 {{matchup BUF DEN}}
 
+## Two minutes of chaos
+
+Denver led 17-10 with under seven minutes left. Then the last few minutes went completely sideways.
+
+Josh Allen found Shakir for 25 yards, then hit him again from 7 out to tie it with 3:40 to go. On the next Denver punt, Skinner stripped returner Dortch and the Broncos recovered at the Buffalo 35. That should have been the game. Lutz kicked a 32-yarder, and Denver led 20-17 with 1:33 left.
+
+It lasted 16 seconds. Allen threw deep down the middle to Moore for a 46-yard touchdown, and Buffalo was up four.
+
+Denver still had time. Bo Nix hit Bryant for 8 yards to the Buffalo 25, and Buffalo's Bernard punched the ball out. Hooker recovered with 35 seconds left. By win probability, that strip was the biggest swing of the game.
+
 ## Same downs, longer gains
 
-Down to down, this game was dead even. Buffalo succeeded on 42.4% of its plays. Denver succeeded on 42.3%. Each team turned it over once.
+Take away the ending and the game was dead even down to down. Buffalo succeeded on 42.4% of its plays. Denver succeeded on 42.3%. Each offense lost one fumble, Moore's in the third quarter at the Denver 17 and Bryant's at the end.
 
-The gap showed up when a play worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. A good play for Buffalo went somewhere. A good play for Denver moved the chains and stopped.
+The gap showed up when a play worked. The Bills averaged 0.22 EPA per play, more than double Denver's 0.09. Shakir's catches of 22 and 25 yards and Moore's 46-yard score are the whole argument. A good play for Buffalo went somewhere. A good play for Denver moved the chains and stopped.
 
-That was the matchup we flagged going in: the league's second-best offense by EPA against the defense that's carried Denver all year. Denver's defense kept Buffalo's success rate right in line with its own offense's. Against most teams, that's enough. Against Josh Allen, the big ones still got through.
+That was the matchup we flagged going in: the league's second-best offense by EPA against the defense that's carried Denver all year. Denver's defense kept Buffalo's success rate right in line with its own offense's. Against most teams, that's enough. Against Allen, the big ones still got through.
 
 ## The model shrugs
 
@@ -38,4 +48,4 @@ Denver's chance went from 13% to under 1%. The Broncos are still 90% to win the 
 
 ## The streak meets January
 
-Denver is 8-1 in one-score games now. That's still a great run. But playoff games tend to be close ones against good teams, and the Broncos just got a preview. They lost it.
+Denver is 8-1 in one-score games now. That's still a great run. It got a fumbled punt return and a lead with 93 seconds left, and it still lost. Playoff games tend to be close ones against good teams, and the Broncos just got a preview.

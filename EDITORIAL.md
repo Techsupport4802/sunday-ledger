@@ -42,7 +42,9 @@ Avoid AI-sounding writing: no em dashes, no "not just X but Y" / "it's not X, it
 
 ## Facts
 
-Every number comes from `site/data` (season_2026.json, weeks_2026.json, breakdowns_2026.json, meta.json, games.json) or a tool run on it. Check each one before sending. Don't invent injuries, quotes or player facts; if a draft needs one, ask Dante. Use a player name only if the data or a Getty caption shows it.
+Every number comes from `site/data` (season_2026.json, weeks_2026.json, breakdowns_2026.json, meta.json, games.json) or a tool run on it.
+
+Every game review (recap) names specific key moments from the game: the scoring plays, turnovers and late swings that decided it, with the quarter or clock time. Take them from the nflverse play-by-play the model is built from (`play_by_play_<season>.parquet`, the `desc`, `wpa` and `yardline_100` columns). Names on plays come from those descriptions; in a fumble, the name in parentheses after FUMBLES is the player who forced it, not the one who lost it. Check each one before sending. Don't invent injuries, quotes or player facts; if a draft needs one, ask Dante. Use a player name only if the data or a Getty caption shows it.
 
 ## Photos
 

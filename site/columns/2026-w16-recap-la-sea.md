@@ -16,9 +16,15 @@ The Seahawks are 94% to make it. The Rams are at 5%.
 
 ## Moving the ball, going nowhere
 
-Seattle came in 3rd in the league in success rate allowed. The Rams succeeded on 54.1% of their plays anyway, the best any offense has done against Seattle all year. Staying on schedule was their strength going in, and it held up.
+Seattle came in 3rd in the league in success rate allowed. The Rams succeeded on 54.1% of their plays anyway, the best any offense has done against Seattle all year. They scored on their first drive, Corum from a yard out, and led 7-0.
 
 It didn't add up to much. The Rams' EPA per play, 0.04, matched Seattle's exactly, and the two turnovers ate the rest. Thirteen points was all they had to show for it.
+
+## Two picks, one dagger
+
+Both turnovers were Matthew Stafford interceptions. Okada picked off the first in the second quarter, with Los Angeles down 7-3 and driving from its own 45.
+
+The second one hurt more. The game was tied 10-10 going into the fourth quarter. Sam Darnold hit Smith-Njigba deep for a 29-yard touchdown with 13:13 left, the throw the preview said Seattle had to make. The Rams answered by driving to midfield, and with 7:00 left Stafford threw deep from the Seattle 49. Witherspoon picked it off at the 13. Myers kicked a 39-yarder to make it 20-10, and a late Rams field goal only made it close on the scoreboard.
 
 ## The clean sheet
 

@@ -16,11 +16,21 @@ Chicago won 21-19 on Christmas morning, and Green Bay's playoff chances fell to 
 
 ## The takeaway team got taken
 
-Our preview said this one would come down to turnovers. Green Bay's defense had forced 25, tied for the most in football. The Bears had given it away 21 times. Something had to give, and it did, in the wrong direction. Chicago turned it over once. Green Bay turned it over twice.
+Our preview said this one would come down to turnovers. Green Bay's defense had forced 25, tied for the most in football. The Bears had given it away 21 times. Something had to give.
 
-That stings more because the Packers had the better offense on a per-play basis, 0.13 EPA per play to Chicago's 0.05. The Bears won more downs (a 44.1% success rate to Green Bay's 41.9%) and didn't give the game away. Over 60 minutes, that was enough.
+Green Bay got its takeaway. Down 7-0 in the second quarter, Parsons strip-sacked Caleb Williams, Bullard recovered at the Chicago 27, and 43 seconds later Jordan Love hit Golden for a 22-yard touchdown. That was the Packers' game plan working exactly as drawn up.
+
+The trouble is Love threw two interceptions. The first came early in the second quarter with Green Bay at the Chicago 33, a deep shot Thieneman picked off at the 4. The second came early in the third with Green Bay up 10-7. Chicago turned it over once. Green Bay turned it over twice.
+
+## Swift closes the door
+
+After that second pick, the Bears took over. Swift ran it in from a yard out for a 14-10 lead late in the third quarter, then broke a 19-yard touchdown run with 9:38 left to make it 21-10.
+
+Green Bay came back hard. Smack hit a 49-yard field goal, and Love threw a 14-yard touchdown pass with 1:21 left. That made it 21-19 and set up a two-point try to tie. Love threw for Golden, and it fell incomplete.
 
 ## A win that cost points
+
+The Packers had the better offense per play, 0.13 EPA to Chicago's 0.05. The Bears won more downs (a 44.1% success rate to Green Bay's 41.9%) and gave the ball away less.
 
 Chicago won and still dropped 13 rating points. The Bears were 67% favorites at home and graded out at +0.16. That's a fine day. It's less than the model expects from a top-four team at home against an 8-6 opponent.
 
@@ -38,4 +48,4 @@ Chicago is in, and its chance to win the NFC North rose from 49% to 57%. Detroit
 
 ## Two points short, again
 
-The Bears did what the preview asked and held on to the football. Green Bay had the better offense and lost anyway. In Week 14 the Packers lost to Buffalo 40-37. Now this. A three-point loss and a two-point loss, and an 8-7 team is all but out.
+In Week 14 the Packers lost to Buffalo 40-37. Now they've lost by two on a failed conversion. A three-point loss and a two-point loss, and an 8-7 team is all but out.
