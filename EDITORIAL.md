@@ -64,6 +64,10 @@ Game breakdowns (recaps) get no photo. Everything else gets one.
 
 Getty embeds only (free for non-commercial use, credit stays visible). Find a recent in-game photo on gettyimages.com (editorial, sort newest), click Embed, copy the id, sig and item number into the `photo:` line in the same format as existing articles. No photos from team sites, ESPN or Google Images, and no team logos.
 
+## Nightly drafts
+
+Before drafting a slot, check `site/columns/` for a draft already written for it (same date, or same type and week). If one exists, don't write a second: recheck every number in it against the latest data, fix what changed, and send Dante the preview link with a note on what moved.
+
 ## Publishing
 
 1. Write the draft in `site/columns/`, run `python3 build_columns.py` (prints the preview link), then the full test (start `python3 -m http.server 8765` in `site/`, run `python3 tests/site_test.py`; push only when it reports `PROBLEMS: 0`).
