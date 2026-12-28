@@ -6,7 +6,6 @@ date: 2026-12-31
 season: 2026
 week: 16
 teams: NE, TEN, ATL, PIT
-status: draft
 photo: <a id='FJxyEGVIQcN0eZUGifRJyQ' class='gie-single' href='https://www.gettyimages.com/detail/2311040033' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'FJxyEGVIQcN0eZUGifRJyQ',sig:'JBgVFe3ewZopJcAZlIcfvfqExyJbrT4v9o_Moh5uj_8=',w:'594px',h:'396px',items:'2311040033',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Last Saturday we gave you four underdogs the model liked. All four lost. They got outscored 92-25.

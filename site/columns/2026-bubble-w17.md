@@ -6,7 +6,6 @@ date: 2027-01-01
 season: 2026
 week: 17
 teams: PIT, NE, CLE, WAS, LA, GB, SEA, MIN, NYG
-status: draft
 photo: <a id='yMkv_tnTTEpzLz-7k1411g' class='gie-single' href='https://www.gettyimages.com/detail/2311926612' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'yMkv_tnTTEpzLz-7k1411g',sig:'4SPGw903PWcnPNyjjl1Lxa_y2lf7HF5knFQcvCtr2Lc=',w:'594px',h:'396px',items:'2311926612',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Two weeks to go. Nine teams are in. Fourteen are out, or close enough that it doesn't matter. That leaves nine teams with something left to sweat, and for most of them, it comes down to one game.

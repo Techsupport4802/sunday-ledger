@@ -6,7 +6,6 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: WAS, MIN
-status: draft
 ---
 Minnesota was 5 yards from tying the game with under two minutes left. Kirk Cousins threw for T.J. Hockenson, and K'Lavon Chaisson caught it instead.
 

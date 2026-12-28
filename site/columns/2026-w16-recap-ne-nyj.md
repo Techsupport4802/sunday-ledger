@@ -6,7 +6,6 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: NE, NYJ
-status: draft
 ---
 We said Saturday this was a playoff game for the Patriots in everything but name. They played it like a preseason game.
 

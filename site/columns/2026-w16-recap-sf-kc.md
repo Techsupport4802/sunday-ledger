@@ -6,7 +6,6 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: SF, KC
-status: draft
 ---
 San Francisco walked into Arrowhead as the No. 1 team in the model. It walked out with nine points, three field goals and no touchdowns.
 
