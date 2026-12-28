@@ -75,7 +75,9 @@ def parse(path):
     head = {}
     for line in m.group(1).splitlines():
         if ":" in line:
-            k, v = line.split(":", 1); head[k.strip().lower()] = v.strip()
+            k, v = line.split(":", 1); v = v.strip()
+            if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'": v = v[1:-1]   # quotes are optional
+            head[k.strip().lower()] = v
     name = os.path.basename(path)
     typ = (head.get("type") or "column").lower()
     if typ not in TYPES: raise ValueError(f"{name}: type should be one of {', '.join(TYPES)}")
@@ -150,6 +152,10 @@ def main():
             try: cols.append(parse(os.path.join(SRC, f)))
             except ValueError as e: bad.append(str(e))
     cols.sort(key=lambda c: (c["date"] or f"{c['season']}-99", c["season"], c["week"] or 0), reverse=True)
+    for c in cols:   # teams with an in-depth breakdown that week don't need a short note in the column
+        if c["type"] == "column":
+            covered = {t for r in cols if r["type"] == "recap" and not r["draft"] and r["season"] == c["season"] and r["week"] == c["week"] for t in r["teams"]}
+            c["missing"] = [t for t in c["missing"] if t not in covered]
     drafts = [c for c in cols if c["draft"]]; cols = [c for c in cols if not c["draft"]]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(cols, open(OUT, "w"), indent=1, ensure_ascii=False)
@@ -158,7 +164,7 @@ def main():
     sitemap(cols)
     print(f"{len(cols)} piece(s) published")
     for c in drafts: print(f"  draft {c['slug']}: preview at https://sundayledger.org/preview-{c['token']}.html")
-    for c in cols:
+    for c in cols + drafts:
         if c["missing"]: print(f"  {c['slug']}: no note yet for {', '.join(c['missing'])}")
     for b in bad: print("SKIPPED", b)
     if bad: sys.exit(1)

@@ -1,6 +1,6 @@
 ---
 type: analysis
-title: "Upset Watch, Week 16: four underdogs with a real shot"
+title: Upset Watch: four Week 16 underdogs the model likes
 dek: The model thinks Vegas is too low on a few teams this Sunday, and one of them it doesn't even think is an underdog.
 date: 2026-12-26
 season: 2026

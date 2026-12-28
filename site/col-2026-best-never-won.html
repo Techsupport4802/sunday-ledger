@@ -32,12 +32,15 @@ nav("columns.html"); subscribeBox($("#sub2"), "Get new articles by email. Free."
   const navl = (x, dir) => `<a href="${artUrl(x)}">${dir < 0 ? "&larr; " : ""}${x.type === "column" ? `Week ${x.week}` : x.label}: ${strip(x.title)}${dir > 0 ? " &rarr;" : ""}</a>`;
   document.title = `${window.DRAFT ? "Preview: " : ""}${c.title.replace(/[*_]/g, "")} | The Sunday Ledger`;
   const kick = c.type === "column" ? `The column &middot; ${c.season} week ${c.week}` : c.label;
-  $("#art").innerHTML = `${window.DRAFT ? `<div class="draftbar"><b>Preview.</b> This draft isn't listed anywhere on the site yet. Only people with this link can find it.</div>` : ""}<div class="kick">${kick}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${linkTeams(strip(c.dek), c.season)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), Math.max(1, Math.round(c.words / 230)) + " min read"].filter(Boolean).join(" &middot; ")}</div>${c.teams?.length ? `<div class="tags">${c.teams.map((t) => `<a href="team.html?t=${t}">${badge(t, 20)}${shortName(t, c.season)}</a>`).join("")}</div>` : ""}<div id="photo"></div><div class="prose" id="artbody"></div>` +
+  $("#art").innerHTML = `${window.DRAFT ? `<div class="draftbar"><b>Preview.</b> This draft isn't listed anywhere on the site yet. Only people with this link can find it.</div>` : ""}<div class="kick">${kick}</div><h1>${strip(c.title)}</h1>${c.dek ? `<p class="dek">${linkTeams(strip(c.dek), c.season)}</p>` : ""}<div class="by">${[c.by && "By " + c.by, c.date && new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }), Math.max(1, Math.round(c.words / 230)) + " min read"].filter(Boolean).join(" &middot; ")}</div>${c.teams?.length ? `<div class="tags">${c.teams.map((t) => `<a href="team.html?t=${t}">${badge(t, 20)}${shortName(t, c.season)}</a>`).join("")}</div>` : ""}<div id="photo"></div><div id="bdl"></div><div class="prose" id="artbody"></div>` +
     `<div class="row small" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">${older ? navl(older, -1) : "<span></span>"}${newer ? navl(newer, 1) : ""}</div>`;
+  const pub = window.DRAFT ? await getJSON("columns") : cols, recaps = c.type === "column" ? pub.filter((x) => x.type === "recap" && x.season === c.season && x.week === c.week).reverse() : [];
+  c.recaps = recaps;
+  if (recaps.length) $("#bdl").innerHTML = `<div class="bdl"><div class="kick">This week's breakdowns</div>${recaps.map((x) => `<a class="bdl-i" href="${artUrl(x)}"><span class="tags">${x.teams.map((t) => badge(t, 18)).join("")}</span><b>${strip(x.title)}</b>${x.dek ? `<span class="small">${strip(x.dek)}</span>` : ""}</a>`).join("")}</div>`;
   renderArticle($("#artbody"), body, c.season);
   photoEmbed($("#photo"), c.photo);
   if (c.week) { $("#wkgames").href = `picks.html?w=${c.week}`; $("#wkgames").innerHTML = `Every Week ${c.week} game &rarr;`; } else $("#wkgames").remove();
-  if (c.notes && Object.keys(c.notes).length) { let snap = null; try { snap = (await getJSON(`weeks_${c.season}`)).weeks.find((w) => w.w === c.week); } catch (e) { /* ranks are optional */ } notePicker($("#np"), c, snap); }
+  if ((c.notes && Object.keys(c.notes).length) || recaps.length) { let snap = null; try { snap = (await getJSON(`weeks_${c.season}`)).weeks.find((w) => w.w === c.week); } catch (e) { /* ranks are optional */ } notePicker($("#np"), c, snap); }
 })();
 </script>
 </body></html>

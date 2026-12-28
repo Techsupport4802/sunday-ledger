@@ -299,8 +299,8 @@ function notePicker(el, col, snap) {
   el.innerHTML = `<div class="notes"><div class="row" style="gap:10px"><label class="kick" for="np_${col.slug}">Team by team</label><select id="np_${col.slug}" aria-label="Pick a team">${order.map((t) => `<option value="${t}"${t === first ? " selected" : ""}>${snap?.teams[t] ? snap.teams[t][1] + ". " : ""}${shortName(t, col.season)}</option>`).join("")}</select></div><div class="note"></div></div>`;
   const sel = $("select", el), out = $(".note", el);
   const show = () => {
-    const t = sel.value, v = snap?.teams[t], n = col.notes?.[t];
-    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : `<span class="small">No note for the ${tl(t, col.season)} this week.</span>`}</p>${game(t)}`;
+    const t = sel.value, v = snap?.teams[t], n = col.notes?.[t], rc = (col.recaps || []).find((x) => x.teams.includes(t));
+    out.innerHTML = `<a class="team" href="team.html?t=${t}&y=${col.season}&tab=news">${badge(t, 30)}<span>${fullName(t, col.season)}${v ? `<small>${ord(v[1])} &middot; ${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""} &middot; ${v[0]}</small>` : ""}</span></a><p>${n ? mdi(n, true, col.season) : rc ? "" : `<span class="small">No note for the ${tl(t, col.season)} this week.</span>`}</p>${rc ? `<p class="small" style="margin:0"><b>The full breakdown:</b> <a href="${artUrl(rc)}">${rc.title.replace(/[*_]/g, "")} &rarr;</a></p>` : game(t)}`;
   };
   let K = {}; const game = (t) => {   // that team's game this week, with a link to its breakdown or preview
     const id = Object.keys(K).find((k) => k.startsWith(`${col.season}_${String(col.week).padStart(2, "0")}_`) && k.split("_").slice(2).includes(t)); if (!id) return "";

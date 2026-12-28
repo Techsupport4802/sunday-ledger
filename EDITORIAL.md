@@ -40,6 +40,14 @@ Live graphics on their own line: `{{rating SEA}}`, `{{odds SEA}}`, `{{matchup LA
 Casual, Dante's voice, like a smart fan talking, but written with style: a punchy first line that hooks, varied sentence length (some short ones that land), vivid verbs, a little attitude and humor, and a kicker at the end. Short paragraphs. Opinions are fine. Section heads should have personality ("Built to last", "The fine print"), not labels. No recaps of stats people can get anywhere; say what the numbers mean.
 Avoid AI-sounding writing: no em dashes, no "not just X but Y" / "it's not X, it's Y", no "pivotal / crucial / testament / underscores / showcases / vibrant", no padding lists of three, no "In conclusion", no puffed-up significance. Plain "is" and "has".
 
+## Headlines
+
+No quotation marks around headlines. Write them like a sports desk: plain, specific, active. Breakdowns are "Winner 24, Loser 20: what decided it" (one clear clause). Previews are "Team (W-L) at Team (W-L)".
+
+## Breakdowns and the weekly column
+
+Each week's in-depth breakdowns (type `recap`, same season and week as the column) show at the top of that week's column, and the team picker links to them. Teams covered by a breakdown don't get a short note in the column; Dante writes short notes for every other team. `build_columns.py` lists which teams still need a note.
+
 ## Facts
 
 Every number comes from `site/data` (season_2026.json, weeks_2026.json, breakdowns_2026.json, meta.json, games.json) or a tool run on it.
@@ -47,6 +55,8 @@ Every number comes from `site/data` (season_2026.json, weeks_2026.json, breakdow
 Every game review (recap) names specific key moments from the game: the scoring plays, turnovers and late swings that decided it, with the quarter or clock time. Take them from the nflverse play-by-play the model is built from (`play_by_play_<season>.parquet`, the `desc`, `wpa` and `yardline_100` columns). Names on plays come from those descriptions; in a fumble, the name in parentheses after FUMBLES is the player who forced it, not the one who lost it. The play-by-play only gives initials, so look up each player's full name in nflverse's `roster_weekly_<season>.csv` (match team, week, jersey number and last name) and use it on first mention, last name after that. Check each one before sending. Don't invent injuries, quotes or player facts; if a draft needs one, ask Dante. Use a player name only if the data or a Getty caption shows it.
 
 ## Photos
+
+Game breakdowns (recaps) get no photo. Everything else gets one.
 
 Getty embeds only (free for non-commercial use, credit stays visible). Find a recent in-game photo on gettyimages.com (editorial, sort newest), click Embed, copy the id, sig and item number into the `photo:` line in the same format as existing articles. No photos from team sites, ESPN or Google Images, and no team logos.
 
