@@ -251,7 +251,7 @@ function renderArticle(el, body, y) {
   const src = body.split(/\n\s*\n/).map((p) => { const t = p.trim();
     if (t.startsWith("<a id=") && t.includes("gettyimages.com")) { photos.push(t); return `{{photo ${photos.length - 1}}}`; }
     return p; }).join("\n\n");
-  el.innerHTML = md(src, true, y).replace(/<p>\{\{\s*(photo|rating|odds|matchup|top)\s+([^}]*)\}\}<\/p>/g, (m, k, a) =>
+  el.innerHTML = md(src, true, y).replace(/<p>\{\{\s*(photo|rating|odds|matchup|top|scoreboard)(?:\s+([^}]*))?\}\}<\/p>/g, (m, k, a = "") =>
     k === "photo" ? `<div class="photo inline" data-ph="${+a}"></div>` : `<div class="emb" data-k="${k}" data-a="${a.trim().toUpperCase()}"></div>`);
   el.querySelectorAll("[data-ph]").forEach((d) => photoEmbed(d, photos[+d.dataset.ph]));
   hydrateEmbeds(el).catch(() => {});
@@ -289,6 +289,14 @@ async function hydrateEmbeds(el) {
           <div class="emb-mu">${side(a, 1 - p, bg?.as_)}<span class="at">at</span>${side(h, p, bg?.hs)}</div>${f ? `<a class="pv" href="matchup.html?g=${f.id}">${bg ? "Breakdown" : "Preview"}</a>` : ""}`; }
       else if (k === "top") { const n = +A[0], T = Object.entries(now.teams).sort((x, z) => x[1][1] - z[1][1]).slice(0, n);
         d.innerHTML = `<div class="emb-h"><div><b>The model's top ${n}</b><span class="small">Power rankings after Week ${now.w}</span></div>${live}</div><table class="mini">${T.map(([t, v]) => `<tr><td class="rk">${v[1]}</td><td><div class="team">${badge(t, 22)}${tl(t, y)}</div></td><td class="num small">${v[4]}-${v[5]}${v[6] ? "-" + v[6] : ""}</td><td class="num"><b>${fmt(ptsVsAvg(v[0]), 1, true)}</b></td></tr>`).join("")}</table><a class="pv" href="rankings.html">All 32</a>`; }
+      else if (k === "scoreboard") { const mine = await getJSON("dante").catch(() => []), L = Object.fromEntries(meta.live.map((g) => [g.id, g]));
+        const win = (g, a, h) => (g && g.S !== null && g.S !== undefined && g.S !== 0.5 ? (g.S === 1 ? h : a) : null), wk = {}, tot = { d: 0, m: 0, v: 0, n: 0 };
+        for (const r of mine) { const [, w, a, h] = r.id.split("_"), g = L[r.id], x = win(g, a, h); if (!x) continue;
+          const b = (wk[+w] ??= { d: 0, m: 0, v: 0, n: 0 }); for (const o of [b, tot]) { o.n++; o.d += r.pick === x; o.m += (g.p >= 0.5 ? h : a) === x; o.v += (g.line > 0 ? h : a) === x; } }
+        const rec = (o, k) => `${o[k]}-${o.n - o[k]}`, lead = tot.d > tot.m ? `Dante leads the model by ${tot.d - tot.m}` : tot.d < tot.m ? `The model leads Dante by ${tot.m - tot.d}` : "Dante and the model are tied";
+        d.innerHTML = `<div class="emb-h"><div><b>Dante vs. the model</b><span class="small">${tot.n ? `${lead} &middot; ${tot.n} games picked` : "No finished picks yet"}</span></div>${live}</div>
+          <div class="emb-stats">${[["Dante", rec(tot, "d")], ["The model", rec(tot, "m")], ["Vegas favorites", rec(tot, "v")]].map(([l, v]) => `<div><b>${tot.n ? v : "-"}</b><span>${l}</span></div>`).join("")}</div>
+          ${Object.keys(wk).length > 1 ? `<table class="mini"><tr><th>Week</th><th class="num">Dante</th><th class="num">Model</th><th class="num">Vegas</th></tr>${Object.entries(wk).map(([w, o]) => `<tr><td>Week ${w}</td><td class="num">${rec(o, "d")}</td><td class="num">${rec(o, "m")}</td><td class="num">${rec(o, "v")}</td></tr>`).join("")}</table>` : ""}<a class="pv" href="picks.html?tab=dante">Every pick</a>`; }
     } catch (e) { d.innerHTML = `<p class="small">This graphic couldn't load.</p>`; }
   }
 }

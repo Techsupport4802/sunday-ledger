@@ -46,6 +46,11 @@ jobs:
           python -m http.server 8765 --directory site > /dev/null 2>&1 &
           sleep 2
           python tests/site_test.py
+      - name: Make the Instagram carousel
+        continue-on-error: true
+        run: |
+          if command -v google-chrome > /dev/null; then export USE_SYSTEM_CHROME=1; fi
+          python make_carousel.py
       - name: Save and publish
         run: |
           git config user.name "sunday-ledger-bot"

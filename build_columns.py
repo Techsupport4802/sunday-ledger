@@ -37,7 +37,7 @@ so a column edited or added on GitHub shows up on its own. Standard library only
 import json, os, re, sys, hashlib
 
 TYPES = {"column": "The column", "feature": "Feature", "analysis": "Analysis", "preview": "Preview", "recap": "Breakdown", "take": "Hot take"}
-EMBED = re.compile(r"^\{\{\s*(rating|odds|matchup|top)\s+([^}]*)\}\}$")
+EMBED = re.compile(r"^\{\{\s*(rating|odds|matchup|top|scoreboard)(?:\s+([^}]*))?\}\}$")
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, "site", "columns"), os.path.join(ROOT, "site", "data", "columns.json")
@@ -95,8 +95,9 @@ def parse(path):
         p = para.strip()
         if p.startswith("{{"):
             e = EMBED.match(p)
-            if not e: raise ValueError(f"{name}: '{p[:40]}' isn't a graphic I know. Use {{{{rating CAR}}}}, {{{{odds CAR}}}}, {{{{matchup HOU PHI}}}} or {{{{top 10}}}}")
-            args = e.group(2).upper().split()
+            if not e: raise ValueError(f"{name}: '{p[:40]}' isn't a graphic I know. Use {{{{rating CAR}}}}, {{{{odds CAR}}}}, {{{{matchup HOU PHI}}}}, {{{{top 10}}}} or {{{{scoreboard}}}}")
+            args = (e.group(2) or "").upper().split()
+            if e.group(1) == "scoreboard" and args: raise ValueError(f"{name}: {p} takes no team codes")
             if e.group(1) in ("rating", "odds") and (len(args) != 1 or args[0] not in TEAMS): raise ValueError(f"{name}: {p} needs one team code")
             if e.group(1) == "matchup" and (len(args) != 2 or any(a not in TEAMS for a in args)): raise ValueError(f"{name}: {p} needs two team codes, away first")
             if e.group(1) == "top" and not (len(args) == 1 and args[0].isdigit() and 1 <= int(args[0]) <= 32): raise ValueError(f"{name}: {p} needs a number from 1 to 32")

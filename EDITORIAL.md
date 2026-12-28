@@ -11,7 +11,7 @@ Dante Cericola runs the site. Claude drafts, Dante reads, adds his takes and app
 | Wednesday | Three previews of the week's best games (run `python3 tools/preview_picker.py <week>`) | preview |
 | Thursday | Picks day: model vs. Vegas for the week, Dante's picks against the model, the season scoreboard between them | analysis |
 | Friday | The feature: the week's best story, built out | feature |
-| Saturday | Upset Watch: the underdogs with the best real chance, or where the model thinks Vegas is most wrong | analysis |
+| Saturday | Upset Watch: the underdogs with the best real chance, or where the model thinks Vegas is most wrong. Give the model's number for every pick and call a 47-53% game a coin flip in plain words | analysis |
 | Sunday | No article. Game day. | |
 
 Plus **hot takes** (type `take`) twice a week, Monday and Friday: short, opinionated, a clear stance in the headline, backed by one or two model numbers. Spicy is fine; wrong is not. Every number must be real.
@@ -33,7 +33,7 @@ learn: yes          # optional, explainers only
 photo: <Getty embed code>
 ```
 
-Live graphics on their own line: `{{rating SEA}}`, `{{odds SEA}}`, `{{matchup LA SEA}}` (away first), `{{top 5}}`.
+Live graphics on their own line: `{{rating SEA}}`, `{{odds SEA}}`, `{{matchup LA SEA}}` (away first), `{{top 5}}`, `{{scoreboard}}` (Dante vs. the model vs. Vegas, season record and week by week; use it in every Thursday picks piece).
 
 ## Voice
 
@@ -47,6 +47,10 @@ No quotation marks around headlines. Write them like a sports desk: plain, speci
 ## Breakdowns and the weekly column
 
 Each week's in-depth breakdowns (type `recap`, same season and week as the column) show at the top of that week's column, and the team picker links to them. Teams covered by a breakdown don't get a short note in the column; Dante writes short notes for every other team. `build_columns.py` lists which teams still need a note.
+
+## Owning misses
+
+When a prediction goes badly (an Upset Watch shutout, a feature whose team gets blown out), say so in that week's Thursday piece or a short standalone. Give the record, separate coin flips from real misses, and say what the model learned. No excuses.
 
 ## Facts
 
