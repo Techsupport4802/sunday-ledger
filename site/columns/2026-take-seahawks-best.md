@@ -1,6 +1,6 @@
 ---
 type: take
-title: The Seahawks are the best team in football. Yes, the 10-5 Seahawks
+title: Hot Take: The Seattle Seahawks are the best team in football
 dek: San Francisco scored nine points in Kansas City, and the model just handed Seattle the No. 1 power rating.
 date: 2026-12-28
 season: 2026
