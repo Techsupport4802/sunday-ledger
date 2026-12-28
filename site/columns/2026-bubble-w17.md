@@ -38,7 +38,7 @@ Buffalo, Jacksonville, Denver, Kansas City and Cincinnati are in. Three teams ar
 
 **Vikings (10-5), at the Jets.** 95% now. A win locks it up. A loss drops them to 88%.
 
-**Giants (8-5-1), at Dallas.** 92% to make it and 92% to win the NFC East. A win this week makes it 99%. A loss: 89%. Washington is the only team still chasing them.
+**Giants (8-5-1), at Dallas.** 92% to make it and 92% to win the NFC East going into Monday night in Detroit. Washington is the only team still chasing them, and a win in Dallas would just about end that.
 
 {{odds NYG}}
 
