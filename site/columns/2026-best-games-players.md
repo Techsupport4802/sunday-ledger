@@ -5,7 +5,6 @@ dek: Sixteen weeks in, these are the single games that stood out: a near-perfect
 date: 2026-12-30
 season: 2026
 teams: NE, CAR, DAL, SF, DET, CIN, MIN, SEA, TEN
-status: draft
 photo: <a id='sWf1TL09RqJBFhV3s4Vbog' class='gie-single' href='https://www.gettyimages.com/detail/2305560598' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'sWf1TL09RqJBFhV3s4Vbog',sig:'0PRAPACWEly798haSm4WEajyWkynAW3KLDuh2AqS4tc=',w:'594px',h:'396px',items:'2305560598',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Some games you remember for the score. These you remember for one guy.
