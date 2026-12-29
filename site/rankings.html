@@ -55,7 +55,7 @@ function draw() {
       const main = pw ? `<td class="num"><b>${t.power}</b>${move(t.prank, t.pp)}</td><td class="num small">${fmt(ptsVsAvg(t.power), 1, true)}</td>` : `<td class="num">${stamp(t.grade, true)}${move(t.grank, t.gp)}</td>`;
       const last = pw ? `<td class="hide-sm small">${cur ? info[t.t]?.qb || "" : ""}</td>` : `<td class="hide-sm small">${best ? `${fmt(best[4], 2, true)} ${best[2]} (${best[3]})` : ""}</td>`;
       const row = `<tr class="click${open.has(t.t) ? " open" : ""}${isFollowed(t.t) ? " mine" : ""}" data-t="${t.t}"><td class="rk">${i + 1}</td>${teamCell(t)}${pw ? `<td class="trk"><div class="track"><i style="width:${tr(t.power)}%"></i><b style="left:50%"></b></div></td>` : ""}${main}<td class="num">${pw ? t.grank : t.prank}</td>${last}</tr>`;
-      const col = COLS.find((c) => c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
+      const col = COLS.find((c) => (c.type || "column") === "column" && c.season === season && c.week === snap.w), note = col?.notes?.[t.t];
       const gl = open.has(t.t) ? `<tr><td colspan="7" class="open" data-tc>${note ? `<div class="tnote"><a class="kick" href="col-${col.slug}.html" style="text-decoration:none">From the week ${col.week} column</a>${mdi(note, true, season)}</div>` : ""}<div class="gl">${games.map((g) => `<span class="small">${g[1] ? "Playoffs" : "Wk " + g[0]}</span><span>${g[2].replace(/^(vs|at) (\w+)/, (m, s, o) => `${s} ${tl(o, season)}`)}</span><span class="small">${g[3]}</span>${stamp(g[4], true)}`).join("")}</div><p class="small"><a href="team.html?t=${t.t}&y=${season}">Full ${shortName(t.t, season)} page</a></p></td></tr>` : "";
       return row + gl;
     }).join("");
