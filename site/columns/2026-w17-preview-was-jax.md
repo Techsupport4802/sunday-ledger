@@ -1,14 +1,14 @@
 ---
 type: preview
 title: Commanders (7-7-1) at Jaguars (11-4)
-dek: Washington's season is on the line in Jacksonville, against one of the three best defenses in the league. A loss and it's basically over.
+dek: Washington needs a win in the one place Jacksonville almost never loses. The Jaguars are 6-1 at home and winning there by 17 points a game.
 date: 2026-12-30
 season: 2026
 week: 17
 teams: WAS, JAX
 status: draft
 ---
-Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to go do it again, this time in Jacksonville.
+Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to win somewhere even harder: Jacksonville, where the Jaguars have lost once all year.
 
 The Commanders are 7-7-1 and 11% to make the playoffs. The Jaguars have already won the AFC South. For one team this is a must-win. For the other it's about seeding.
 
@@ -30,9 +30,9 @@ The defense has to keep forcing them, too. Washington has 24 takeaways, and two 
 
 ## Keys to victory for the Jaguars
 
-Let the defense handle it. Jacksonville is tied with Minnesota for the best success rate allowed in the league, 3rd in EPA allowed and 4th in points allowed at 17.1 a game. A Washington offense ranked 21st in EPA isn't the kind that tends to break it.
+Just keep doing what they do at home. Jacksonville is 6-1 in its own building this season and has outscored visitors 225-103, an average of more than 17 points a game. The one loss was a 34-31 shootout with Houston in October. Pittsburgh came in earlier this month and left with nine points.
 
-Trevor Lawrence is back and the Jaguars have won four of their last five. They don't need a big day from him. They need the version that beat Dallas on Sunday: no disasters, a few big throws, and let the defense close.
+Washington's offense is 21st in EPA, and it hasn't won two straight since November. Trevor Lawrence is back, the Jaguars have won four of their last five, and they don't need a big day from him. They need the version that beat Dallas on Sunday: no disasters, a few big throws, and let the defense close.
 
 {{rating JAX}}
 
