@@ -40,6 +40,6 @@ Washington's offense is 21st in EPA, and it hasn't won two straight since Novemb
 
 **The model:** Jacksonville, 74% to win.
 
-**Vegas:** Jacksonville by 6.5.
+**Vegas:** Jacksonville by 6.
 
 **Dante:** [your pick]
