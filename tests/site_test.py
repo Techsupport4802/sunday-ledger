@@ -96,7 +96,8 @@ async def click_through(b, nm, kw):
     import json, urllib.request
     try: cols = json.loads(urllib.request.urlopen(BASE + "data/columns.json").read())
     except Exception: cols = []
-    noted = next((c for c in cols if c.get("notes")), None)
+    import datetime as _dt; _today = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(hours=12)).date().isoformat()
+    noted = next((c for c in cols if c.get("notes") and str(c.get("date", ""))[:10] <= _today), None)
     if noted:
         tm = sorted(noted["notes"])[0]
         await pg.goto(BASE + f"column.html?c={noted['slug']}"); await pg.wait_for_timeout(900)
