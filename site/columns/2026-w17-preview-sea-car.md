@@ -6,7 +6,6 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: SEA, CAR
-status: draft
 ---
 Seattle is the best team in football, according to the model. It still isn't in the playoffs.
 
@@ -42,4 +41,4 @@ And Bryce Young has to keep his December going. Carolina has scored 38, 52 and 4
 
 **Vegas:** Seattle by 3.
 
-**Dante:** [your pick]
+**Dante:** Seattle.

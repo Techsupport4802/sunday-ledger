@@ -6,7 +6,6 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: DET, CHI
-status: draft
 ---
 The last time these two played, Jahmyr Gibbs ran for 205 yards and three touchdowns and the Lions still lost 39-35. Five weeks later, the division comes down to the rematch.
 
@@ -44,4 +43,4 @@ They'll also have to finish. Chicago has won four of its last five, but three of
 
 **Vegas:** Chicago by 4.5.
 
-**Dante:** [your pick]
+**Dante:** Chicago.

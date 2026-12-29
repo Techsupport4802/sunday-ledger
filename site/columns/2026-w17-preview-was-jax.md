@@ -6,7 +6,6 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: WAS, JAX
-status: draft
 ---
 Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to win somewhere even harder: Jacksonville, where the Jaguars have lost once all year.
 
@@ -42,4 +41,4 @@ Washington's offense is 21st in EPA, and it hasn't won two straight since Novemb
 
 **Vegas:** Jacksonville by 6.
 
-**Dante:** [your pick]
+**Dante:** Jacksonville.
