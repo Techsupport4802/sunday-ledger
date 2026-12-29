@@ -1,7 +1,7 @@
 ---
 type: preview
 title: Commanders (7-7-1) at Jaguars (11-4)
-dek: Washington's season is on the line in Jacksonville, against the best defense in the league. A loss and it's basically over.
+dek: Washington's season is on the line in Jacksonville, against one of the three best defenses in the league. A loss and it's basically over.
 date: 2026-12-30
 season: 2026
 week: 17
@@ -30,7 +30,7 @@ The defense has to keep forcing them, too. Washington has 24 takeaways, and two 
 
 ## Keys to victory for the Jaguars
 
-Let the defense handle it. Jacksonville is 1st in the league in success rate allowed and 3rd in EPA allowed, and it has given up 17.1 points a game. A Washington offense ranked 21st in EPA isn't the kind that tends to break it.
+Let the defense handle it. Jacksonville is tied with Minnesota for the best success rate allowed in the league, 3rd in EPA allowed and 4th in points allowed at 17.1 a game. A Washington offense ranked 21st in EPA isn't the kind that tends to break it.
 
 Trevor Lawrence is back and the Jaguars have won four of their last five. They don't need a big day from him. They need the version that beat Dallas on Sunday: no disasters, a few big throws, and let the defense close.
 
