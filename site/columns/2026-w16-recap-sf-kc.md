@@ -37,7 +37,7 @@ Three turnovers for San Francisco, one for Kansas City. The model graded the Chi
 
 ## The fallout
 
-Seattle takes over at No. 1 in the power rankings. San Francisco drops to No. 2, and this barely touches its playoff position: the 49ers are still 94% to be the NFC's top seed, down from 98%.
+Seattle takes over at No. 1 in the power rankings. San Francisco drops to No. 2, and this barely touches its playoff position: the 49ers are still 93% to be the NFC's top seed, down from 98%.
 
 The bigger change is in the AFC West. Denver lost on Christmas, and Kansas City's chance to win the division went from 7% to 22%. The Chiefs are up to 7th in the rankings.
 

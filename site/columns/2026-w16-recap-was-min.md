@@ -41,10 +41,10 @@ Washington had no turnovers. Minnesota had two, both in scoring range. The model
 
 The Vikings had a 15% chance to win the NFC North going into the weekend. Now it's under 1%. They're still 95% to make the playoffs, but almost certainly as a wild card on the road. They fell from 6th to 10th in the rankings.
 
-Washington's season isn't over yet. The Commanders went from 2% to 8%.
+Washington's season isn't over yet. The Commanders went from 2% to 11%, and the Giants losing in Detroit on Monday night helped.
 
 {{odds MIN}}
 
 ## What's next
 
-Minnesota goes to the Jets in Week 17. Washington goes to Jacksonville, and the model says a loss there ends it: the Commanders' chances drop to 3%.
+Minnesota goes to the Jets in Week 17. Washington goes to Jacksonville, and the model says a loss there ends it: the Commanders' chances drop to 5%.

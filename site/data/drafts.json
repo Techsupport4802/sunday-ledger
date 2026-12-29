@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "slug": "2026-w17-preview-det-chi",
+  "type": "preview",
+  "label": "Preview",
+  "teams": [
+   "DET",
+   "CHI"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "3bcee4b11f47",
+  "title": "Lions (12-3) at Bears (12-3)",
+  "dek": "The NFC North comes down to a rematch of the wildest game of the season. A Bears win ends the race.",
+  "photo": "",
+  "season": 2026,
+  "week": 17,
+  "date": "2026-12-30",
+  "by": "",
+  "excerpt": "The last time these two played, Jahmyr Gibbs ran for 205 yards and three touchdowns and the Lions still lost 39-35. Five weeks later, the division comes down to the rematch.",
+  "lede": "The last time these two played, Jahmyr Gibbs ran for 205 yards and three touchdowns and the Lions still lost 39-35. Five weeks later, the division comes down to the rematch.",
+  "words": 323,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-w17-preview-sea-car",
+  "type": "preview",
+  "label": "Preview",
+  "teams": [
+   "SEA",
+   "CAR"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "4e016d713811",
+  "title": "Seahawks (10-5) at Panthers (9-6)",
+  "dek": "The No. 1 team in the model goes to Charlotte to lock up a playoff spot. Carolina already has the division, and wants the 3 seed.",
+  "photo": "",
+  "season": 2026,
+  "week": 17,
+  "date": "2026-12-30",
+  "by": "",
+  "excerpt": "Seattle is the best team in football, according to the model. It still isn't in the playoffs.",
+  "lede": "Seattle is the best team in football, according to the model. It still isn't in the playoffs.",
+  "words": 354,
+  "notes": {},
+  "missing": []
+ },
+ {
+  "slug": "2026-w17-preview-was-jax",
+  "type": "preview",
+  "label": "Preview",
+  "teams": [
+   "WAS",
+   "JAX"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "3ec1cb953656",
+  "title": "Commanders (7-7-1) at Jaguars (11-4)",
+  "dek": "Washington's season is on the line in Jacksonville, against the best defense in the league. A loss and it's basically over.",
+  "photo": "",
+  "season": 2026,
+  "week": 17,
+  "date": "2026-12-30",
+  "by": "",
+  "excerpt": "Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to go do it again, this time in Jacksonville.",
+  "lede": "Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to go do it again, this time in Jacksonville.",
+  "words": 311,
+  "notes": {},
+  "missing": []
+ }
+]

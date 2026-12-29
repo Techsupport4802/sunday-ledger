@@ -16,35 +16,35 @@ Every number here is the model's chance to make the playoffs, from 10,000 simula
 
 Buffalo, Jacksonville, Denver, Kansas City and Cincinnati are in. Three teams are fighting for the last two seats.
 
-**Steelers (8-6-1), at Tennessee.** 76% now. With a win: 97%. With a loss: 58%. Pittsburgh just lost 16-6 at home to Carolina and fell to 24th in the rankings, but the schedule is kind. Beat a 3-12 Titans team and the Steelers are basically in.
+**Steelers (8-6-1), at Tennessee.** 76% now. With a win: 96%. With a loss: 59%. Pittsburgh just lost 16-6 at home to Carolina and fell to 24th in the rankings, but the schedule is kind. Beat a 3-12 Titans team and the Steelers are basically in.
 
 **Patriots (8-7), vs. Denver.** 72% now. With a win: 92%. With a loss: 57%. After a 34-0 loss to the Jets, New England gets the toughest opponent of the three. The Broncos still want the AFC West.
 
-**Browns (8-7), vs. Indianapolis.** 52% now. With a win: 71%. With a loss: 21%. Cleveland has the most riding on its game. The Colts are 4-11, and the Browns need it.
+**Browns (8-7), vs. Indianapolis.** 52% now. With a win: 71%. With a loss: 20%. Cleveland has the most riding on its game. The Colts are 4-11, and the Browns need it.
 
 {{odds CLE}}
 
 ## The NFC's last door
 
-**Commanders (7-7-1), at Jacksonville.** 8% now. With a win: 22%. With a loss: 3%. Washington's upset in Minnesota kept it alive. Winning in Jacksonville, against the No. 5 team in the model, is the price of staying that way.
+**Commanders (7-7-1), at Jacksonville.** 11% now. With a win: 27%. With a loss: 5%. Washington's upset in Minnesota kept it alive. Winning in Jacksonville, against the No. 5 team in the model, is the price of staying that way.
 
 **Rams (8-7), at Tampa Bay.** 6% now. With a win: 10%. With a loss: under 1%. The Christmas loss in Seattle did the damage.
 
-**Packers (8-7), vs. Houston.** 5% now. With a win: 7%. With a loss: under 1%. Green Bay needs a win and a lot of help.
+**Packers (8-7), vs. Houston.** 5% now. With a win: 8%. With a loss: under 1%. Green Bay needs a win and a lot of help.
 
 ## In, unless it all goes wrong
 
-**Seahawks (10-5), at Carolina.** 94% now. A win locks it up. Even with a loss they're 86%.
+**Seahawks (10-5), at Carolina.** 94% now. A win locks it up. Even with a loss they're 85%.
 
-**Vikings (10-5), at the Jets.** 95% now. A win locks it up. A loss drops them to 88%.
+**Vikings (10-5), at the Jets.** 95% now. A win locks it up. A loss drops them to 87%.
 
-**Giants (8-5-1), at Dallas.** 92% to make it and 92% to win the NFC East going into Monday night in Detroit. Washington is the only team still chasing them, and a win in Dallas would just about end that.
+**Giants (8-6-1), at Dallas.** 89% to win the NFC East after losing 17-10 in Detroit on Monday night. A win in Dallas makes it 98%. A loss: 82%. Washington is the only team still chasing them.
 
 {{odds NYG}}
 
 ## The game of the week: Lions at Bears
 
-Nobody's playoff life is on the line in Chicago. The NFC North is. The Bears are 65% to win the division and 61% to be the NFC's No. 2 seed. Detroit is at 35%. The winner gets a home playoff game and the inside track at the 2 seed. The loser is probably headed on the road for Wild Card weekend.
+Nobody's playoff life is on the line in Chicago. The NFC North is. The Bears are 57% to win the division and 53% to be the NFC's No. 2 seed. Detroit is at 43% after beating the Giants on Monday night. The winner gets a home playoff game and the inside track at the 2 seed. The loser is probably headed on the road for Wild Card weekend.
 
 {{matchup DET CHI}}
 
