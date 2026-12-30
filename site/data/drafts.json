@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "slug": "2026-picks-w17",
+  "type": "analysis",
+  "label": "Analysis",
+  "teams": [
+   "NYG",
+   "DAL",
+   "NO",
+   "ATL",
+   "PIT",
+   "TEN"
+  ],
+  "draft": true,
+  "learn": false,
+  "token": "00b5589e3f7a",
+  "title": "Week 17 picks: Dante vs. the model",
+  "dek": "The model and Vegas agree on 15 of 16 games. Dante goes against both of them twice, and one of those is the Giants.",
+  "photo": "",
+  "season": 2026,
+  "week": 17,
+  "date": "2026-12-31",
+  "by": "",
+  "excerpt": "One week into keeping score, the model leads. It went 13-3 in Week 16. Dante went 10-6. Vegas favorites went 14-2 and are quietly beating everybody.",
+  "lede": "One week into keeping score, the model leads. It went 13-3 in Week 16. Dante went 10-6. Vegas favorites went 14-2 and are quietly beating everybody.",
+  "words": 550,
+  "notes": {},
+  "missing": []
+ }
+]
