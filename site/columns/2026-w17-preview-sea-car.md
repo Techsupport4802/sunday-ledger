@@ -6,6 +6,7 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: SEA, CAR
+photo: <a id='ZaLhynVmT5t_ObvMlR57Bg' class='gie-single' href='https://www.gettyimages.com/detail/2311849633' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'ZaLhynVmT5t_ObvMlR57Bg',sig:'BhGNYn1IN3vkeXnSQLO6sadRecwoFOPuVk41amwvhCU=',w:'396px',h:'594px',items:'2311849633',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Seattle is the best team in football, according to the model. It still isn't in the playoffs.
 

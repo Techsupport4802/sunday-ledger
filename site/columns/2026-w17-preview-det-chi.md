@@ -6,6 +6,7 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: DET, CHI
+photo: <a id='yVfmmHPUSfN_s2DSs5Bv-A' class='gie-single' href='https://www.gettyimages.com/detail/2311900881' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'yVfmmHPUSfN_s2DSs5Bv-A',sig:'fPUzqWCk07LuAWsTfThCzX7rtbnziQoCnQBSCWEbbwk=',w:'594px',h:'396px',items:'2311900881',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 The last time these two played, Jahmyr Gibbs ran for 205 yards and three touchdowns and the Lions still lost 39-35. Five weeks later, the division comes down to the rematch.
 

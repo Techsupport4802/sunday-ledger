@@ -6,6 +6,7 @@ date: 2026-12-30
 season: 2026
 week: 17
 teams: WAS, JAX
+photo: <a id='RBCw6_4LQXBm9SQ9yguV2A' class='gie-single' href='https://www.gettyimages.com/detail/2312168722' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'RBCw6_4LQXBm9SQ9yguV2A',sig:'v9rH_4cNmZp0_Eu2s836ErWkDhVfjk4LkjghGTWNSd4=',w:'594px',h:'396px',items:'2312168722',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Washington is still alive because of one Saturday night in Minnesota. To stay alive, it has to win somewhere even harder: Jacksonville, where the Jaguars have lost once all year.
 
