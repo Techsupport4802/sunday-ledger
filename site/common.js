@@ -169,7 +169,9 @@ function photoEmbed(el, code) {
     g.style.setProperty("width", w + "px", "important"); g.style.setProperty("max-width", "none", "important"); g.style.transform = `scale(${k})`; g.style.transformOrigin = "0 0";
     g.style.marginLeft = w * k < W - 1 ? Math.max(0, (W - w * k) / 2) + "px" : "";
     el.style.height = g.offsetHeight * k + "px"; };
-  new MutationObserver(fit).observe(el, { childList: true, subtree: true });
+  let watched = null;   // Getty sizes its frame after it loads; refit whenever the frame's own height changes
+  const ro = new ResizeObserver(() => fit());
+  new MutationObserver(() => { fit(); const g = el.querySelector(".getty"); if (g && g !== watched) { watched = g; ro.observe(g); } }).observe(el, { childList: true, subtree: true });
   new ResizeObserver(() => { if (el.clientWidth !== lastW) fit(); }).observe(el);
 }
 // copies the page's main tab bar into the sidebar and keeps the two in step; on desktop the original bar is hidden
