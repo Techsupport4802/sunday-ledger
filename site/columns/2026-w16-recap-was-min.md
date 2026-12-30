@@ -6,6 +6,7 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: WAS, MIN
+card: <a id='k3HQHdluR4ha8liDat1z3g' class='gie-single' href='https://www.gettyimages.com/detail/2312168713' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'k3HQHdluR4ha8liDat1z3g',sig:'lL8IiwIUJqWiKaKQoH1R_l_Q0IVrdLYeIIgH8_thT_4=',w:'594px',h:'396px',items:'2312168713',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 Minnesota was 5 yards from tying the game with under two minutes left. Kirk Cousins threw for T.J. Hockenson, and K'Lavon Chaisson caught it instead.
 

@@ -6,6 +6,7 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: NE, NYJ
+card: <a id='jV2o-jlPSA9nD4CEYKwKtw' class='gie-single' href='https://www.gettyimages.com/detail/2312050665' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'jV2o-jlPSA9nD4CEYKwKtw',sig:'R2SKwsZlD5q_WYzoyuwf2iZ8BhCHnXH-KZiH_gqmPao=',w:'594px',h:'396px',items:'2312050665',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 We said Saturday this was a playoff game for the Patriots in everything but name. They played it like a preseason game.
 

@@ -11,9 +11,15 @@
 <main>
   <div class="mast"><a href="index.html">Sunday Ledger</a></div>
   <nav class="ticker" id="ticker" aria-label="This week's games"></nav>
+  <section class="top2">
+    <section class="story top-lead" id="story" aria-live="polite"><div class="kick">&nbsp;</div><h1>&nbsp;</h1></section>
+    <div class="stack" id="stack"></div>
+  </section>
   <section class="front">
     <div class="front-main">
-      <section class="story" id="story" aria-live="polite"><div class="kick">&nbsp;</div><h1>&nbsp;</h1></section>
+      <div class="sec-h"><span>Latest</span><a class="more" href="columns.html">All writing &rarr;</a></div>
+      <div class="river" id="river"></div>
+      <section class="yours hide" id="yours"></section>
     </div>
     <aside class="front-rail">
       <div><div class="rail-h"><span class="kick">Power rankings</span><a class="more" href="rankings.html">All 32 &rarr;</a></div>
@@ -22,18 +28,10 @@
       <div><div class="rail-h"><span class="kick">Super Bowl odds</span><a class="more" href="playoffs.html?tab=br">Bracket &rarr;</a></div>
       <table id="sbodds" class="mini"></table></div>
       <div class="latest" id="latest"></div>
+      <div class="rail-links"><div class="kick">Around the site</div>
+        <a href="playoffs.html">Playoff picture</a><a href="playoffs.html?tab=race">The race</a><a href="picks.html?tab=record">Track record</a><a href="records.html">Record book</a><a href="customize.html">Build your model</a><a href="how.html">How it works</a></div>
     </aside>
   </section>
-  <section class="yours hide" id="yours"></section>
-  <h2 class="hsm">Around the site</h2>
-  <div class="tiles" id="tiles">
-    <a class="card tile" href="playoffs.html"><b>Playoff picture</b></a>
-    <a class="card tile" href="playoffs.html?tab=race"><b>The race</b></a>
-    <a class="card tile" href="picks.html?tab=record"><b>Track record</b></a>
-    <a class="card tile" href="records.html"><b>Record book</b></a>
-    <a class="card tile" href="customize.html"><b>Play</b></a>
-    <a class="card tile" href="how.html"><b>How it works</b></a>
-  </div>
   <div id="sub1"></div>
 </main>
 <script src="common.js"></script>
@@ -50,6 +48,15 @@ const nick = (t) => shortName(t, meta.current);
 const L = (t) => tl(t, meta.current, nick(t));
 const gameLine = (t, g) => { const o = g[2].slice(3), [r, sc] = g[3].split(" "); return r === "W" ? `${L(t)} beat the ${L(o)} ${sc}` : r === "L" ? `${L(t)} lost to the ${L(o)} ${sc}` : `${L(t)} tied the ${L(o)} ${sc}`; };
 const card = (k, t, h, p) => `<div class="glance"><span class="tag">${k}</span><span class="gl-h">${h}</span><span class="small">${p}</span></div>`;
+// a thumbnail for each piece: its teams' colors and codes (no logos, no photos at this size)
+function thumb(c) {
+  const code = c.photo || c.card;
+  if (code) return `<span class="th th-ph" data-ph="${encodeURIComponent(code.replace(/caption:\s*true/, "caption: false"))}"></span>`;
+  const ts = (c.teams || []).slice(0, 2);
+  if (!ts.length) return `<span class="th th-sl"><i>SL</i></span>`;
+  return `<span class="th${ts.length > 1 ? " th2" : ""}">${ts.map((t) => { const [f, a] = BADGE[t] || [teamLine(t), TEAMS[t][3]]; return `<span style="--f:${f};--a:${a};--tx:${onColor(f)}"><i>${t}</i></span>`; }).join("")}</span>`;
+}
+const fillThumbs = (root) => $$(".th-ph", root).forEach((el) => { const d = document.createElement("div"); el.append(d); photoEmbed(d, decodeURIComponent(el.dataset.ph)); });
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
   const cols = await getColumns();
@@ -70,14 +77,18 @@ async function story() {
     ugly && ugly.g[4] < 0.1 && card("Ugliest win", ugly.t, gameLine(ugly.t, ugly.g), `Graded ${fmt(ugly.g[4], 2, true)}. A win's a win.`),
     upset && card("Biggest upset", upset.win, `${L(upset.win)} beat the ${L(upset.lose)} ${upset.sc}`, `The model gave them ${pc(upset.p)}.`),
     swing && Math.abs(swing.b - swing.a) >= 0.05 && card("Playoff race", swing.t, `${L(swing.t)} ${swing.b > swing.a ? "up" : "down"} to ${pc(swing.b)}`, `From ${pc(swing.a)} a week ago.`)].filter(Boolean).join("");
-  const col = cols.find((c) => c.season === meta.current) || null;   // the newest piece of writing leads, whatever its type
+  // the lead is the newest piece with a photo (among the five newest); everything else runs in the stack and the river
+  const mine = cols.filter((c) => c.season === meta.current);
+  const col = mine.slice(0, 5).find((c) => c.photo) || mine[0] || null;
   let main;
   if (col) {
     const mins = Math.max(1, Math.round(col.words / 230));
     const kick = `<div class="kick">${artKick(col)}</div>`, head = md(col.title).replace(/^<p>|<\/p>$/g, "");
     main = `<article class="lead-art">${col.photo ? `<div class="hero"><div id="leadphoto"></div><a class="hero-h" href="${artUrl(col)}">${kick}<h1>${head}</h1></a></div>` : `${kick}<h1><a href="${artUrl(col)}">${head}</a></h1>`}${col.dek ? `<p class="dek">${mdi(col.dek, true, col.season)}</p>` : ""}<div class="by">${[col.by && "By " + col.by, col.date && new Date(col.date + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric" }), mins + " min read"].filter(Boolean).join(" &middot; ")}</div><a class="more" href="${artUrl(col)}">${col.type === "column" ? "Read the column" : "Read it"} &rarr;</a></article>`;
-    const rest = cols.filter((c) => c !== col && c.season === meta.current).slice(0, 5);
-    if (rest.length) main += `<div class="morew"><div class="morew-h">More writing</div>${rest.map((c) => `<a class="morew-i" href="${artUrl(c)}"><span class="kick">${artKick(c)}</span><b>${md(c.title).replace(/^<p>|<\/p>$/g, "")}</b></a>`).join("")}<a class="more" href="columns.html">All writing &rarr;</a></div>`;
+    const rest = mine.filter((c) => c !== col);
+    const ttl = (c) => md(c.title).replace(/^<p>|<\/p>$/g, ""), when = (c) => c.date ? new Date(c.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
+    $("#stack").innerHTML = rest.slice(0, 4).map((c) => `<a class="st-i" href="${artUrl(c)}">${thumb(c)}<span><span class="kick">${artKick(c)}</span><b>${ttl(c)}</b></span></a>`).join(""); fillThumbs($("#stack"));
+    $("#river").innerHTML = rest.slice(4, 16).map((c) => `<a class="rv-i" href="${artUrl(c)}">${thumb(c)}<span><span class="kick">${artKick(c)}</span><b>${ttl(c)}</b>${c.dek ? `<span class="rv-d">${mdi(c.dek, true, c.season).replace(/<a [^>]*>|<\/a>/g, "")}</span>` : ""}<span class="small">${when(c)}</span></span></a>`).join(""); fillThumbs($("#river"));
   } else {
     const top = T[0], pTop = prev && Object.entries(prev.teams).sort((a, b) => a[1][1] - b[1][1])[0][0];
     let streak = 0; for (let k = i; k >= 0; k--) { const tt = Object.entries(ws[k].teams).sort((a, b) => a[1][1] - b[1][1])[0][0]; if (tt === top.t) streak++; else break; }

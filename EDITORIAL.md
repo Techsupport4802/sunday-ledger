@@ -60,7 +60,11 @@ Every game review (recap) names specific key moments from the game: the scoring 
 
 ## Photos
 
-Game breakdowns (recaps) get no photo. Everything else gets one.
+Every piece needs a photo before it's published. Grab it while drafting, not after.
+
+- Breakdowns (recaps) show no photo in the article, but they still need a `card:` line (same Getty embed format as `photo:`). The card photo is only used for the thumbnail on the home page and lists.
+- Everything else gets a `photo:` line.
+- Prefer wide (landscape) photos: tall ones look bad as thumbnails. Don't reuse a photo another piece already uses.
 
 Getty embeds only (free for non-commercial use, credit stays visible). Find a recent in-game photo on gettyimages.com (editorial, sort newest), click Embed, copy the id, sig and item number into the `photo:` line in the same format as existing articles. No photos from team sites, ESPN or Google Images, and no team logos.
 

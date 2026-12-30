@@ -6,6 +6,7 @@ date: 2026-12-29
 season: 2026
 week: 16
 teams: SF, KC
+card: <a id='SkKoj0wyRNN2LebkVZAC0g' class='gie-single' href='https://www.gettyimages.com/detail/2312022004' target='_blank' style='color:#a7a7a7;text-decoration:none;font-weight:normal !important;border:none;display:inline-block;'>Embed from Getty Images</a><script>window.gie=window.gie||function(c){(gie.q=gie.q||[]).push(c)};gie(function(){gie.widgets.load({id:'SkKoj0wyRNN2LebkVZAC0g',sig:'MeH5_hTHZn7vjnTE0kmsGx4X-h4NTlzQnNeLg9ibmn8=',w:'594px',h:'419px',items:'2312022004',caption: true ,tld:'com',is360: false })});</script><script src='//embed-cdn.gettyimages.com/widgets.js' charset='utf-8' async></script>
 ---
 San Francisco walked into Arrowhead as the No. 1 team in the model. It walked out with nine points, three field goals and no touchdowns.
 
