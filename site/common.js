@@ -164,9 +164,10 @@ function photoEmbed(el, code) {
   // Getty won't serve the photo wider than its embed size, so keep its frame at that size and scale the whole frame to the slot
   let lastW = 0;
   const fit = () => { const g = el.querySelector(".getty"); if (!g) return; const W = el.clientWidth; if (!W) return; lastW = W;
-    const k = h > w ? Math.min(W / w, 1) : W / w;   // tall photos keep their own size, centered, instead of filling the width
+    let k = h > w ? Math.min(W / w, 1) : W / w;   // tall photos keep their own size, centered, instead of filling the width
+    if (el.dataset.box && g.offsetHeight) k = Math.min(W / w, (W * +el.dataset.box) / g.offsetHeight);   // thumbnails: fit inside a fixed box, credit included
     g.style.setProperty("width", w + "px", "important"); g.style.setProperty("max-width", "none", "important"); g.style.transform = `scale(${k})`; g.style.transformOrigin = "0 0";
-    g.style.marginLeft = h > w ? Math.max(0, (W - w * k) / 2) + "px" : "";
+    g.style.marginLeft = w * k < W - 1 ? Math.max(0, (W - w * k) / 2) + "px" : "";
     el.style.height = g.offsetHeight * k + "px"; };
   new MutationObserver(fit).observe(el, { childList: true, subtree: true });
   new ResizeObserver(() => { if (el.clientWidth !== lastW) fit(); }).observe(el);

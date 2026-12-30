@@ -794,3 +794,4 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) { .front { grid-template-columns: 1fr !important; } .front-rail { position: static; } }
 .th-ph { display: block; aspect-ratio: auto; background: transparent; pointer-events: none; border-radius: 4px; }
 .th-ph .photo { margin: 0 !important; border-radius: 4px; overflow: hidden; }
+.th-ph .photo { background: var(--panel); }

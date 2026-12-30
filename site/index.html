@@ -56,7 +56,7 @@ function thumb(c) {
   if (!ts.length) return `<span class="th th-sl"><i>SL</i></span>`;
   return `<span class="th${ts.length > 1 ? " th2" : ""}">${ts.map((t) => { const [f, a] = BADGE[t] || [teamLine(t), TEAMS[t][3]]; return `<span style="--f:${f};--a:${a};--tx:${onColor(f)}"><i>${t}</i></span>`; }).join("")}</span>`;
 }
-const fillThumbs = (root) => $$(".th-ph", root).forEach((el) => { const d = document.createElement("div"); el.append(d); photoEmbed(d, decodeURIComponent(el.dataset.ph)); });
+const fillThumbs = (root) => $$(".th-ph", root).forEach((el) => { const d = document.createElement("div"); d.dataset.box = "0.6667"; el.append(d); photoEmbed(d, decodeURIComponent(el.dataset.ph)); });
 async function story() {
   const [W0, S0] = await Promise.all([getJSON(`weeks_${meta.current}`), getJSON(`season_${meta.current}`)]);
   const cols = await getColumns();
