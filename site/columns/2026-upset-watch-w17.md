@@ -1,0 +1,51 @@
+---
+type: analysis
+title: Upset Watch: four Week 17 underdogs the model likes
+dek: Last week went 0-for-4. This week, two real long shots and two games that are basically coin flips, labeled as coin flips.
+date: 2027-01-02
+season: 2026
+week: 17
+teams: TEN, NYG, ARI, DET
+status: draft
+---
+Last week Upset Watch went 0-for-4, and we wrote a whole piece about it. The lesson: say what the model actually thinks, and call a coin flip a coin flip.
+
+So here's the deal this week. Each pick below is a game where the model gives the underdog a better chance than the Vegas line does. Two of them are real underdogs. Two of them are coin flips. We'll tell you which is which.
+
+## Coin flip: Titans over the Steelers
+
+**Model: Titans 54%. Vegas: Steelers by 2.5.**
+
+This isn't even an upset in the model's eyes. Tennessee is 3-12 and Pittsburgh is 8-6-1, but the Steelers just threw five interceptions in a 16-6 home loss to Carolina and have one win in their last four. The model thinks these teams are close, and the game is in Nashville.
+
+Pittsburgh needs it. With a win, the Steelers are 96% to make the playoffs. With a loss, 59%. Dante's picking Tennessee too.
+
+{{matchup PIT TEN}}
+
+## Coin flip: Giants over the Cowboys
+
+**Model: Giants 47%. Vegas: Cowboys by 3.**
+
+New York is 89% to win the NFC East and a win here all but locks it. Dallas is 5-10, out of it, and has lost four straight. The Giants have lost three of their last four, so nobody's playing great. The model calls it a coin flip with a slight lean to the home team, which makes the Giants plus 3 the side it likes.
+
+## Long shot: Cardinals over the Raiders
+
+**Model: Cardinals 42%. Vegas: Raiders by 5.5.**
+
+This is the biggest gap between the model and the line this week. Arizona is 31st in the model and just gave up 41 in New Orleans. But Las Vegas is 27th, and the Cardinals are at home. The model doesn't see a five-and-a-half-point difference between two of the worst teams in football.
+
+It's not a pretty pick. It's just the one where Vegas looks furthest off.
+
+## Long shot: Lions over the Bears
+
+**Model: Lions 40%. Vegas: Bears by 5.5.**
+
+The biggest game of the week. Chicago wins the NFC North with a win. Detroit needs this one to keep the race alive.
+
+The model likes Chicago, but not by five and a half. The last time these two played, Jahmyr Gibbs ran for 205 yards and Detroit lost by four. A Lions team that put up 35 on this defense isn't a team you want to give points to.
+
+{{matchup DET CHI}}
+
+## Keeping score
+
+Upset Watch is 0-4 on the season. Expected wins from these four, going by the model: about 1.8. We'll be back Thursday with the receipt either way.
