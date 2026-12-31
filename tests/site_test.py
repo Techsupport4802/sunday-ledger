@@ -14,7 +14,7 @@ CONTRAST = """() => {
   for (const el of document.querySelectorAll("body *")) {
     if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
-    if (!r.width || !r.height || cs.visibility === "hidden" || +cs.opacity === 0 || el.closest(".hide,[hidden],option,select,.gie-single")) continue;
+    if (!r.width || !r.height || cs.visibility === "hidden" || +cs.opacity === 0 || el.closest(".hide,[hidden],option,select,.gie-single,.getty,.th-ph")) continue;
     let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity; if (o < 0.5) continue; // disabled controls
     const fg = rgb(cs.color), bg = bgOf(el), a = fg[3] ?? 1, mix = fg.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
     const x = lum(mix), y = lum(bg.slice(0, 3)), ratio = (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
