@@ -15,7 +15,7 @@ The Broncos are 11-4. The Chiefs are 10-5. One game, two weeks left, and the tea
 
 ## Denver's record is lying to you
 
-Denver is 8-1 in one-score games this year. Eight! The Broncos beat the Jets by two, the Raiders by one and the Chiefs by four. That's not a team that dominates people. That's a team that's been really, really lucky about which way the last drive goes.
+Denver is 8-1 in one-score games this year. Eight! The Broncos beat the Jets by two, the Raiders by one and the Chiefs by four. Denver doesn't dominate anybody. The Broncos have been really, really lucky about which way the last drive goes.
 
 The point differential tells the real story. Denver outscores opponents by about 2 points a game. Kansas City outscores them by more than 7. The Chiefs' season game grade is better too, and the model has them 7th in the power rankings. Denver is 13th.
 
@@ -37,6 +37,6 @@ The Chiefs need to make up a game in two weeks. The Broncos' next game is agains
 
 ## The call
 
-Chiefs win out. Denver drops one. The tiebreakers break Kansas City's way, and the Chiefs win the West.
+Chiefs win out. Denver drops one. If the slip comes against the Chargers, Kansas City takes the West on division record. If it comes in Foxborough, the two teams are dead even on head-to-head, division, common games and conference record, and it goes to strength of victory. I'll take that fight.
 
 Twenty-two percent isn't nothing. And this team has done stranger things in January.
