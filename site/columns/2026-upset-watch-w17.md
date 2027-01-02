@@ -18,7 +18,7 @@ So here's the deal this week. Each pick below is a game where the model gives th
 
 This isn't even an upset in the model's eyes. Tennessee is 3-12 and Pittsburgh is 8-6-1, but the Steelers just threw five interceptions in a 16-6 home loss to Carolina and have one win in their last four. The model thinks these teams are close, and the game is in Nashville.
 
-Pittsburgh needs it. With a win, the Steelers are 96% to make the playoffs. With a loss, 59%. Dante's picking Tennessee too.
+Pittsburgh needs it. With a win, the Steelers are 96% to make the playoffs. With a loss, 53%. That second number was 59% before Thursday night. Dante's picking Tennessee too.
 
 {{matchup PIT TEN}}
 
@@ -30,11 +30,11 @@ New York is 89% to win the NFC East and a win here all but locks it. Dallas is 5
 
 ## Long shot: Cardinals over the Raiders
 
-**Model: Cardinals 42%. Vegas: Raiders by 5.5.**
+**Model: Cardinals 42%. Vegas: Raiders by 4.5.**
 
-This is the biggest gap between the model and the line this week. Arizona is 31st in the model and just gave up 41 in New Orleans. But Las Vegas is 27th, and the Cardinals are at home. The model doesn't see a five-and-a-half-point difference between two of the worst teams in football.
+Arizona is 31st in the model and just gave up 41 in New Orleans. But Las Vegas is 27th, and the Cardinals are at home. The model doesn't see a four-and-a-half-point difference between two of the worst teams in football.
 
-It's not a pretty pick. It's just the one where Vegas looks furthest off.
+It's not a pretty pick. It's just a line that looks too big.
 
 ## Long shot: Lions over the Bears
 
