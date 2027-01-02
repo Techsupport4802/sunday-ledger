@@ -1,16 +1,16 @@
 ---
 type: analysis
-title: Upset Watch: four Week 17 underdogs the model likes
-dek: Last week went 0-for-4. This week, two real long shots and two games that are basically coin flips, labeled as coin flips.
+title: Upset Watch: five Week 17 underdogs the model likes
+dek: Last week went 0-for-4. This week, three real long shots and two games that are basically coin flips, labeled as coin flips.
 date: 2027-01-02
 season: 2026
 week: 17
-teams: TEN, NYG, ARI, DET
+teams: TEN, NYG, ARI, DET, IND
 status: draft
 ---
 Last week Upset Watch went 0-for-4, and we wrote a whole piece about it. The lesson: say what the model actually thinks, and call a coin flip a coin flip.
 
-So here's the deal this week. Each pick below is a game where the model gives the underdog a better chance than the Vegas line does. Two of them are real underdogs. Two of them are coin flips. We'll tell you which is which.
+So here's the deal this week. Each pick below is a game where the model gives the underdog a better chance than the Vegas line does. Three of them are real underdogs. Two of them are coin flips. We'll tell you which is which.
 
 ## Coin flip: Titans over the Steelers
 
@@ -46,6 +46,18 @@ The model likes Chicago, but not by five and a half. The last time these two pla
 
 {{matchup DET CHI}}
 
+## Long shot: Colts over the Browns
+
+**Model: Colts 38%. Vegas: Browns by 6.5.**
+
+Vegas gives Indianapolis about a 28% chance. The model says 38%. That gap is the second biggest of the week, behind only the Titans.
+
+Nobody's mistaking the Colts for a good team. They're 4-11, 28th in the model, with 28 giveaways, and they just gave up 41 at home to Cincinnati. But Cleveland is 22nd, has lost two straight and scores 19.2 points a game. A team that scores like that shouldn't be laying almost a touchdown.
+
+The Browns have far more riding on it. Win and they're 74% to make the playoffs. Lose and they drop to 24%. Dante's taking Cleveland.
+
+{{matchup IND CLE}}
+
 ## Keeping score
 
-Upset Watch is 0-4 on the season. Expected wins from these four, going by the model: about 1.8. We'll be back Thursday with the receipt either way.
+Upset Watch is 0-4 on the season. Expected wins from these five, going by the model: about 2.2. We'll be back Thursday with the receipt either way.
